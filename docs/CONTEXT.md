@@ -399,3 +399,58 @@ The dark theme carried the same defect — `--ink-3` at 3.27:1 — and was fixed
 - No automated check guards contrast. Worth a test that parses the token blocks and asserts ratios, since this regressed silently through nine design passes.
 
 ---
+
+## [2026-09-11] — Offerings Split From Products; Entitlement Made Enforceable
+**Type:** Scope Change
+**Impact:** High
+
+### Context
+The suite was modelled as one thing a lender either has or does not have. `PRODUCTS` was flat configuration with a single selector and no notion of an offering, a licence or a bundle. Commercially that forces a lender who writes only vehicle finance to buy home lending they will never originate, and leaves the vendor nothing to sell into an existing customer.
+
+The user asked to separate Vehicle and Business from the unsecured and home lending lines into three or four independent standing offerings with optional combination. Two ambiguities were resolved before building: "CC" means the existing unsecured personal loan line (Consumer Credit), not a card product; and the model is independent SKUs with a bundle discount, not a core-platform-plus-modules model.
+
+### Decision / Finding
+A **product** is what a borrower applies for. An **offering** is what a lender buys. They are now separate objects (`PRODUCTS` / `OFFERINGS`), keyed identically but deliberately many-to-one in shape, so Consumer Credit can later hold cards and overdrafts without the commercial model being re-cut.
+
+Three axes are kept distinct rather than collapsed into one availability flag:
+- `live` — has the policy pack been built? (product readiness)
+- `licensed` — has this lender bought the SKU? (commercial entitlement)
+- `enabled` — both
+
+Entitlement is enforced, not displayed: an unlicensed book locks, cannot be pinned, and an officer standing in a revoked book is moved to a workable one. Revocation never touches the underlying cases.
+
+### Rationale
+**Why offering ≠ product:** collapsing them makes Consumer Credit permanently synonymous with a single personal-loan product. The first card or overdraft added would force a commercial re-cut.
+
+**Why three axes, not one:** *not licensed* is a purchase away; *pack in development* is not. A buyer shown one message for both cannot tell a sales question from a delivery one.
+
+**Why count-based bundling.** A named-combination matrix was implemented first and rejected. Consumer Credit + Home Lending matched no entry and drew no discount — a hole a lender reads as a pricing trick rather than an oversight. Discount now depends only on how many lines are taken, with named combinations surviving as labels. Two invariants are asserted across all fifteen non-empty subsets: every multi-line selection benefits, and a bundle is never dearer than the lines bought separately.
+
+**Why revocation retains data:** retention obligations under the NCCP and the Privacy Act attach to the lender's records regardless of the vendor's commercial arrangement. Implementing entitlement as deletion would put a commercial lever on a regulatory obligation.
+
+### Implications
+- Default tenant licenses all four lines, so the demonstrator is unchanged on open and the existing 129 tests were unaffected.
+- Business Lending is now *licensed but not built*, which is the realistic state and keeps exactly one disabled card on the product selector.
+- List prices in `OFFERINGS` are indicative configuration, not a rate card. They are labelled as such on screen and should be set deliberately before any customer sees them.
+- The Licensing screen is a sales surface as much as an operational one — it demonstrates independence by enforcing it live rather than asserting it on a slide.
+- 2FA and authorisation (deferred by the user) will need to reconcile with this: entitlement gates *which book*, delegated authority (STORY-121) gates *what an officer may approve within it*. They are different layers and should not be merged.
+
+---
+
+## [2026-09-11] — Product Cards Failed WCAG 2.5.3 Label in Name
+**Type:** Bug
+**Impact:** Medium
+
+### Context
+Naming the offering "Consumer Credit" while the product remained "Personal Loan" meant the product card's `aria-label` read "Consumer Credit" while its visible text read "Personal Loan".
+
+### Decision / Finding
+A Label-in-Name failure (WCAG 2.5.3). Voice control resolves commands against the accessible name, so "click Personal Loan" would have matched nothing. Accessible names now begin with the visible product name and append the offering line and state.
+
+### Rationale
+Found by inspecting the rendered accessibility tree during visual verification, not by the test suite — the existing a11y suite checked that labels *exist*, not that they *contain the visible text*. A test now asserts the prefix relationship per card.
+
+### Implications
+Any control whose commercial name differs from its displayed name carries this risk. The rule is that the accessible name starts with the visible one and adds to it, never replaces it.
+
+---

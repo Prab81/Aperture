@@ -301,6 +301,56 @@ td.amt span{display:block;font-size:10px;color:var(--ink-3);}
   letter-spacing:-.02em;margin-bottom:1px;}
 .pcard .go{position:absolute;top:16px;right:17px;font-family:var(--mono);font-size:15px;color:var(--brass);opacity:0;transition:.18s;}
 .pcard:hover .go{opacity:1;}
+.pcard .prow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.pflag{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);border:1px solid var(--line);padding:1px 5px;border-radius:2px;}
+/* A locked book is a commercial state, not a broken one — it keeps full contrast
+   and reads as deliberate, where .off (unbuilt) recedes. */
+.pcard.locked{cursor:not-allowed;background:var(--sunk);border-style:dashed;}
+.pcard.locked:hover{border-color:var(--line);background:var(--sunk);}
+.pcard.locked .pn,.pcard.locked .pd{opacity:.62;}
+.pflag.lock{color:var(--brass);border-color:var(--brass-dim);}
+.lnk{background:none;border:0;padding:0;font:inherit;color:var(--brass);cursor:pointer;
+  text-decoration:underline;text-underline-offset:2px;}
+
+/* ══ LICENSING ══════════════════════════════════════════════════════ */
+.lgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:12px;align-items:start;}
+.lrow{display:flex;gap:14px;align-items:flex-start;padding:14px 17px;
+  border-bottom:1px solid var(--line-soft);}
+.lrow:last-child{border-bottom:0;}
+.lrow.on{background:var(--raise);}
+.ltog{flex:0 0 auto;width:38px;height:21px;border-radius:11px;border:1px solid var(--line);
+  background:var(--sunk);cursor:pointer;padding:0;position:relative;transition:.16s;margin-top:2px;}
+.ltog .lknob{position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;
+  background:var(--ink-3);transition:.16s;}
+.lrow.on .ltog{background:var(--brass-dim);border-color:var(--brass);}
+.lrow.on .ltog .lknob{left:19px;background:var(--brass);}
+.ltog:disabled{opacity:.55;cursor:not-allowed;}
+.ltog:focus-visible{outline:2px solid var(--brass);outline-offset:2px;}
+.lmain{flex:1;min-width:0;}
+.lname{font-size:14px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;
+  gap:8px;flex-wrap:wrap;}
+.lsku{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--ink-3);
+  border:1px solid var(--line);padding:1px 5px;border-radius:2px;font-weight:400;}
+.lholds{font-size:12px;color:var(--ink-2);line-height:1.5;margin-top:4px;}
+.ladds{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);margin-top:5px;line-height:1.5;}
+.lprice{flex:0 0 auto;text-align:right;}
+.lprice b{display:block;font-size:15px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
+.lprice span{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--ink-3);
+  text-transform:uppercase;}
+.qbody{padding:15px 17px;}
+.qline{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:12.5px;color:var(--ink-2);}
+.qline b{font-variant-numeric:tabular-nums;color:var(--ink);font-size:14px;letter-spacing:-.02em;}
+.qline.disc{color:var(--jade);} .qline.disc b{color:var(--jade);}
+.qline.muted{color:var(--ink-3);font-size:11.5px;} .qline.muted b{color:var(--ink-3);}
+.qline.tot{border-bottom:0;padding-top:12px;} .qline.tot b{font-size:22px;}
+.qeff{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);letter-spacing:.04em;
+  padding-bottom:12px;border-bottom:1px solid var(--line-soft);}
+.qnote{font-size:11.5px;color:var(--ink-2);line-height:1.55;margin-top:12px;}
+.qnote code{font-family:var(--mono);font-size:10.5px;color:var(--brass);}
+@media(max-width:900px){.lgrid{grid-template-columns:1fr;}}
+
 .prodchip{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;
   letter-spacing:.09em;text-transform:uppercase;border:1px solid var(--brass-dim);color:var(--brass);
   background:var(--run-bg);padding:5px 10px;border-radius:var(--r);}
@@ -787,6 +837,7 @@ table.d td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;text-alig
       <button class="nv" role="tab" aria-selected="false" data-nv="new" aria-controls="sc-new">New application</button>
       <button class="nv" role="tab" aria-selected="false" data-nv="portal" aria-controls="sc-portal">Document portal</button>
       <button class="nv" role="tab" aria-selected="false" data-nv="rules" aria-controls="sc-rules">Credit policy</button>
+      <button class="nv" role="tab" aria-selected="false" data-nv="lic" aria-controls="sc-lic">Licensing</button>
     </div>
     <button class="btn" id="demo" title="Run the presenter reel">▶ Demo</button>
     <button class="btn" id="thm" title="Toggle theme">◐</button>
@@ -839,6 +890,9 @@ table.d td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;text-alig
   <section class="screen" id="sc-portal" role="tabpanel" tabindex="0"></section>
   <!-- ═══════════ CREDIT POLICY ═══════════ -->
   <section class="screen" id="sc-rules" role="tabpanel" tabindex="0"></section>
+
+  <!-- ═══════════ LICENSING ═══════════ -->
+  <section class="screen" id="sc-lic" role="tabpanel" tabindex="0"></section>
 
   <!-- ═══════════ CASE ═══════════ -->
   <section class="screen" id="sc-case">
@@ -973,6 +1027,67 @@ const PRODUCTS={
  SME:{n:'Business Lending',sub:'Secured & unsecured',pack:'au_sme@0.9.0-draft',plan:'sme_lending@0.9.0',
    secured:1,live:0,rng:'$20,000 – $500,000',term:'12 – 60 months',
    note:'Entity verification, financial statement spreading, director guarantees. Policy pack in development.'}};
+
+/* ═══════════ OFFERINGS & ENTITLEMENT ═══════════
+   A *product* is what a borrower applies for. An *offering* is what a lender
+   buys. They are deliberately separate objects: today the mapping is 1:1, but
+   Consumer Credit is the line that will later hold cards and overdrafts, and
+   it should absorb them without the commercial model being re-cut.
+
+   Three axes decide whether a book can be worked, and they are NOT the same
+   thing — conflating them is how a sales conversation gets confused with a
+   delivery one:
+     live       — has the policy pack been built?   (product readiness)
+     licensed   — has this lender bought the SKU?   (commercial entitlement)
+     enabled    — live AND licensed                 (can an officer open it)
+   A locked book therefore reads differently from an unbuilt one on screen. */
+const OFFERINGS={
+ PL:  {sku:'APX-CC',  n:'Consumer Credit',          list:180000,
+   holds:'Personal loans, unsecured. Extends to cards and overdrafts on the same pack.',
+   adds:'12 agents · au_unsecured_pl · bureau, identity, AML, banking, employer ports'},
+ AUTO:{sku:'APX-VAF', n:'Vehicle & Asset Finance',  list:165000,
+   holds:'Motor vehicle, marine and equipment finance against the asset.',
+   adds:'+ Collateral & Security agent · Redbook valuation, PPSR, NEVDIS ports'},
+ HOME:{sku:'APX-HL',  n:'Home Lending',             list:240000,
+   holds:'Owner-occupier and investment residential mortgages.',
+   adds:'+ Collateral & Security agent · CoreLogic AVM, land titles, LMI referral'},
+ SME: {sku:'APX-BL',  n:'Business Lending',         list:195000,
+   holds:'Secured and unsecured commercial lending to operating entities.',
+   adds:'+ entity verification, financial statement spreading, director guarantees'}};
+
+/* Bundling discounts on COUNT, not on which particular lines were chosen.
+   A combination-matrix was tried first and rejected: any table of named
+   combinations leaves holes (Consumer Credit + Home Lending matched nothing
+   and drew no discount), and a lender who lands in a hole reads it as a
+   pricing trick rather than an oversight. Count is defensible in a meeting
+   and impossible to fall through.
+   Named combinations survive only as LABELS for the recognised motions. */
+const TIERS=[{n:2,disc:.12},{n:3,disc:.18},{n:4,disc:.25}];
+const COMBOS=[
+ {lines:['PL','AUTO','HOME','SME'], n:'Full Origination Suite'},
+ {lines:['PL','AUTO','HOME'],       n:'Consumer Portfolio'},
+ {lines:['AUTO','HOME'],            n:'Secured Portfolio'},
+ {lines:['PL','AUTO'],              n:'Retail Starter'}];
+const sameSet=(a,s)=>a.length===s.size&&a.every(l=>s.has(l));
+
+/* What this tenant has bought. Every line is independently licensable and
+   every line runs standalone — nothing here is a prerequisite for anything
+   else, which is the whole point of separating them. */
+const LIC=new Set(['PL','AUTO','HOME','SME']);
+const licensed=pr=>LIC.has(pr);
+const enabled=pr=>licensed(pr)&&!!PRODUCTS[pr].live;
+function quote(set){
+  const lines=[...set], list=lines.reduce((s,k)=>s+OFFERINGS[k].list,0);
+  const tier=TIERS.filter(t=>lines.length>=t.n).pop()||null;
+  const disc=tier?Math.round(list*tier.disc):0;
+  const combo=COMBOS.find(c=>sameSet(c.lines,set));
+  return {lines,list,tier,disc,payable:list-disc,
+    label:combo?combo.n:(tier?lines.length+'-line bundle':'Single line')};
+}
+/* `money` is defined once, further down with the case-rendering helpers.
+   renderLicensing only runs on navigation, long after every script block has
+   evaluated, so it resolves fine from here. */
+
 let PROD='PL';
 const P=()=>PRODUCTS[PROD];
 function roster(pr){
@@ -3388,17 +3503,88 @@ function renderProducts(){
    'a policy pack and an evidence schedule — never a fork of the engine. Secured products add the Collateral '+
    '&amp; Security agent to the same graph.</p></div>'+
   '<div class="pcards">'+Object.entries(PRODUCTS).map(([k,p])=>{
-    const cs=CASES.filter(c=>c.pr===k);
+    const cs=CASES.filter(c=>c.pr===k), o=OFFERINGS[k];
     const ready=cs.filter(c=>c.st==='READY').length, appr=cs.filter(c=>c.st==='APPROVAL').length;
-    return '<button class="pcard'+(p.live?'':' off')+'" data-p="'+k+'"'+(p.live?'':' disabled')+'>'+
-     '<span class="go">→</span><span class="pt">'+p.sub+(p.secured?' · collateral':'')+'</span>'+
+    const lic=licensed(k), on=enabled(k);
+    /* Two different reasons a book cannot be opened, shown differently.
+       "Not licensed" is a purchase away; "pack in development" is not. */
+    const cls=on?'':(lic?' off':' locked');
+    const flag=on?'':(lic
+      ? '<span class="pflag">pack in development</span>'
+      : '<span class="pflag lock">◼ not licensed</span>');
+    /* The accessible name must START with the visible one (WCAG 2.5.3), or
+       "click Personal Loan" matches nothing under voice control — the offering
+       name and the product name are close but not identical. */
+    return '<button class="pcard'+cls+'" data-p="'+k+'"'+(on?'':' disabled')+
+     ' aria-label="'+p.n+' — '+o.n+' line'+(on?'':(lic?', policy pack in development':', not licensed'))+'">'+
+     '<span class="go">→</span><div class="prow"><span class="pt">'+p.sub+(p.secured?' · collateral':'')+
+     '</span>'+flag+'</div>'+
      '<div class="pn">'+p.n+'</div><div class="pd">'+p.note+'</div>'+
      '<div class="pm"><div><b>'+cs.length+'</b>in flight</div><div><b>'+ready+'</b>ready</div>'+
      '<div><b>'+appr+'</b>to decide</div><div style="flex:1;min-width:100%;margin-top:6px">'+
-     p.rng+' · '+p.term+'</div><div style="min-width:100%;color:var(--ink-3)">'+p.pack+'</div></div></button>';}).join('')+'</div>'+
-  '<div class="note" style="border:0;padding:16px 2px;max-width:74ch">Business Lending is shown with its policy pack '+
-   'in development — a lender rolls products out one at a time, and the platform should say so rather than pretend otherwise.</div>';
+     p.rng+' · '+p.term+'</div><div style="min-width:100%;color:var(--ink-3)">'+o.sku+' · '+p.pack+
+     '</div></div></button>';}).join('')+'</div>'+
+  '<div class="note" style="border:0;padding:16px 2px;max-width:74ch">Each book is licensed on its own and runs '+
+   'on its own — nothing here is a prerequisite for anything else. Business Lending is shown with its policy pack '+
+   'in development: a lender rolls products out one at a time, and the platform should say so rather than pretend '+
+   'otherwise. <button class="lnk" id="tolic">Review licensing →</button></div>';
   $$('[data-p]').forEach(b=>b.onclick=()=>{PROD=b.dataset.p;go('queue');});
+  const tl=$('#tolic'); if(tl)tl.onclick=()=>go('lic');
+}
+
+/* ═══════════ LICENSING ═══════════
+   The commercial model made visible and enforced in the same place. Toggling a
+   line here is not a pricing preview — it changes what the origination floor
+   will let an officer open, which is the only honest way to demonstrate that
+   the lines are genuinely independent rather than a price list over one blob. */
+function renderLicensing(){
+  const q=quote(LIC);
+  const rows=Object.entries(OFFERINGS).map(([k,o])=>{
+    const p=PRODUCTS[k], on=LIC.has(k), only=on&&LIC.size===1;
+    return '<div class="lrow'+(on?' on':'')+'">'+
+     '<button class="ltog" data-lic="'+k+'"'+(only?' disabled title="At least one line must be licensed"':'')+
+       ' role="switch" aria-checked="'+on+'" aria-label="'+o.n+'">'+
+       '<span class="lknob"></span></button>'+
+     '<div class="lmain"><div class="lname">'+o.n+'<span class="lsku">'+o.sku+'</span>'+
+       (p.live?'':'<span class="pflag">pack in development</span>')+'</div>'+
+       '<div class="lholds">'+o.holds+'</div>'+
+       '<div class="ladds">'+o.adds+'</div></div>'+
+     '<div class="lprice"><b>'+money(o.list)+'</b><span>per year</span></div></div>';}).join('');
+
+  const saving=q.disc>0
+   ? '<div class="qline disc"><span>'+q.label+' — '+Math.round(q.tier.disc*100)+'% multi-line discount</span>'+
+     '<b>−'+money(q.disc)+'</b></div>'
+   : '<div class="qline muted"><span>Add a second line for 12% · three for 18% · all four for 25%</span><b>—</b></div>';
+
+  $('#sc-lic').innerHTML='<div class="hero"><h1>What this lender has bought</h1>'+
+   '<p>Four independently licensed books. Each one stands alone — a lender that only writes vehicle finance '+
+   'licenses Vehicle &amp; Asset Finance and gets a complete origination floor for it, with no dependency on any '+
+   'other line. Combining lines discounts on count, so no combination is left without a benefit.</p></div>'+
+   '<div class="lgrid"><div class="pane"><div class="sect"><h3>Lines · toggle to see entitlement enforced</h3></div>'+
+     rows+'</div>'+
+   '<div class="pane qpanel"><div class="sect"><h3>Annual licence</h3></div><div class="qbody">'+
+     '<div class="qline"><span>'+q.lines.length+' of 4 lines · list</span><b>'+money(q.list)+'</b></div>'+
+     saving+
+     '<div class="qline tot"><span>Payable</span><b>'+money(q.payable)+'</b></div>'+
+     (q.lines.length>1?'<div class="qeff">'+money(Math.round(q.payable/q.lines.length))+
+       ' effective per line · '+money(q.disc)+' saved against buying separately</div>':'')+
+     '<div class="qnote"><b>Indicative list pricing.</b> These figures are configuration, not a rate card — '+
+     'set them in <code>OFFERINGS</code>. Volume, term and implementation are priced separately.</div>'+
+   '</div></div></div>'+
+   '<div class="note" style="border:0;padding:16px 2px;max-width:78ch">Entitlement is enforced, not displayed. '+
+   'Turn a line off and its book locks on the Products screen, it can no longer be pinned, and an officer standing '+
+   'in it is moved to a book they can work rather than left on a dead queue. The cases themselves are untouched — '+
+   'an entitlement lapse must never destroy a lender’s data.</div>';
+
+  $$('[data-lic]').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.lic;
+    if(LIC.has(k)){ if(LIC.size===1)return; LIC.delete(k); } else LIC.add(k);
+    /* If the officer was standing in a book that just went dark, move them to
+       one they can actually work rather than leaving them on a dead queue. */
+    if(!enabled(PROD)){ const f=Object.keys(PRODUCTS).find(enabled); if(f)PROD=f; }
+    renderLicensing();
+    toast(OFFERINGS[k].n+(LIC.has(k)?' licensed':' unlicensed')+' · '+money(quote(LIC).payable)+'/yr');
+  });
 }
 
 /* ═══════════ APPLICATION SIMULATOR ═══════════ */
@@ -4029,6 +4215,7 @@ function go(v){
   open=null; $$('.screen').forEach(s=>s.classList.remove('on'));
   if(v==='prod'){renderProducts();$('#sc-prod').classList.add('on');}
   else if(v==='rules'){renderRules();$('#sc-rules').classList.add('on');}
+  else if(v==='lic'){renderLicensing();$('#sc-lic').classList.add('on');}
   else if(v==='new'){renderNew();$('#sc-new').classList.add('on');}
   else if(v==='portal'){renderPortal();$('#sc-portal').classList.add('on');}
   else{renderQueue();$('#sc-queue').classList.add('on');}

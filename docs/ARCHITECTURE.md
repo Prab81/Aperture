@@ -1,8 +1,10 @@
 # Architecture — Aperture
 
-**Version:** 0.1
-**Last Updated:** 2026-07-25
-**Status:** Blueprint (pre-implementation)
+**Version:** 0.3
+**Last Updated:** 2026-09-11
+**Status:** Blueprint (pre-implementation) — §14 is implemented in the demonstrator only
+
+> **Read this first.** Sections 1–13 describe a target architecture. There is no `src/` and no running platform: no kernel, no scheduler, no agent has called a model against real evidence. What exists today is a browser demonstrator (`mocks/aperture-console.html`) and this specification. Section 14 is the exception — the offering and entitlement model is built and tested in the demonstrator.
 
 ---
 
@@ -439,6 +441,40 @@ expected_outcome: REFER
 
 Nine scenarios ship, covering the full decision surface — clean approve, thin file, undisclosed debt, income mismatch, fraud signals, hardship history, self-employed complexity, expense blowout, document quality failure. Each has an expected outcome and doubles as an end-to-end regression test (see `docs/TEST_SCENARIOS.md`).
 
+### 7.2 MCP as the extension boundary — and where it deliberately stops
+
+*Added 2026-09-11, answering "are we using MCP?". We were not, anywhere. The decision is to adopt it for one specific boundary and to keep it out of another, because the two have different threat models.*
+
+**Two classes of integration, not one.**
+
+| | **Core ports** (§7) | **Extension surface** (MCP) |
+|---|---|---|
+| Examples | Bureau pull, DVS check, PPSR search, CoreLogic AVM | A lender's own fraud service, core banking, internal watchlist, bespoke scorecard |
+| Who chooses to call it | Orchestrator code, from the execution plan | An agent, at reasoning time |
+| Contract | Typed `Protocol`, versioned, compile-checked | Self-describing MCP tool schema |
+| Known at build time | Yes — eight of them, named | No — different for every customer |
+| Transport | Direct adapter | MCP server, run by the lender |
+
+**Core ports stay plain typed interfaces. They are not exposed as MCP tools.**
+
+The reason is a security property, not an aesthetic one. MCP tool descriptions are model-readable text, and tool selection is a model decision. Putting the bureau pull behind MCP would mean a model reads a description to decide whether and how to call the single most consequential integration in a regulated credit decision. That is a prompt-injection surface — and the content these agents process is adversarial by construction: applicant-supplied documents, which the Fraud & Integrity agent exists precisely because people forge.
+
+There is also nothing to gain. These eight ports are known at build time, called from a deterministic plan, and never chosen dynamically. MCP solves discovery and dynamic tool selection; neither is a problem we have here.
+
+**The extension surface is where MCP earns its place.**
+
+Every lender has services we cannot anticipate — an internal fraud engine, a core banking system, a bespoke watchlist. Today each one is a hand-written adapter per customer: it does not scale, it makes every deal a delivery project, and it is not sellable. With MCP the lender writes a server against a published contract and Aperture consumes it. That converts integration from professional services into an ecosystem, which bears directly on the commercial model in §14.
+
+**Constraints on any MCP-sourced tool, enforced at the gateway rather than requested in prompts:**
+
+1. **Advisory only.** An MCP tool may contribute *evidence*. It may never contribute a *decision*. NREQ-009 is unchanged: the policy engine computes the number that decides the loan, and it reads only from typed ports.
+2. **Declared and pinned per plan.** A case pins the MCP servers available to it at instantiation, exactly as it pins the policy pack. A tool appearing mid-case does not join the run.
+3. **Findings from MCP tools carry their origin.** Provenance names the server and tool version, so a finding sourced from a customer-supplied service is distinguishable in the audit trail from one sourced from a contracted bureau.
+4. **Tool descriptions are untrusted input.** They are data, not instructions, and are excluded from any prompt region that carries instruction authority.
+5. **PII redaction applies before egress**, on the same terms as the LLM gateway (§8). An MCP server is an external service unless it is demonstrably in the lender's own boundary.
+
+**Status: specified, not built.** No MCP client exists in the codebase. This section defines the target so the boundary is settled before the first customer integration forces an ad-hoc answer.
+
 ---
 
 ## 8. LLM Gateway
@@ -596,3 +632,62 @@ Written down explicitly, because it is what the sales conversation turns on.
 5. **Replayable everything.** Demos, audits, regression tests and policy back-tests are all the same mechanism. One capability, four sales objections answered.
 6. **Local-first inference.** Customer financial data never has to leave the perimeter. A security review that could have taken months becomes a configuration question.
 7. **Product-agnostic kernel.** Secured lending is a plan file plus a policy pack. The buyer sees their whole roadmap, not just the first product.
+
+---
+
+## 14. Offerings, Entitlement & Packaging
+
+*Added 2026-09-11 (REQ-119–123). The kernel was always product-agnostic; the commercial model was not. This section makes the suite sellable one line at a time.*
+
+### 14.1 Product ≠ Offering
+
+Two objects, deliberately distinct:
+
+- A **product** is what a borrower applies for — a personal loan, a vehicle loan. It owns a policy pack, an agent roster delta and an evidence schedule.
+- An **offering** is what a lender licenses — a SKU with a commercial name, a price, and the set of products it contains.
+
+The mapping is **many-to-one**. Today every offering holds exactly one product, but Consumer Credit is the line that will hold cards and overdrafts. Modelling them as one object would make that addition a commercial re-cut rather than a configuration change.
+
+```
+OFFERING  APX-CC   Consumer Credit          → PRODUCT  Personal Loan   [→ Cards, Overdraft]
+OFFERING  APX-VAF  Vehicle & Asset Finance  → PRODUCT  Vehicle & Asset Finance
+OFFERING  APX-HL   Home Lending             → PRODUCT  Home Loan
+OFFERING  APX-BL   Business Lending         → PRODUCT  Business Lending
+```
+
+### 14.2 Three axes, never collapsed
+
+| Axis | Question | Owner |
+|---|---|---|
+| `live` | Has the policy pack been built? | Delivery |
+| `licensed` | Has this lender bought the SKU? | Commercial |
+| `enabled` | Both — can an officer open it? | Derived |
+
+These are reported differently on screen. *Not licensed* is a purchase away; *policy pack in development* is not. A buyer shown one message for both cannot tell a sales question from a delivery one — which is exactly the confusion that loses a deal cycle.
+
+### 14.3 Entitlement is enforced, not displayed
+
+The licensed set gates the running system: an unlicensed book cannot be pinned, its queue is unreachable, and an officer standing in a revoked book is relocated to one they can work rather than stranded on a dead queue.
+
+**Revocation removes access, never records.** Cases, documents, events and decisions survive intact and return on re-licensing. Retention obligations under the NCCP and the Privacy Act attach to the lender's records regardless of the vendor's commercial arrangement — implementing entitlement as deletion would put a commercial lever on a regulatory obligation.
+
+### 14.4 Bundling discounts on count
+
+12% at two lines, 18% at three, 25% at four. Named combinations ("Secured Portfolio", "Full Origination Suite") are **labels only** and never determine price.
+
+A named-combination matrix was built first and rejected: Consumer Credit + Home Lending matched no entry and drew no discount. Any table of named combinations leaves holes, and a lender who lands in one reads it as a pricing trick rather than an oversight. Two invariants are asserted across all fifteen non-empty subsets — every multi-line selection attracts a discount, and a bundled price is never higher than the same lines bought separately.
+
+### 14.5 Relationship to authorisation
+
+Entitlement and authority are different layers and must not be merged:
+
+- **Entitlement** (this section) gates *which book* a lender may operate at all. Tenant-scoped, commercial.
+- **Delegated authority** (REQ-103, STORY-121) gates *what an officer may approve within a book*. User-scoped, regulatory.
+
+A fully licensed lender still has officers who cannot approve above their delegation. A future authentication layer sits above both and identifies the officer; it does not replace either.
+
+### 14.6 Status
+
+Implemented in the demonstrator (`mocks/aperture-console.html`), covered by `tests/10-licensing.test.js`. In the production platform, entitlement belongs in the tenant configuration read at case instantiation and pinned to the case alongside the policy pack, so a decision made under a lapsed licence remains reconstructable.
+
+**List prices in `OFFERINGS` are indicative configuration, not a rate card.**

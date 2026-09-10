@@ -4,6 +4,40 @@ All notable changes to this project. Newest first.
 
 ---
 
+## [0.5.0] — 2026-09-11 — Four books you can buy one at a time
+
+### Added — commercial model (REQ-119–123, STORY-146–148)
+- **Offerings are now separate objects from products.** A product is what a borrower applies for; an offering is what a lender buys. Keyed identically today, deliberately many-to-one in shape — Consumer Credit will absorb cards and overdrafts without the commercial model being re-cut.
+- **Four independently licensed books.** Consumer Credit (`APX-CC`), Vehicle & Asset Finance (`APX-VAF`), Home Lending (`APX-HL`), Business Lending (`APX-BL`). Each is sold on its own and runs on its own — a lender licensing only vehicle finance gets a complete origination floor for it, with no dependency on any other line. Asserted per line in the suite rather than claimed.
+- **Entitlement is enforced, not displayed.** An unlicensed book locks, cannot be pinned, and an officer standing in a revoked book is moved to one they can work. Revocation retains every case, document and event — an entitlement lapse must never destroy a lender's records.
+- **Three states kept distinct:** *licensed* (bought), *live* (built), *enabled* (both). "Not licensed" and "policy pack in development" read differently on screen, because one is a purchase away and the other is not.
+- **Licensing screen** — the commercial model made visible and operable. Toggle a line and watch the floor change, which is the only honest way to demonstrate that the lines are genuinely independent rather than a price list over one blob.
+- **Count-based bundling** — 12% at two lines, 18% at three, 25% at four. Named combinations survive as labels only.
+
+### Changed
+- A combination-matrix bundle table was implemented first and replaced. Consumer Credit + Home Lending matched no named bundle and drew no discount; a lender landing in that hole reads it as a pricing trick. Two invariants now hold across all fifteen non-empty subsets: every multi-line selection benefits, and a bundle is never dearer than the lines bought separately.
+
+### Fixed
+- **Product cards failed WCAG 2.5.3 (Label in Name).** The accessible name read "Consumer Credit" while the visible name read "Personal Loan", so voice control could not address the card. Accessible names now begin with the visible name. Found by inspecting the rendered accessibility tree, not by the suite — the a11y tests checked that labels exist, not that they contain the visible text. Now covered.
+
+### Verified
+141 tests, 10 suites, all passing — 11 new licensing tests plus the Label-in-Name check. Entitlement enforcement confirmed live in-browser: revoking two lines locked both books, left the third open, kept the unbuilt one distinct, and repriced correctly from $780,000 to $330,000.
+
+### Note
+List prices in `OFFERINGS` are **indicative configuration, not a rate card**, and are labelled as such on screen. Set them deliberately before any customer sees them.
+
+---
+
+## [0.4.0] — 2026-09-11 — Contrast, and a repository
+
+### Added
+- **Version control.** The project is now a git repository. `v0.3-baseline` tags the state as deployed; work continues on `v0.4-product-lines`.
+
+### Fixed
+- **UI contrast in both themes.** Secondary text failed WCAG AA at 3.76:1 (light) and 3.27:1 (dark) against the surfaces it sits on — the token used for every small label in the interface. Now 5.40:1 and 5.12:1. Borders raised from 1.49:1 to 2.76:1; the light ground deepened so panels separate from it.
+
+---
+
 ## [0.3.0] — 2026-07-26 — Product suite, application intake, document portal
 
 ### Added — multi-product
@@ -111,12 +145,4 @@ Specification and design groundwork. No application code yet.
 
 ### Environment verified
 Ollama at `localhost:11434` with `gpt-oss:20b`, `qwen3:30b`, `qwen3-coder:30b`, `qwen2.5:14b-instruct`, `gemma4`. Node 24.12, Python 3.11.15 (uv) and 3.14, Claude CLI available.
-
-## [0.4.0] — 2026-09-11 — Contrast, and a repository
-
-### Added
-- **Version control.** The project is now a git repository. `v0.3-baseline` tags the state as deployed; work continues on `v0.4-product-lines`.
-
-### Fixed
-- **UI contrast in both themes.** Secondary text failed WCAG AA at 3.76:1 (light) and 3.27:1 (dark) against the surfaces it sits on — the token used for every small label in the interface. Now 5.40:1 and 5.12:1. Borders raised from 1.49:1 to 2.76:1; the light ground deepened so panels separate from it.
 

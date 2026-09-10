@@ -2445,3 +2445,79 @@ Written after the test suite caught authored NSR values that did not reconcile t
 
 #### Change History
 - [2026-07-26] Created
+
+---
+
+### STORY-146: Offering model separate from product model
+**Status:** Done
+**Priority:** P0
+**PRD Ref:** REQ-119, REQ-120
+**Last Updated:** 2026-09-11
+
+**As a** vendor selling into tier-2 and tier-3 Australian lenders,
+**I want** what a lender buys modelled separately from what a borrower applies for,
+**So that** a line can be sold on its own and can later hold more than one product without the commercial model being re-cut.
+
+#### Acceptance Criteria
+- [x] AC1: `OFFERINGS` covers `PRODUCTS` exactly, keyed identically, with a unique SKU per line
+- [x] AC2: An offering carries its commercial name, the products it holds, the agents and packs it activates, and its list price
+- [x] AC3: Each line is fully operable as the only licensed line — complete agent roster, reachable queue, no dependency on any other line
+- [x] AC4: An automated test asserts standalone operability per line rather than accepting it as a design claim
+- [x] AC5: Edge case — the offering name and the product name may differ, and the difference must not break the accessible name of any control (WCAG 2.5.3)
+
+#### Technical Notes
+The mapping is 1:1 today and deliberately many-to-one in shape. Consumer Credit is the line that will absorb cards and overdrafts. Naming the offering "Consumer Credit" while the product remains "Personal Loan" surfaced a Label-in-Name defect on the product cards, caught during visual verification and now covered by a test.
+
+#### Change History
+- [2026-09-11] Created from REQ-119 after the monetisation restructure
+
+---
+
+### STORY-147: Entitlement enforced at runtime
+**Status:** Done
+**Priority:** P0
+**PRD Ref:** REQ-121, REQ-123
+**Last Updated:** 2026-09-11
+
+**As a** lender who has licensed two of four books,
+**I want** the floor to reflect exactly what I have bought,
+**So that** entitlement is a property of the running system rather than a line in a contract.
+
+#### Acceptance Criteria
+- [x] AC1: An unlicensed book locks on the product selector and cannot be pinned
+- [x] AC2: *Not licensed* and *policy pack in development* render as visibly different states with different copy
+- [x] AC3: Revoking the pinned book moves the officer to a workable one rather than leaving a dead queue
+- [x] AC4: Revoking a licence retains every case, document and event belonging to that book
+- [x] AC5: Edge case — the licensed set can never be emptied; the last remaining line is not revocable
+- [x] AC6: Entitlement toggles expose `role="switch"` with `aria-checked` tracking actual state
+
+#### Technical Notes
+Three axes are kept distinct in code: `live` (built), `licensed` (bought), `enabled` (both). Collapsing them would make a purchasable gap and an unbuilt one read identically to a buyer.
+
+#### Change History
+- [2026-09-11] Created from REQ-121
+
+---
+
+### STORY-148: Count-based multi-line bundling
+**Status:** Done
+**Priority:** P1
+**PRD Ref:** REQ-122
+**Last Updated:** 2026-09-11
+
+**As a** lender combining two or more books,
+**I want** the discount to depend on how many lines I take,
+**So that** no combination I choose leaves me worse off than one someone else thought to name.
+
+#### Acceptance Criteria
+- [x] AC1: Discount is a function of line count — 12% at two, 18% at three, 25% at four
+- [x] AC2: Named combinations are labels only and never determine price
+- [x] AC3: Every multi-line subset attracts a discount — asserted across all 15 non-empty subsets
+- [x] AC4: A bundled price is never higher than the same lines bought separately — asserted across all 15 subsets
+- [x] AC5: Edge case — an unnamed combination still prices and is described ("2-line bundle")
+
+#### Technical Notes
+A named-combination matrix was implemented first and replaced. Consumer Credit + Home Lending matched no entry and drew no discount — a hole that reads as a pricing trick. Count is defensible in a meeting and impossible to fall through. List prices are indicative configuration in `OFFERINGS`, not a rate card.
+
+#### Change History
+- [2026-09-11] Created from REQ-122; replaced the rejected combination-matrix approach
