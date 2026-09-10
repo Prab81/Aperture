@@ -37,7 +37,7 @@ suite('10 · licensing & entitlement', () => {
     // SME is bought but not built. Those are different states and the model
     // must keep them apart, or "not licensed" and "not finished" become the
     // same message to a buyer.
-    eq(page.evalIn('licensed("SME")'), true, 'Business Lending is licensed');
+    eq(page.evalIn('licensed("SME")'), true, 'Business Loans is licensed');
     eq(page.evalIn('PRODUCTS.SME.live'), 0, 'but its policy pack is not built');
     eq(page.evalIn('enabled("SME")'), false, 'so it cannot be opened');
     eq(page.evalIn('enabled("PL")'), true, 'a licensed, built line is openable');
@@ -144,7 +144,7 @@ suite('10 · licensing & entitlement', () => {
 
   test('a product card\'s accessible name starts with its visible name (WCAG 2.5.3)', () => {
     // The offering name and the product name are close but not identical
-    // ("Consumer Credit" vs "Personal Loan"). If the accessible name drops the
+    // (the offering is the plural book, the product is singular). If the
     // visible one, voice control cannot address the card at all.
     setLic(page, ['PL', 'SME']);
     page.evalIn('go("prod")');

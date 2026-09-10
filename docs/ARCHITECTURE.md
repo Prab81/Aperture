@@ -646,13 +646,13 @@ Two objects, deliberately distinct:
 - A **product** is what a borrower applies for — a personal loan, a vehicle loan. It owns a policy pack, an agent roster delta and an evidence schedule.
 - An **offering** is what a lender licenses — a SKU with a commercial name, a price, and the set of products it contains.
 
-The mapping is **many-to-one**. Today every offering holds exactly one product, but Consumer Credit is the line that will hold cards and overdrafts. Modelling them as one object would make that addition a commercial re-cut rather than a configuration change.
+The mapping is **many-to-one**. Today every offering holds exactly one product, but the Personal Loans book is the line that will hold cards and overdrafts. Modelling them as one object would make that addition a commercial re-cut rather than a configuration change.
 
 ```
-OFFERING  APX-CC   Consumer Credit          → PRODUCT  Personal Loan   [→ Cards, Overdraft]
-OFFERING  APX-VAF  Vehicle & Asset Finance  → PRODUCT  Vehicle & Asset Finance
-OFFERING  APX-HL   Home Lending             → PRODUCT  Home Loan
-OFFERING  APX-BL   Business Lending         → PRODUCT  Business Lending
+OFFERING  APX-PL   Personal Loans   → PRODUCT  Personal Loan   [→ Cards, Overdraft]
+OFFERING  APX-VL   Vehicle Loans    → PRODUCT  Vehicle Loan
+OFFERING  APX-HL   Home Loans       → PRODUCT  Home Loan
+OFFERING  APX-BL   Business Loans   → PRODUCT  Business Loan
 ```
 
 ### 14.2 Three axes, never collapsed
@@ -675,7 +675,7 @@ The licensed set gates the running system: an unlicensed book cannot be pinned, 
 
 12% at two lines, 18% at three, 25% at four. Named combinations ("Secured Portfolio", "Full Origination Suite") are **labels only** and never determine price.
 
-A named-combination matrix was built first and rejected: Consumer Credit + Home Lending matched no entry and drew no discount. Any table of named combinations leaves holes, and a lender who lands in one reads it as a pricing trick rather than an oversight. Two invariants are asserted across all fifteen non-empty subsets — every multi-line selection attracts a discount, and a bundled price is never higher than the same lines bought separately.
+A named-combination matrix was built first and rejected: Personal Loans + Home Loans matched no entry and drew no discount. Any table of named combinations leaves holes, and a lender who lands in one reads it as a pricing trick rather than an oversight. Two invariants are asserted across all fifteen non-empty subsets — every multi-line selection attracts a discount, and a bundled price is never higher than the same lines bought separately.
 
 ### 14.5 Relationship to authorisation
 

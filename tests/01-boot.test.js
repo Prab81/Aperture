@@ -44,7 +44,7 @@ suite('01 · boot', () => {
 
     const disabled = cards.filter(c => c.disabled);
     eq(disabled.length, 1, 'exactly one product should be shown as not yet live');
-    eq(disabled[0].dataset.p, 'SME', 'Business Lending is the product whose policy pack is in development');
+    eq(disabled[0].dataset.p, 'SME', 'Business Loans is the book whose policy pack is in development');
     ok(disabled[0].classList.contains('off'), 'the disabled card must also be styled as unavailable, not disabled-but-identical');
 
     // every live card is enabled and carries the product's own copy
@@ -99,7 +99,7 @@ suite('01 · boot', () => {
     page.click(auto);
     eq(page.evalIn('PROD'), 'AUTO', 'clicking a product card must pin the active product');
     ok(page.$('#sc-queue').classList.contains('on'), 'and land the officer on that product\'s work queue');
-    includes(page.text('#prodchip'), 'Vehicle & Asset Finance', 'the queue must state which book is open');
+    includes(page.text('#prodchip'), 'Vehicle Loan', 'the queue must state which book is open');
     page.evalIn('PROD="PL"; go("prod");');
   });
 

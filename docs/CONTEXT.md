@@ -410,7 +410,7 @@ The suite was modelled as one thing a lender either has or does not have. `PRODU
 The user asked to separate Vehicle and Business from the unsecured and home lending lines into three or four independent standing offerings with optional combination. Two ambiguities were resolved before building: "CC" means the existing unsecured personal loan line (Consumer Credit), not a card product; and the model is independent SKUs with a bundle discount, not a core-platform-plus-modules model.
 
 ### Decision / Finding
-A **product** is what a borrower applies for. An **offering** is what a lender buys. They are now separate objects (`PRODUCTS` / `OFFERINGS`), keyed identically but deliberately many-to-one in shape, so Consumer Credit can later hold cards and overdrafts without the commercial model being re-cut.
+A **product** is what a borrower applies for. An **offering** is what a lender buys. They are now separate objects (`PRODUCTS` / `OFFERINGS`), keyed identically but deliberately many-to-one in shape, so Personal Loans can later hold cards and overdrafts without the commercial model being re-cut.
 
 Three axes are kept distinct rather than collapsed into one availability flag:
 - `live` — has the policy pack been built? (product readiness)
@@ -424,7 +424,7 @@ Entitlement is enforced, not displayed: an unlicensed book locks, cannot be pinn
 
 **Why three axes, not one:** *not licensed* is a purchase away; *pack in development* is not. A buyer shown one message for both cannot tell a sales question from a delivery one.
 
-**Why count-based bundling.** A named-combination matrix was implemented first and rejected. Consumer Credit + Home Lending matched no entry and drew no discount — a hole a lender reads as a pricing trick rather than an oversight. Discount now depends only on how many lines are taken, with named combinations surviving as labels. Two invariants are asserted across all fifteen non-empty subsets: every multi-line selection benefits, and a bundle is never dearer than the lines bought separately.
+**Why count-based bundling.** A named-combination matrix was implemented first and rejected. Personal Loans + Home Loans matched no entry and drew no discount — a hole a lender reads as a pricing trick rather than an oversight. Discount now depends only on how many lines are taken, with named combinations surviving as labels. Two invariants are asserted across all fifteen non-empty subsets: every multi-line selection benefits, and a bundle is never dearer than the lines bought separately.
 
 **Why revocation retains data:** retention obligations under the NCCP and the Privacy Act attach to the lender's records regardless of the vendor's commercial arrangement. Implementing entitlement as deletion would put a commercial lever on a regulatory obligation.
 
@@ -452,5 +452,25 @@ Found by inspecting the rendered accessibility tree during visual verification, 
 
 ### Implications
 Any control whose commercial name differs from its displayed name carries this risk. The rule is that the accessible name starts with the visible one and adds to it, never replaces it.
+
+---
+
+## [2026-09-11] — Offering Names Aligned To Loan Types
+**Type:** Decision
+**Impact:** Low
+
+### Context
+The first packaging pass gave offerings distinct commercial names — "Consumer Credit", "Vehicle & Asset Finance", "Home Lending", "Business Lending" — while products kept theirs. The user asked to keep the existing loan-type names throughout: personal, vehicle, home, business.
+
+### Decision / Finding
+Offerings are now the plural book (`Personal Loans`, `Vehicle Loans`, `Home Loans`, `Business Loans`); products stay singular (`Personal Loan`, `Vehicle Loan`, `Home Loan`, `Business Loan`). SKUs follow: `APX-PL`, `APX-VL`, `APX-HL`, `APX-BL`. Two products were renamed to match: "Vehicle & Asset Finance" → "Vehicle Loan", "Business Lending" → "Business Loan".
+
+### Rationale
+A lender's staff, policy documents and customers all say "vehicle loan". A separate commercial vocabulary buys nothing here and costs recognition in a demo — the buyer has to translate. The product/offering *split* is still worth keeping (a book will later hold more than one product); only the naming divergence was dropped.
+
+Aligning the names also retired the Label-in-Name mismatch at its source, so the card's accessible name is now the product name plus its state. The WCAG 2.5.3 test stays regardless: the model still permits the two names to diverge, and the next divergence should fail loudly rather than silently.
+
+### Implications
+Historic entries above retain the old names deliberately — they record what was true when written. Any future offering that genuinely needs its own commercial name must re-check the accessible-name rule.
 
 ---

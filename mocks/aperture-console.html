@@ -1018,21 +1018,23 @@ const PRODUCTS={
  PL:{n:'Personal Loan',sub:'Unsecured',pack:'au_unsecured_pl@2.3.0',plan:'unsecured_personal_loan@1.0.0',
    secured:0,live:1,rng:'$5,000 – $75,000',term:'12 – 84 months',
    note:'The reference flow. Identity, documents, income, expenses, bureau, fraud, serviceability.'},
- AUTO:{n:'Vehicle & Asset Finance',sub:'Secured',pack:'au_auto_secured@1.4.0',plan:'secured_auto_loan@1.0.0',
+ AUTO:{n:'Vehicle Loan',sub:'Secured',pack:'au_auto_secured@1.4.0',plan:'secured_auto_loan@1.0.0',
    secured:1,live:1,rng:'$10,000 – $150,000',term:'24 – 84 months',
    note:'Adds collateral: valuation, PPSR encumbrance search, NEVDIS write-off and theft status, LVR.'},
  HOME:{n:'Home Loan',sub:'Secured · residential',pack:'au_resi_mortgage@3.1.0',plan:'resi_mortgage@1.0.0',
    secured:1,live:1,rng:'$100,000 – $2,000,000',term:'10 – 30 years',
    note:'Adds property valuation, title search, deposit sourcing, LMI and multi-applicant handling.'},
- SME:{n:'Business Lending',sub:'Secured & unsecured',pack:'au_sme@0.9.0-draft',plan:'sme_lending@0.9.0',
+ SME:{n:'Business Loan',sub:'Secured & unsecured',pack:'au_sme@0.9.0-draft',plan:'sme_lending@0.9.0',
    secured:1,live:0,rng:'$20,000 – $500,000',term:'12 – 60 months',
    note:'Entity verification, financial statement spreading, director guarantees. Policy pack in development.'}};
 
 /* ═══════════ OFFERINGS & ENTITLEMENT ═══════════
    A *product* is what a borrower applies for. An *offering* is what a lender
    buys. They are deliberately separate objects: today the mapping is 1:1, but
-   Consumer Credit is the line that will later hold cards and overdrafts, and
-   it should absorb them without the commercial model being re-cut.
+   the Personal Loans book is the line that will later hold cards and
+   overdrafts, and it should absorb them without the commercial model being
+   re-cut. Product names stay singular (what a borrower applies for); offering
+   names are the plural book (what a lender licenses).
 
    Three axes decide whether a book can be worked, and they are NOT the same
    thing — conflating them is how a sales conversation gets confused with a
@@ -1042,22 +1044,22 @@ const PRODUCTS={
      enabled    — live AND licensed                 (can an officer open it)
    A locked book therefore reads differently from an unbuilt one on screen. */
 const OFFERINGS={
- PL:  {sku:'APX-CC',  n:'Consumer Credit',          list:180000,
-   holds:'Personal loans, unsecured. Extends to cards and overdrafts on the same pack.',
+ PL:  {sku:'APX-PL',  n:'Personal Loans',  list:180000,
+   holds:'Unsecured personal lending. Extends to cards and overdrafts on the same pack.',
    adds:'12 agents · au_unsecured_pl · bureau, identity, AML, banking, employer ports'},
- AUTO:{sku:'APX-VAF', n:'Vehicle & Asset Finance',  list:165000,
+ AUTO:{sku:'APX-VL',  n:'Vehicle Loans',   list:165000,
    holds:'Motor vehicle, marine and equipment finance against the asset.',
    adds:'+ Collateral & Security agent · Redbook valuation, PPSR, NEVDIS ports'},
- HOME:{sku:'APX-HL',  n:'Home Lending',             list:240000,
+ HOME:{sku:'APX-HL',  n:'Home Loans',      list:240000,
    holds:'Owner-occupier and investment residential mortgages.',
    adds:'+ Collateral & Security agent · CoreLogic AVM, land titles, LMI referral'},
- SME: {sku:'APX-BL',  n:'Business Lending',         list:195000,
+ SME: {sku:'APX-BL',  n:'Business Loans',  list:195000,
    holds:'Secured and unsecured commercial lending to operating entities.',
    adds:'+ entity verification, financial statement spreading, director guarantees'}};
 
 /* Bundling discounts on COUNT, not on which particular lines were chosen.
    A combination-matrix was tried first and rejected: any table of named
-   combinations leaves holes (Consumer Credit + Home Lending matched nothing
+   combinations leaves holes (Personal Loans + Home Loans matched nothing
    and drew no discount), and a lender who lands in a hole reads it as a
    pricing trick rather than an oversight. Count is defensible in a meeting
    and impossible to fall through.
@@ -3513,10 +3515,10 @@ function renderProducts(){
       ? '<span class="pflag">pack in development</span>'
       : '<span class="pflag lock">◼ not licensed</span>');
     /* The accessible name must START with the visible one (WCAG 2.5.3), or
-       "click Personal Loan" matches nothing under voice control — the offering
-       name and the product name are close but not identical. */
+       "click Personal Loan" matches nothing under voice control. Product and
+       offering names are aligned now, so the state is all that gets appended. */
     return '<button class="pcard'+cls+'" data-p="'+k+'"'+(on?'':' disabled')+
-     ' aria-label="'+p.n+' — '+o.n+' line'+(on?'':(lic?', policy pack in development':', not licensed'))+'">'+
+     ' aria-label="'+p.n+(on?'':(lic?' — policy pack in development':' — not licensed'))+'">'+
      '<span class="go">→</span><div class="prow"><span class="pt">'+p.sub+(p.secured?' · collateral':'')+
      '</span>'+flag+'</div>'+
      '<div class="pn">'+p.n+'</div><div class="pd">'+p.note+'</div>'+
@@ -3525,7 +3527,7 @@ function renderProducts(){
      p.rng+' · '+p.term+'</div><div style="min-width:100%;color:var(--ink-3)">'+o.sku+' · '+p.pack+
      '</div></div></button>';}).join('')+'</div>'+
   '<div class="note" style="border:0;padding:16px 2px;max-width:74ch">Each book is licensed on its own and runs '+
-   'on its own — nothing here is a prerequisite for anything else. Business Lending is shown with its policy pack '+
+   'on its own — nothing here is a prerequisite for anything else. Business Loans is shown with its policy pack '+
    'in development: a lender rolls products out one at a time, and the platform should say so rather than pretend '+
    'otherwise. <button class="lnk" id="tolic">Review licensing →</button></div>';
   $$('[data-p]').forEach(b=>b.onclick=()=>{PROD=b.dataset.p;go('queue');});
@@ -3558,7 +3560,7 @@ function renderLicensing(){
 
   $('#sc-lic').innerHTML='<div class="hero"><h1>What this lender has bought</h1>'+
    '<p>Four independently licensed books. Each one stands alone — a lender that only writes vehicle finance '+
-   'licenses Vehicle &amp; Asset Finance and gets a complete origination floor for it, with no dependency on any '+
+   'licenses Vehicle Loans and gets a complete origination floor for it, with no dependency on any '+
    'other line. Combining lines discounts on count, so no combination is left without a benefit.</p></div>'+
    '<div class="lgrid"><div class="pane"><div class="sect"><h3>Lines · toggle to see entitlement enforced</h3></div>'+
      rows+'</div>'+

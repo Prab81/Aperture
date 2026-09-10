@@ -2466,7 +2466,7 @@ Written after the test suite caught authored NSR values that did not reconcile t
 - [x] AC5: Edge case — the offering name and the product name may differ, and the difference must not break the accessible name of any control (WCAG 2.5.3)
 
 #### Technical Notes
-The mapping is 1:1 today and deliberately many-to-one in shape. Consumer Credit is the line that will absorb cards and overdrafts. Naming the offering "Consumer Credit" while the product remains "Personal Loan" surfaced a Label-in-Name defect on the product cards, caught during visual verification and now covered by a test.
+The mapping is 1:1 today and deliberately many-to-one in shape — the Personal Loans book is the line that will absorb cards and overdrafts. Offering names are the plural book (what a lender licenses); product names stay singular (what a borrower applies for). An earlier naming pass used distinct commercial names ("Consumer Credit") and surfaced a Label-in-Name defect on the product cards; names are aligned now, but the test stays because the model still permits them to diverge.
 
 #### Change History
 - [2026-09-11] Created from REQ-119 after the monetisation restructure
@@ -2517,7 +2517,7 @@ Three axes are kept distinct in code: `live` (built), `licensed` (bought), `enab
 - [x] AC5: Edge case — an unnamed combination still prices and is described ("2-line bundle")
 
 #### Technical Notes
-A named-combination matrix was implemented first and replaced. Consumer Credit + Home Lending matched no entry and drew no discount — a hole that reads as a pricing trick. Count is defensible in a meeting and impossible to fall through. List prices are indicative configuration in `OFFERINGS`, not a rate card.
+A named-combination matrix was implemented first and replaced. Personal Loans + Home Loans matched no entry and drew no discount — a hole that reads as a pricing trick. Count is defensible in a meeting and impossible to fall through. List prices are indicative configuration in `OFFERINGS`, not a rate card.
 
 #### Change History
 - [2026-09-11] Created from REQ-122; replaced the rejected combination-matrix approach
