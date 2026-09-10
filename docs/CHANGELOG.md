@@ -1,0 +1,113 @@
+# Changelog — Aperture
+
+All notable changes to this project. Newest first.
+
+---
+
+## [0.3.0] — 2026-07-26 — Product suite, application intake, document portal
+
+### Added — multi-product
+- **Product selector is now the landing screen.** Four products configured; the queue is scoped to the selected one with a change-product chip carrying the active plan and policy pack.
+- `roster()` / `edgesOf()` / `depsOf()` / `orderOf()` make the agent graph, timeline generation and edge rendering product-aware. **A product is a roster delta, a policy pack and an evidence schedule — never a fork of the engine.**
+- **Vehicle & Asset Finance (secured)** — Collateral & Security agent live in the graph: VIN identification, Redbook valuation with confidence band, PPSR encumbrance search, NEVDIS write-off and theft status, LVR, insurance verification. Four cases including a registered Macquarie interest requiring payout and a statutory write-off that makes the asset ineligible security.
+- **Home Loan (secured, residential)** — property valuation with AVM corroboration, title search, encumbrance review, LMI above 80% LVR with premium capitalisation, genuine savings, joint applicants, 3.00% assessment buffer. Three cases including a 12% valuation shortfall.
+- **Business Lending** shown with its policy pack in development and the card disabled — a lender rolls products out one at a time and the platform should say so.
+
+### Added — application intake
+- Manual capture screen with a **randomising simulator**. Eight weighted archetypes: clean, undisclosed liability, weak income verification, poor credit, adverse conduct, hardship recovery, document fraud, hard knockout.
+- Serviceability on simulated cases is **genuinely computed** — amortisation, NSR, UMI, DTI derived from the generated evidence rather than scripted. Loan amount derives from income so ratios land in bands a real applicant would present with.
+- Draft documents can be attached at capture; leaving them empty issues an upload link and the case lands at `AWAITING_DOCUMENTS`.
+
+### Added — document portal
+- Per-case single-use expiring customer link with issue/open/device recorded, outstanding-items list, chase and re-send.
+- Upload surface: three uploads against an `AWAITING` case completes the bundle, flips it to `READY`, and synthesises its agent script if it lacked one.
+
+### Added — documentation
+- `docs/BUILD_LOG.md` — append-only record of what has been built, session by session. `CONTEXT.md` records *why*; the build log records *what exists*.
+
+### Verified
+jsdom, all clean: 4 product cards with 1 correctly disabled · per-product queue scoping (PL 11 / AUTO 4 / HOME 3) · collateral node present in secured graphs with 14/14 agents and 6 collateral findings · all four secured outcomes correct · 40 simulator draws produced 5 distinct verdict classes with 38/40 unique names and 40/40 unique income+amount pairs · simulated cases run end to end with computed serviceability · new-application flow adds to the queue · portal upload transitions `AWAITING` → `READY`.
+
+---
+
+## [0.2.0] — 2026-07-26 — Queue-first origination floor
+
+Requirements pivot plus a rebuilt mock: `mocks/aperture-console.html`.
+
+### Changed
+- **The work queue is now the product's primary surface.** The scenario selector and "Run case" button are gone — that was post-event playback, not an origination system. REQ-040 revised; the agent console is a drill-down from a queue row.
+- **REQ-040 [REVISED]**, **STORY-050 [REVISED]** (AC9/AC10 added for queue entry and background execution), **STORY-014 [REVISED]** (AC7/AC8), **STORY-015 [REVISED]** (AC8–AC12).
+
+### Added — work queue (REQ-060–067, Epic I, 9 stories)
+- Nine explicit lifecycle states. `AUTO_DECLINED` and `FRAUD_HOLD` are terminal without being credit decisions — the first never reaches an officer, the second cannot be resolved by approving the loan.
+- Parallel dispatch: any number of cases process concurrently, with live per-case progress visible in the queue. Leaving a case does not pause it.
+- Twelve seeded applications spanning the outcome surface, plus live arrivals: clean approve, undisclosed debt, fraud hold, weak income verification, poor credit score, expense blowout, hardship recovery, auto-decline, two awaiting documents, one arriving mid-session.
+
+### Added — document intake (REQ-070–078, Epic I stories 094–098)
+- Applicant upload link with issue, open, device and origin recorded; portal view of what was actually submitted.
+- **Merged bundle splitting** — a 14-page scan resolved into five documents (2× payslip, bank statement, licence, Notice of Assessment) with contiguous, complete page ranges.
+- Two-level confidence: classification per document, extraction per entity. A document classified at 0.99 can contain a field at 0.61, and that survives to the reviewer.
+- Field-level provenance — click an entity, its source region highlights; click the region, the entity selects.
+- PII redaction with an entitled reveal, and per-document integrity checks (font metrics, YTD arithmetic footing, producer metadata, alteration signals, cross-case duplicate re-use).
+- Reached from the Document Intelligence node in the graph, because document processing *is* a workflow step rather than something beside it.
+
+### Added — rule library (REQ-080–086, Epic J, 4 stories)
+- Answers the finite-vs-subjective question: the deciding layer is finite (32 deterministic rules across 6 categories, business-editable), the interpreting layer is not (agents establish the facts the rules run on).
+- Add, edit and archive rules without engineering. Archiving is reversible; deletion is not offered.
+- **Credit policy ingestion** — upload the policy document the lender already has, get reviewable candidate rules, each with its own extraction confidence and a citation to the source clause and page.
+- Conflict detection against the active pack, distinguishing contradiction, duplication and narrowing.
+- Back-test promoted to a publication gate: outcomes changed, approval-rate shift, risk-grade migration.
+
+### Verified
+Headless (jsdom): clean init; 3 cases dispatched and running concurrently; all 8 processable cases played to their expected outcome with correct terminal states; document deep-dive reachable from the graph node; entity→source highlighting correct; fraud-hold and auto-decline both un-decidable from the credit queue; auto-decline dispatches 1 of 13 agents; rule archive/restore, policy ingestion, conflict flagging, back-test and publish all functional.
+
+---
+
+## [0.1.1] — 2026-07-25 — Mock design refinement
+
+Design pass over `mocks/aperture-mission-control.html`. No spec changes.
+
+### Fixed
+- **Light theme was broken.** Running-state background resolved to near-white on white, so the single most important state in the console was invisible. Light is now a full re-tune rather than an inversion: dedicated `--run-bg` / `--wait-bg` / `--done-bg` / `--flag-bg` fills per theme, with state colour carried by fill on light where dark carries it on border.
+- Agent state was encoded in dot colour alone — a WCAG 1.4.1 failure and unreadable across a room. Replaced with labelled state chips (`queued` / `running` / `suspended` / `complete` / `decision`).
+- Activity text clipped mid-line against a fixed height. Now clamps cleanly to two lines.
+- Timeline row labels were unreadably small and truncated.
+- Tab panels lacked `role="tabpanel"` / `aria-labelledby`; agent nodes were non-focusable `div`s.
+
+### Added
+- **Stateful graph edges.** Dormant until the upstream agent completes, animated flow while the downstream agent runs, settled afterwards. Verified: exactly four edges go live during phase 2 — the visual proof of the concurrency claim in REQ-004.
+- **Agent inspector.** Clicking any node shows what that agent concluded and what it cited. The screen invited this interaction and previously did not deliver it.
+- **Pre-run case brief.** The console opened as twelve grey boxes reading "idle" — a buyer's first impression. It now states the case, the plan, the pinned policy version, and that inference is local with no data egress.
+- **Vitals hierarchy.** Case confidence and assessor-time-saved promoted to large primary cells; operational counters demoted to a secondary row. Confidence now converges as evidence lands rather than appearing fully formed at the end.
+- Case progress rail across the vitals bar.
+- Event feed given three legible weights — findings assert, conflicts interrupt, routine activity recedes.
+
+### Verified
+Headless render test (jsdom): clean init and clean full-timeline playback across all three scenarios, 13/13 agents complete, 8/8 obligations ticked, inspector populated, edge state transitions correct. Test dependency removed afterwards; no lockfile committed.
+
+---
+
+## [0.1.0] — 2026-07-25 — Blueprint
+
+Specification and design groundwork. No application code yet.
+
+### Added
+- `docs/PRD.md` — product requirements. 7 goals, 45 requirements (functional + non-functional), 5 personas, Australian regulatory obligation map, success metrics, 6 open questions.
+- `docs/ARCHITECTURE.md` — system design. Event-sourced kernel, 13-agent roster with contracts, unsecured personal loan execution graph, deterministic policy engine, 8 integration ports with simulator adapters, 5-provider LLM gateway, front-end architecture, repository layout, data model.
+- `docs/STORIES.md` — 48 stories across 8 epics with acceptance criteria, mapped to requirements and grouped into 3 milestones.
+- `docs/TEST_SCENARIOS.md` — 9 scenarios spanning the decision surface, each serving as both sales demo and automated regression test.
+- `docs/CONTEXT.md` — 7 architectural decision entries with rationale and rejected alternatives.
+- Interactive high-fidelity mock of Mission Control, the credit memo/decision surface and the evidence ledger.
+
+### Decisions
+- Market: Australia / New Zealand. NCCP, CCR, HEM, DVS, CDR, AML/CTF, PPSR.
+- v1 reference product: unsecured personal loan. Collateral agent ships as a working stub to prove the product-agnostic kernel on day one.
+- Stack: Next.js 15 + TypeScript, FastAPI + Python 3.11, WebSocket event stream.
+- Event-sourced core — one mechanism serves the live UI, the audit trail and deterministic replay.
+- Policy arithmetic is deterministic code. LLMs never compute the decision.
+- LLM gateway is local-first (Ollama `gpt-oss:20b` default) with 5 pluggable providers; runs fully offline.
+- Evidence citation enforced at the runtime layer, not requested in prompts.
+- Fraud & Integrity agent is adversarial with standing to dissent; dissent escalates rather than averaging.
+
+### Environment verified
+Ollama at `localhost:11434` with `gpt-oss:20b`, `qwen3:30b`, `qwen3-coder:30b`, `qwen2.5:14b-instruct`, `gemma4`. Node 24.12, Python 3.11.15 (uv) and 3.14, Claude CLI available.

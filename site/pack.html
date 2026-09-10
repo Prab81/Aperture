@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="What Aperture is, what makes it different, where it fits, and what exists today.">
+<meta name="color-scheme" content="light dark">
+<title>Aperture — Product Overview</title>
+</head>
+<body>
+<style>
+:root{
+  --ground:#EBEAE6; --paper:#FCFCFB; --sunk:#F3F2EE;
+  --ink:#15181B; --ink2:#4E555C; --ink3:#828A92;
+  --rule:#D8D6D0; --rule2:#E7E5E0;
+  --accent:#173F5F; --accent-soft:#173F5F14;
+  --bronze:#8E6318; --bronze-soft:#8E631814;
+  --jade:#2C7856; --signal:#A2382F;
+  --serif:Constantia,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --mono:Consolas,ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --ground:#101315; --paper:#171B1E; --sunk:#1C2125;
+  --ink:#E6E7E4; --ink2:#A2ABB2; --ink3:#6E777E;
+  --rule:#2A3034; --rule2:#222829;
+  --accent:#7FB2D9; --accent-soft:#7FB2D91A;
+  --bronze:#D2A45C; --bronze-soft:#D2A45C1A;
+  --jade:#5FBF92; --signal:#DE7268;
+}}
+:root[data-theme="dark"]{
+  --ground:#101315; --paper:#171B1E; --sunk:#1C2125;
+  --ink:#E6E7E4; --ink2:#A2ABB2; --ink3:#6E777E;
+  --rule:#2A3034; --rule2:#222829;
+  --accent:#7FB2D9; --accent-soft:#7FB2D91A;
+  --bronze:#D2A45C; --bronze-soft:#D2A45C1A;
+  --jade:#5FBF92; --signal:#DE7268;
+}
+:root[data-theme="light"]{
+  --ground:#EBEAE6; --paper:#FCFCFB; --sunk:#F3F2EE;
+  --ink:#15181B; --ink2:#4E555C; --ink3:#828A92;
+  --rule:#D8D6D0; --rule2:#E7E5E0;
+  --accent:#173F5F; --accent-soft:#173F5F14;
+  --bronze:#8E6318; --bronze-soft:#8E631814;
+  --jade:#2C7856; --signal:#A2382F;
+}
+
+*{box-sizing:border-box;}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;}
+.doc{max-width:1120px;margin:0 auto;padding:0 26px 90px;}
+.prose{max-width:68ch;}
+h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:400;text-wrap:balance;letter-spacing:-.012em;}
+p{margin:0 0 1em;}
+a{color:var(--accent);}
+.mono{font-family:var(--mono);}
+.num{font-variant-numeric:tabular-nums lining-nums;}
+
+/* ── section scaffolding ── */
+.sec{padding:64px 0;border-top:1px solid var(--rule);}
+.sec:first-of-type{border-top:0;}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink3);display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.eyebrow i{width:22px;height:1px;background:var(--bronze);display:block;flex:none;}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.18;margin-bottom:16px;}
+h3{font-size:21px;line-height:1.3;margin:34px 0 10px;}
+.lede{font-size:19px;line-height:1.6;color:var(--ink2);max-width:64ch;}
+
+/* ── cover ── */
+.cover{padding:74px 0 56px;}
+.wordmark{display:flex;align-items:center;gap:11px;margin-bottom:44px;}
+.wordmark i{width:26px;height:26px;border:1.5px solid var(--bronze);border-radius:50%;position:relative;flex:none;}
+.wordmark i::after{content:"";position:absolute;inset:6px;background:var(--bronze);border-radius:50%;}
+.wordmark b{font-family:var(--serif);font-size:20px;font-weight:400;letter-spacing:.02em;}
+.wordmark span{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink3);border-left:1px solid var(--rule);padding-left:11px;}
+.cover h1{font-size:clamp(38px,6vw,64px);line-height:1.06;max-width:16ch;margin-bottom:22px;}
+.cover .sub{font-size:20px;line-height:1.55;color:var(--ink2);max-width:56ch;}
+.for{margin-top:38px;padding-top:20px;border-top:1px solid var(--rule);
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink3);
+  display:flex;gap:26px;flex-wrap:wrap;}
+
+/* ── stat strip ── */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule);margin:34px 0 0;}
+.stat{background:var(--paper);padding:20px 20px 18px;}
+.stat b{display:block;font-family:var(--serif);font-size:clamp(28px,3.6vw,38px);line-height:1;
+  letter-spacing:-.03em;font-variant-numeric:tabular-nums lining-nums;}
+.stat b small{font-size:.44em;color:var(--ink3);letter-spacing:0;}
+.stat span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink3);margin-top:9px;line-height:1.5;}
+.stat.hl b{color:var(--bronze);}
+
+/* ── tables ── */
+.tw{overflow-x:auto;margin:22px 0;}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);
+  border:1px solid var(--rule);min-width:520px;}
+th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink3);font-weight:500;padding:11px 14px;border-bottom:1px solid var(--rule);
+  background:var(--sunk);vertical-align:bottom;}
+td{padding:11px 14px;border-bottom:1px solid var(--rule2);vertical-align:top;line-height:1.5;}
+tr:last-child td{border-bottom:0;}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;}
+td b{font-weight:600;}
+
+/* ── agent grid ── */
+.agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule);margin:24px 0;}
+.ag{background:var(--paper);padding:15px 16px 16px;}
+.ag .n{font-family:var(--mono);font-size:10px;color:var(--ink3);letter-spacing:.1em;}
+.ag .t{font-family:var(--serif);font-size:17px;margin:3px 0 6px;line-height:1.25;}
+.ag .d{font-size:13px;color:var(--ink2);line-height:1.5;}
+.ag.det{background:var(--bronze-soft);}
+.ag.det .t{color:var(--bronze);}
+.ag.hum{background:var(--accent-soft);}
+.ag.hum .t{color:var(--accent);}
+
+/* ── flow diagram ── */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule);margin:26px 0;}
+.fl{background:var(--paper);padding:17px 16px;position:relative;}
+.fl .s{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--bronze);}
+.fl .h{font-family:var(--serif);font-size:18px;margin:5px 0 7px;}
+.fl .p{font-size:13px;color:var(--ink2);line-height:1.55;}
+
+/* ── differentiator list ── */
+.diffs{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:26px 0;}
+.diff{background:var(--paper);padding:22px 24px;display:grid;grid-template-columns:46px 1fr;gap:20px;}
+@media(max-width:640px){.diff{grid-template-columns:1fr;gap:8px;}}
+.diff .no{font-family:var(--serif);font-size:30px;color:var(--bronze);line-height:1;
+  font-variant-numeric:lining-nums;}
+.diff h4{font-family:var(--serif);font-size:20px;margin-bottom:7px;}
+.diff p{font-size:14.5px;color:var(--ink2);margin:0;max-width:62ch;}
+.diff p+p{margin-top:9px;}
+
+/* ── landscape diagram ── */
+.land{border:1px solid var(--rule);background:var(--paper);margin:26px 0;overflow-x:auto;}
+.landrow{display:grid;grid-template-columns:150px 1fr;border-bottom:1px solid var(--rule2);min-width:600px;}
+.landrow:last-child{border-bottom:0;}
+.landrow .lbl{padding:16px;background:var(--sunk);border-right:1px solid var(--rule2);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink3);}
+.landrow .body{padding:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.chip{font-family:var(--mono);font-size:11.5px;border:1px solid var(--rule);padding:5px 10px;
+  background:var(--sunk);color:var(--ink2);}
+.chip.us{border-color:var(--bronze);background:var(--bronze-soft);color:var(--bronze);font-weight:600;}
+.chip.new{border-style:dashed;color:var(--ink3);}
+.landrow.ours{background:var(--bronze-soft);}
+.landrow.ours .lbl{background:transparent;color:var(--bronze);}
+
+/* ── ladder ── */
+.ladder{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:26px 0;}
+.rung{background:var(--paper);padding:18px 22px;display:grid;grid-template-columns:120px 1fr 210px;gap:20px;}
+@media(max-width:760px){.rung{grid-template-columns:1fr;gap:6px;}}
+.rung .m{font-family:var(--serif);font-size:19px;}
+.rung .m span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink3);margin-top:3px;}
+.rung .w{font-size:14px;color:var(--ink2);line-height:1.55;}
+.rung .g{font-size:13px;color:var(--ink3);line-height:1.5;border-left:2px solid var(--bronze);padding-left:13px;}
+
+/* ── callout ── */
+.pull{border-left:3px solid var(--bronze);padding:4px 0 4px 22px;margin:30px 0;
+  font-family:var(--serif);font-size:22px;line-height:1.45;color:var(--ink);max-width:52ch;}
+.note{background:var(--sunk);border:1px solid var(--rule);padding:18px 22px;margin:26px 0;
+  font-size:14.5px;color:var(--ink2);line-height:1.6;}
+.note b{color:var(--ink);}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+@media(max-width:760px){.two{grid-template-columns:1fr;}}
+.pill{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;padding:2px 7px;border:1px solid;white-space:nowrap;}
+.p-y{color:var(--jade);border-color:var(--jade);}
+.p-n{color:var(--ink3);border-color:var(--rule);}
+
+/* ── footer / toggle ── */
+.thm{position:fixed;top:16px;right:16px;z-index:9;background:var(--paper);border:1px solid var(--rule);
+  color:var(--ink2);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:14px;}
+.thm:hover{border-color:var(--bronze);color:var(--ink);}
+.thm:focus-visible,a:focus-visible{outline:2px solid var(--bronze);outline-offset:2px;}
+.foot{border-top:1px solid var(--rule);margin-top:60px;padding-top:22px;
+  font-family:var(--mono);font-size:11.5px;color:var(--ink3);display:flex;gap:24px;flex-wrap:wrap;}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+</style>
+
+<button class="thm" id="thm" aria-label="Toggle light or dark">◐</button>
+
+<div class="doc">
+
+<!-- ═══════════ COVER ═══════════ -->
+<section class="cover">
+  <div class="wordmark"><i></i><b>Aperture</b><span>Agentic loan origination</span></div>
+  <h1>Your assessors stop retyping. They start deciding.</h1>
+  <p class="sub">A team of specialist AI agents takes a loan application from submission to a
+  decision-ready credit memo — with every number traced to the document it came from, and an
+  accountable human making the call.</p>
+  <div class="for">
+    <span>Prepared for a tier 3 Australian lender</span>
+    <span>Demonstrator + specification — see section 10</span>
+    <span>Personal · Vehicle · Home</span>
+    <span>NCCP · ASIC RG 209 · CCR · CDR · PPSR</span>
+  </div>
+
+  <div class="stats">
+    <div class="stat hl"><b>&lt;6<small> min</small></b><span>Assessor touch-time, target</span></div>
+    <div class="stat"><b>&lt;5<small> min</small></b><span>Submission to decision-ready</span></div>
+    <div class="stat"><b>13</b><span>Specialist agents per case</span></div>
+    <div class="stat"><b>100<small>%</small></b><span>Files with an audit artefact</span></div>
+    <div class="stat"><b>0</b><span>Model-computed decisions</span></div>
+  </div>
+</section>
+
+<!-- ═══════════ THE PROBLEM ═══════════ -->
+<section class="sec">
+  <div class="eyebrow"><i></i>01 · The problem you already know</div>
+  <h2>Assessor capacity is your growth ceiling, and most of it is spent transcribing.</h2>
+  <div class="prose">
+    <p class="lede">A personal loan application touches a broker portal, a bureau terminal, an
+    open-banking dashboard, a serviceability spreadsheet, a policy manual and a memo template.
+    A person copies data between all of them.</p>
+
+    <p>You cannot out-price the majors on funding cost. You compete on speed and service — and
+    both are rationed by how many files an assessor can physically work in a day. Every point of
+    volume growth costs a proportional point of headcount.</p>
+
+    <p>Meanwhile the broker chooses. Aggregator flow goes to whoever returns a conditional
+    approval fastest, and a two-day turnaround loses to a two-hour one regardless of rate.</p>
+  </div>
+
+  <div class="tw"><table>
+    <tr><th>Symptom</th><th>What it actually costs you</th></tr>
+    <tr><td><b>30–90 minutes per application</b>, most of it data entry</td>
+        <td>Assessor capacity caps throughput. Growth requires linear headcount.</td></tr>
+    <tr><td><b>Days to conditional approval</b>, driven by document round-trips</td>
+        <td>Brokers route to faster lenders. Applicants abandon mid-process.</td></tr>
+    <tr><td><b>Verification depth varies</b> by who picks up the file</td>
+        <td>Inconsistent risk outcomes, and an NCCP exposure that only surfaces at audit or AFCA.</td></tr>
+    <tr><td><b>Rationale reconstructed</b> from notes after the fact</td>
+        <td>You cannot evidence "reasonable inquiries" and "reasonable steps to verify" at the standard ASIC expects.</td></tr>
+    <tr><td><b>Policy lives in heads and legacy code</b></td>
+        <td>Changing risk appetite takes a release cycle. Your warehouse funder sees inconsistency.</td></tr>
+  </table></div>
+
+  <div class="note"><b>The market's answer has been the decision engine</b> — a rules engine that
+  scores a package someone else assembled. That addresses the last ten per cent. The other ninety —
+  assembling the package, chasing what is missing, reconciling evidence that disagrees, and writing
+  down why — is still done by hand. Aperture automates the assembly, not just the scoring.</div>
+</section>
+
+<!-- ═══════════ WHAT IT IS ═══════════ -->
+<section class="sec">
+  <div class="eyebrow"><i></i>02 · What it is</div>
+  <h2>A loan file is not a form to be scored. It is an investigation.</h2>
+  <div class="prose">
+    <p class="lede">Gather evidence. Verify it against independent sources. Resolve the
+    contradictions. Apply policy. Write down why.</p>
+    <p>Investigations decompose into specialists, so Aperture is built as a team of them —
+    each with one bounded job, its own tools, and its own output contract — coordinated by an
+    orchestrator and supervised by the human who signs the decision.</p>
+  </div>
+
+  <div class="pull">Three principles hold it together, and each one is an architectural
+  property rather than a promise.</div>
+
+  <div class="diffs">
+    <div class="diff"><div class="no">i</div><div>
+      <h4>Every conclusion is traced to evidence</h4>
+      <p>No agent output is accepted without a citation to a source artefact — a payslip line, a
+      bureau field, a bank transaction. This is enforced in the runtime, not requested in a prompt:
+      a finding with no evidence reference raises an error and fails the agent.</p>
+      <p>The result is that any number in the memo is one click from the pixels it was read from.</p></div></div>
+    <div class="diff"><div class="no">ii</div><div>
+      <h4>The human decides; the machine prepares</h4>
+      <p>Aperture takes the file to the decision point with a recommendation, a rationale and every
+      unresolved conflict stated plainly. An accountable person approves, declines or refers.
+      Straight-through processing is a bounded delegation you switch on deliberately — never the
+      default posture.</p></div></div>
+    <div class="diff"><div class="no">iii</div><div>
+      <h4>Disagreement is escalated, not averaged</h4>
+      <p>When agents reach conflicting conclusions the system surfaces the conflict prominently and
+      refuses to present the case as decision-ready. A confident wrong answer is the most expensive
+      failure mode in credit, and consensus mechanisms are very good at producing them.</p></div></div>
+  </div>
+</section>
+
+<!-- ═══════════ THE TEAM ═══════════ -->
+<section class="sec">
+  <div class="eyebrow"><i></i>03 · The team</div>
+  <h2>Thirteen specialists, working the file at the same time.</h2>
+  <p class="lede prose">Identity, bureau, banking and document collection run concurrently —
+  that parallelism is where most of the wall-clock saving comes from. A missing payslip does not
+  stall the bureau pull.</p>
+
+  <div class="agents">
+    <div class="ag"><div class="n">00</div><div class="t">Orchestrator</div><div class="d">Owns the plan. Dispatch, concurrency, retries, escalation, readiness.</div></div>
+    <div class="ag"><div class="n">01</div><div class="t">Intake</div><div class="d">Normalises the application, derives the evidence checklist, catches knockouts before a dollar of external spend.</div></div>
+    <div class="ag"><div class="n">02</div><div class="t">Identity &amp; KYC</div><div class="d">DVS document checks, biometric confidence, PEP, sanctions and adverse media screening.</div></div>
+    <div class="ag"><div class="n">03</div><div class="t">Document Collection</div><div class="d">Owns the outstanding-items register, issues the upload link, chases on SLA.</div></div>
+    <div class="ag"><div class="n">04</div><div class="t">Document Intelligence</div><div class="d">Splits merged scans, classifies each document, extracts every field with its own confidence and source region.</div></div>
+    <div class="ag"><div class="n">05</div><div class="t">Income Verification</div><div class="d">Reconciles payslip, bank credits and declaration. Shades variable income to policy.</div></div>
+    <div class="ag"><div class="n">06</div><div class="t">Banking &amp; Expense</div><div class="d">CDR transactions, categorisation, HEM comparison, gambling, dishonours, BNPL stacking.</div></div>
+    <div class="ag"><div class="n">07</div><div class="t">Credit Bureau</div><div class="d">Comprehensive file, RHI grids, hardship information, defaults — and undisclosed debt.</div></div>
+    <div class="ag"><div class="n">08</div><div class="t">Fraud &amp; Integrity</div><div class="d">Adversarial. Cross-examines every other agent and is the only one with standing to dissent.</div></div>
+    <div class="ag"><div class="n">09</div><div class="t">Collateral &amp; Security</div><div class="d">Valuation, PPSR encumbrance, NEVDIS write-off status, title search, LVR. Secured products only.</div></div>
+    <div class="ag det"><div class="n">10</div><div class="t">Serviceability &amp; Policy</div><div class="d">Deterministic. NSR, UMI, DTI and every rule evaluated — passes, fails and near-misses.</div></div>
+    <div class="ag det"><div class="n">11</div><div class="t">Risk Scoring</div><div class="d">Deterministic. PD, grade and price, with per-factor attribution showing what moved it.</div></div>
+    <div class="ag"><div class="n">12</div><div class="t">Credit Memo</div><div class="d">Synthesises the case into a recommendation, conditions and rationale an assessor can sign.</div></div>
+    <div class="ag hum"><div class="n">13</div><div class="t">Compliance &amp; Audit</div><div class="d">Runs continuously, not as a stage. Provenance, obligations, disclosures, adverse action.</div></div>
+  </div>
+
+  <div class="note"><b>The two agents in bronze run no model at all.</b> Serviceability arithmetic
+  and rule evaluation are deterministic, versioned code. A model reads the payslip and explains the
+  variance; code decides the assessable figure. This is the answer to the model-risk question, and
+  it is a property of the architecture rather than a policy you have to take on trust.</div>
+</section>
+
+<!-- ═══════════ THE FLOW ═══════════ -->
+<section class="sec">
+  <div class="eyebrow"><i></i>04 · How a file moves</div>
+  <h2>From the queue to a decision, with the waiting made visible.</h2>
+
+  <div class="flow">
+    <div class="fl"><div class="s">Step 01</div><div class="h">Arrives</div>
+      <div class="p">Broker, direct or partner. Lands in a queue with an explicit status — nine of them, including <span class="mono">awaiting documents</span>.</div></div>
+    <div class="fl"><div class="s">Step 02</div><div class="h">Dispatched</div>
+      <div class="p">Only files with a complete bundle can be processed. Many run at once; leaving a case does not pause it.</div></div>
+    <div class="fl"><div class="s">Step 03</div><div class="h">Investigated</div>
+      <div class="p">Agents work in parallel. Findings stream in as they emerge, each carrying its evidence.</div></div>
+    <div class="fl"><div class="s">Step 04</div><div class="h">Adjudicated</div>
+      <div class="p">Fraud cross-examines. Serviceability computes. Conflicts are raised, not smoothed over.</div></div>
+    <div class="fl"><div class="s">Step 05</div><div class="h">Decided</div>
+      <div class="p">A person approves, declines or refers — with their agreement or disagreement recorded separately.</div></div>
+  </div>
+
+  <h3>Two outcomes that never reach an assessor</h3>
+  <div class="two">
+    <div class="note" style="margin:0">
+      <b>Auto-decline at intake.</b> A hard knockout — undischarged bankruptcy, purpose out of
+      scope, failed identity — terminates the case before a single downstream agent is dispatched.
+      One external call, seconds of processing, zero officer minutes. Adverse action reasons are
+      still generated and the file remains fully auditable.</div>
+    <div class="note" style="margin:0">
+      <b>Fraud hold.</b> A distinct terminal state, deliberately not merged into "declined". It
+      blocks approval entirely and routes to financial crime, so a credit officer cannot resolve a
+      suspected fraud by approving the loan.</div>
+  </div>
+</section>
+
+<!-- ═══════════ DIFFERENTIATION ═══════════ -->
+<section class="sec">
+  <div class="eyebrow"><i></i>05 · What makes it different</div>
+  <h2>Six things a generic AI underwriting product will not do.</h2>
+
+  <div class="diffs">
+    <div class="diff"><div class="no">1</div><div>
+      <h4>It splits the scan your customer actually sent</h4>
+      <p>A borrower emails one fourteen-page PDF containing two payslips, ninety days of statements,
+      a driver licence and a Notice of Assessment. Aperture detects the boundaries, splits it,
+      classifies each document, and accounts for every page.</p>
+      <p>Every assessor you employ has done this by hand. It is the demonstration that lands.</p></div></div>
+
+    <div class="diff"><div class="no">2</div><div>
+      <h4>Confidence is measured twice, and the difference matters</h4>
+      <p>Classification confidence per document, extraction confidence per field. A document
+      classified at 0.99 can contain a field read at 0.61 — and that distinction survives to the
+      reviewer instead of being blended into one reassuring number.</p>
+      <p>Fields below threshold are flagged for confirmation rather than silently accepted.</p></div></div>
+
+    <div class="diff"><div class="no">3</div><div>
+      <h4>Click any number, see the pixels</h4>
+      <p>Select an extracted value and its exact region highlights on the source page. Select the
+      region and the value selects. Derived figures expose their full chain back to source.</p>
+      <p>"Where did that number come from" is the question every assessor asks. It takes two
+      seconds to answer.</p></div></div>
+
+    <div class="diff"><div class="no">4</div><div>
+      <h4>An agent whose job is to disagree</h4>
+      <p>Fraud &amp; Integrity runs after the evidence agents specifically so it can cross-examine
+      them, and it is the only agent permitted to dissent from a peer's finding. Dissent escalates
+      to the human; it is never resolved by averaging.</p>
+      <p>Unresolved high-severity conflict blocks the case from becoming decision-ready at all.</p></div></div>
+
+    <div class="diff"><div class="no">5</div><div>
+      <h4>Correct anything, and the case re-derives</h4>
+      <p>An assessor corrects a misread figure. The system records a supersession — the original is
+      never overwritten — invalidates exactly the agents downstream of the correction, and re-runs
+      them. Serviceability recomputes; the recommendation may change.</p>
+      <p>Upstream work is preserved. Correcting a payslip does not discard the bureau pull.</p></div></div>
+
+    <div class="diff"><div class="no">6</div><div>
+      <h4>Your credit policy, edited by your credit manager</h4>
+      <p>Thirty-two rules across six categories, each with an expression, a severity and a
+      regulatory citation. Add, edit and archive them in the interface. Upload your existing policy
+      document and it returns candidate rules, each citing the clause and page it came from.</p>
+      <p>Nothing publishes until it has been back-tested against completed files and you have seen
+      the outcome delta.</p></div></div>
+  </div>
+</section>
+
+<!-- ═══════════ LANDSCAPE ═══════════ -->
+<section class="sec">
+  <div class="eyebrow"><i></i>06 · Where it sits</div>
+  <h2>Between your channel and your core. Not instead of either.</h2>
+  <p class="lede prose">Aperture is a processing and decisioning layer. It does not want to be
+  your system of record, your servicing platform or your broker portal — and a tier 3 lender has
+  no appetite for a multi-year core replacement anyway.</p>
+
+  <div class="land">
+    <div class="landrow"><div class="lbl">Channel</div><div class="body">
+      <span class="chip">Aggregator / broker portal</span><span class="chip">Direct web &amp; mobile</span>
+      <span class="chip">Dealer point of sale</span><span class="chip">Partner referral</span></div></div>
+    <div class="landrow ours"><div class="lbl">Aperture</div><div class="body">
+      <span class="chip us">Work queue</span><span class="chip us">13-agent processing</span>
+      <span class="chip us">Document intelligence</span><span class="chip us">Deterministic policy engine</span>
+      <span class="chip us">Credit memo &amp; decision</span><span class="chip us">Audit trail</span></div></div>
+    <div class="landrow"><div class="lbl">Data sources</div><div class="body">
+      <span class="chip">Equifax / illion</span><span class="chip">DVS identity</span>
+      <span class="chip">AML screening</span><span class="chip">CDR open banking</span>
+      <span class="chip">PPSR / NEVDIS</span><span class="chip">Valuation</span></div></div>
+    <div class="landrow"><div class="lbl">Downstream</div><div class="body">
+      <span class="chip new">Contract &amp; e-signature</span><span class="chip new">Settlement instruction</span>
+      <span class="chip new">Core banking — Ultracs, Sandstone, Mambu, Fiserv</span></div></div>
+  </div>
+
+  <p class="prose" style="font-size:14.5px;color:var(--ink3)">Solid chips are built. Dashed chips
+  are specified and scheduled — see <em>Built versus specified</em> below. We would rather show you
+  that line than blur it.</p>
+
+  <h3>What integration actually involves</h3>
+  <div class="tw"><table>
+    <tr><th>Boundary</th><th>Mechanism</th><th class="n">Effort</th></tr>
+    <tr><td>Inbound applications</td><td>REST API, or LIXI2 CAL from your aggregator</td><td class="n">Days</td></tr>
+    <tr><td>Bureau</td><td>Your existing Equifax or illion contract, behind an adapter</td><td class="n">Days</td></tr>
+    <tr><td>Open banking</td><td>Direct CDR, or your existing intermediary</td><td class="n">Days</td></tr>
+    <tr><td>Credit policy</td><td>Upload your policy document; review the candidate rules</td><td class="n">Hours</td></tr>
+    <tr><td>Decision out</td><td>Webhook or API to your servicing platform</td><td class="n">Days</td></tr>
+  </table></div>
+
+  <div class="note"><b>Every external dependency sits behind a port with two adapters</b> — a live
+  one and a contract-accurate simulator. You can run the entire platform against simulators during
+  evaluation, with realistic latency and injectable failure cases, before signing a single data
+  agreement.</div>
+</section>
+
+<!-- ═══════════ COMPLIANCE ═══════════ -->
+<section class="sec">
+  <div class="eyebrow"><i></i>07 · The compliance position</div>
+  <h2>More auditable than the process it replaces. That is the whole claim.</h2>
+  <p class="lede prose">Automated decisioning is a risk to your compliance officer unless it
+  produces better evidence than the humans it assists. So it does.</p>
+
+  <div class="tw"><table>
+    <tr><th>Obligation</th><th>Source</th><th>How it is discharged</th></tr>
+    <tr><td>Reasonable inquiries into requirements, objectives and situation</td><td class="mono">NCCP s130</td>
+        <td>Intake derives the evidence checklist; Compliance verifies it was satisfied</td></tr>
+    <tr><td>Reasonable steps to verify the financial situation</td><td class="mono">NCCP s130(1)(c)</td>
+        <td>Income, banking and bureau agents — every verification logged with its source</td></tr>
+    <tr><td>Assessment that the contract is not unsuitable</td><td class="mono">NCCP s128–131</td>
+        <td>Deterministic serviceability against a pinned policy version</td></tr>
+    <tr><td>Written assessment on request</td><td class="mono">NCCP s132</td>
+        <td>Generated automatically for every file, not on request</td></tr>
+    <tr><td>Comprehensive credit reporting, RHI and hardship</td><td class="mono">Privacy Act Pt IIIA</td>
+        <td>Permissible purpose recorded before the call; hardship never treated as delinquency</td></tr>
+    <tr><td>Customer due diligence and screening</td><td class="mono">AML/CTF Act 2006</td>
+        <td>Identity agent with a recorded risk rating and ECDD trigger</td></tr>
+    <tr><td>Adverse action reasons</td><td class="mono">ASIC RG 271</td>
+        <td>Generated on decline in plain language, without exposing detection methodology</td></tr>
+  </table></div>
+
+  <div class="pull">A decision made in March is reproducible in September, against March's
+  policy version, from the same evidence.</div>
+
+  <div class="prose">
+    <p>Every case is an append-only event log. The interface you decided from is a projection of
+    that log, so the screen and the record cannot disagree. Policy packs are immutable and pinned
+    at case creation. Model, prompt version and policy version are recorded against every assertion.</p>
+    <p>On data handling: PII is redacted at a single gateway choke point before any prompt leaves
+    your environment, Australian data residency is configurable, and local-only inference is
+    available where your security review requires it. But the claim that matters is simpler —
+    <b>no model of any kind computes the number that decides the loan</b>, so the arithmetic under
+    scrutiny never touched one.</p>
+  </div>
+</section>
+
+<!-- ═══════════ ADOPTION ═══════════ -->
+<section class="sec">
+  <div class="eyebrow"><i></i>08 · How you switch it on</div>
+  <h2>Nobody turns AI decisioning on cold. So the ladder is part of the product.</h2>
+
+  <div class="ladder">
+    <div class="rung"><div class="m">Shadow<span>weeks 1–4</span></div>
+      <div class="w">Agents run on live files. Their output is hidden from the assessor, who works as they always have. Agreement between the AI recommendation and the human decision is measured.</div>
+      <div class="g">Promote when agreement is stable and every disagreement has been reviewed and understood.</div></div>
+    <div class="rung"><div class="m">Assist<span>weeks 5–10</span></div>
+      <div class="w">The recommendation and evidence are shown. The human still does everything. This is where touch-time starts falling, because the transcription is already done.</div>
+      <div class="g">Promote when assessors are using the evidence ledger rather than re-checking source systems.</div></div>
+    <div class="rung"><div class="m">Supervised auto<span>weeks 11+</span></div>
+      <div class="w">Straight-through within tight bounds — amount ceiling, risk grade floor, confidence floor, zero unresolved conflicts. Every automated decision reviewed after the fact.</div>
+      <div class="g">Promote when post-decision review finds nothing your assessors would have decided differently.</div></div>
+    <div class="rung"><div class="m">Auto<span>when you are ready</span></div>
+      <div class="w">Same bounds, sampled review rather than full review. Referrals, conflicts and anything outside the delegation still route to a person.</div>
+      <div class="g">Reversible instantly, without a deployment, at any point.</div></div>
+  </div>
+
+  <div class="note"><b>Two entities are kept deliberately separate</b> throughout: the AI
+  <em>recommendation</em> and the human <em>decision</em>. The gap between them — how often your
+  assessors agreed, and where they did not — is the dataset that tells you whether the next rung is
+  safe. It is also the first thing your risk committee will ask to see.</div>
+</section>
+
+<!-- ═══════════ COMMERCIAL ═══════════ -->
+<section class="sec">
+  <div class="eyebrow"><i></i>09 · The commercial case</div>
+  <h2>Cost-to-originate is a labour problem before it is anything else.</h2>
+  <p class="lede prose">Every figure below is built from a stated assumption you can replace with
+  your own. Substitute your numbers and the model still works — that is the point of showing the
+  arithmetic rather than the conclusion.</p>
+
+  <div class="tw"><table>
+    <tr><th>Assumption</th><th>Basis</th><th class="n">Value</th></tr>
+    <tr><td>Assessor cost, fully loaded</td><td>$80,000 base × 1.4 on-costs</td><td class="n">$112,000/yr</td></tr>
+    <tr><td>Productive hours</td><td>230 days × 6.5 hrs</td><td class="n">1,495 hrs/yr</td></tr>
+    <tr><td>Effective hourly rate</td><td>Derived</td><td class="n">$75/hr</td></tr>
+    <tr><td>Touch-time per application</td><td>Your own reported range</td><td class="n">30 – 90 min</td></tr>
+    <tr><td>Re-request overlay</td><td>40% of files × 20 min</td><td class="n">+$10/file</td></tr>
+  </table></div>
+
+  <div class="stats" style="margin-bottom:8px">
+    <div class="stat"><b>$47<small>.50</small></b><span>Cost per file · 30 min</span></div>
+    <div class="stat hl"><b>$66<small>.25</small></b><span>Cost per file · 45 min</span></div>
+    <div class="stat"><b>$122<small>.50</small></b><span>Cost per file · 90 min</span></div>
+  </div>
+  <p class="prose" style="font-size:14px;color:var(--ink3)">Labour only. Excludes external data
+  costs, systems, and the opportunity cost of files you never wrote because the queue was full.</p>
+
+  <h3>Three value pools, kept separate on purpose</h3>
+  <div class="tw"><table>
+    <tr><th>Pool</th><th>Annual value at 400 applications/month</th><th>Confidence</th></tr>
+    <tr><td><b>Capacity</b> — same team, more volume as touch-time falls</td><td class="n">$234,000</td>
+        <td><span class="pill p-y">Direct arithmetic</span></td></tr>
+    <tr><td><b>Compliance</b> — audit artefact generated, not reconstructed</td><td class="n">$12,000</td>
+        <td><span class="pill p-y">Direct arithmetic</span></td></tr>
+    <tr><td><b>Conversion</b> — faster conditional approval wins broker flow</td><td class="n">$48,000 – $240,000</td>
+        <td><span class="pill p-n">Illustrative</span></td></tr>
+    <tr><td><b>Credit losses avoided</b> — undisclosed debt caught pre-decision</td><td class="n">Not sized</td>
+        <td><span class="pill p-n">Needs your loss data</span></td></tr>
+  </table></div>
+
+  <div class="note"><b>Lead with 25 months.</b> That is payback on capacity and compliance alone,
+  with no credit taken for conversion and none for avoided losses. Include a mid-case conversion
+  allowance and it falls to roughly ten months — but that number rests on an assumption about broker
+  behaviour we cannot verify for you, so it is not the one to put in a board paper. The conservative
+  floor is the number we will defend.</div>
+
+  <p class="prose" style="font-size:14.5px">Inference cost is real but small — roughly 42,000 tokens
+  per application, with cheap models doing extraction and the frontier model reserved for
+  adjudication and memo synthesis. Rates must be confirmed against current pricing before anyone
+  quotes a figure. The comparison that survives whatever the rate turns out to be: an auto-declined
+  file costs cents of compute instead of forty-five minutes of an assessor's day.</p>
+</section>
+
+<!-- ═══════════ HONESTY ═══════════ -->
+<section class="sec">
+  <div class="eyebrow"><i></i>10 · What exists today</div>
+  <h2>Three tiers, and the third one matters most.</h2>
+  <p class="lede prose">You have been pitched roadmaps as product before. So here is the line drawn
+  exactly where it falls, including the part that is least flattering to us.</p>
+
+  <div class="diffs">
+    <div class="diff"><div class="no">1</div><div>
+      <h4>Demonstrated and tested</h4>
+      <p>A single interactive application, verified by <b>129 passing automated tests</b> written
+      against the specification rather than to flatter the demo.</p>
+      <p>Work queue across three products with nine lifecycle states and concurrent dispatch · the
+      thirteen-agent dependency graph with a live event stream and per-agent detail · document
+      intelligence including merged-scan splitting, two-level confidence and field-level provenance
+      · real file upload with region marking · corrections across five surfaces with genuine
+      dependency-closure re-derivation · the rule library with policy ingestion, manual authoring
+      and a back-test gate · serviceability computed from its component rows so the arithmetic can
+      never drift from the narrative.</p></div></div>
+
+    <div class="diff"><div class="no">2</div><div>
+      <h4>Specified, not built</h4>
+      <p>Documented to acceptance-criteria level with regulatory citations, and not implemented
+      anywhere — including in the demonstrator.</p>
+      <p>Channel ingestion via LIXI2 CAL · post-decision fulfilment, e-signature, settlement and
+      core banking handoff · delegated lending authority and referral routing · offer and
+      counter-offer issuance · consent and disclosure orchestration · fairness and proxy monitoring,
+      the AI incident register, champion/challenger · degraded-mode circuit breakers.</p></div></div>
+
+    <div class="diff"><div class="no">3</div><div>
+      <h4>The production platform does not exist yet</h4>
+      <p>This is the one to read twice. There is <b>no event-sourced kernel, no backend service, no
+      database, no live integrations, and no agent has yet called a language model against real
+      evidence.</b> The demonstrator's agents are a deterministic generator producing realistic,
+      reproducible findings — excellent for showing the operating model and the interaction design,
+      and not the same thing as software you can deploy.</p>
+      <p>The architecture is documented and headed <span class="mono">Blueprint
+      (pre-implementation)</span>. All ninety-seven stories across fourteen epics sit in Backlog.
+      Zero in progress, zero done.</p></div></div>
+  </div>
+
+  <div class="note"><b>What is genuinely de-risked by the work so far</b> is the part that usually
+  goes wrong late: the operating model, the interaction design, the serviceability arithmetic, the
+  correction and re-derivation behaviour, the rule-authoring workflow, and the regulatory mapping.
+  Those are specified, built in a demonstrator, and covered by tests. What remains is the
+  engineering to run them as a service — which is a known quantity, and which we would rather do
+  against your policy and your files than in a vacuum.</div>
+</section>
+
+<!-- ═══════════ PILOT ═══════════ -->
+<section class="sec">
+  <div class="eyebrow"><i></i>11 · The proposal</div>
+  <h2>Build the slice behind the design, then prove it in shadow on your files.</h2>
+  <p class="lede prose">Not "turn on production" — that would not be honest given the section
+  above. Three stages, with a decision point at each.</p>
+
+  <div class="ladder">
+    <div class="rung"><div class="m">Stage 0<span>2 weeks</span></div>
+      <div class="w">You evaluate the demonstrator and your architects review the specification, the
+      test suite and the regulatory mapping. We load your credit policy document and show you the
+      candidate rules it produces against your own wording.</div>
+      <div class="g">Decision: is the operating model right for your floor?</div></div>
+    <div class="rung"><div class="m">Stage 1<span>~10 weeks</span></div>
+      <div class="w">We build the vertical slice: event-sourced kernel, plan scheduler, the agent
+      runtime with evidence enforcement, the model gateway, the deterministic policy engine, four
+      real agents, and live streaming to the interface. Run against contract-accurate simulators,
+      then against your bureau and open-banking feeds.</div>
+      <div class="g">Decision: does it reproduce the demonstrator's behaviour on real data?</div></div>
+    <div class="rung"><div class="m">Stage 2<span>~12 weeks</span></div>
+      <div class="w">Shadow mode on live volume for one product. Agents run, output hidden from the
+      assessor, agreement measured against the human decision. Weekly reporting on agreement rate,
+      touch-time and time-to-decision.</div>
+      <div class="g">Decision: do the numbers hold on your files?</div></div>
+  </div>
+
+  <h3>Success criteria, measured not asserted</h3>
+  <div class="tw"><table>
+    <tr><th>Measure</th><th class="n">Threshold</th><th>How it is evidenced</th></tr>
+    <tr><td>Agreement between AI recommendation and assessor decision</td><td class="n">≥ 90%</td><td>Recorded per file; every disagreement reviewed</td></tr>
+    <tr><td>Assessor touch-time per application</td><td class="n">≤ 10 min</td><td>Measured in-product against your current baseline</td></tr>
+    <tr><td>Submission to decision-ready, processing only</td><td class="n">≤ 5 min</td><td>Case event log</td></tr>
+    <tr><td>Undisclosed liabilities detected</td><td class="n">≥ 95%</td><td>Against bureau-visible debt on the pilot corpus</td></tr>
+    <tr><td>Files with a complete audit artefact</td><td class="n">100%</td><td>Written assessment per file, sampled by your compliance officer</td></tr>
+  </table></div>
+
+  <div class="pull">If it does not hit those numbers on your files, you should not buy it. That is
+  what shadow mode is for.</div>
+</section>
+
+<div class="foot">
+  <span>Aperture — agentic loan origination</span>
+  <span>Prepared for a tier 3 Australian lender</span>
+  <span>Commercial model and objection handling in the accompanying document</span>
+</div>
+</div>
+
+<script>
+document.getElementById('thm').onclick=function(){
+  var r=document.documentElement;
+  var cur=r.getAttribute('data-theme')||
+    (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+  r.setAttribute('data-theme',cur==='dark'?'light':'dark');
+};
+</script>
+
+</body>
+</html>
