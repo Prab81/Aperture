@@ -4,6 +4,30 @@ All notable changes to this project. Newest first.
 
 ---
 
+## [0.6.0] — 2026-09-11 — Broadsheet
+
+### Changed — visual system (STORY-149)
+- **Broadsheet adopted**, chosen from four directions reviewed as token sets over identical markup. **Newsreader** for display, **Libre Franklin** for interface, **JetBrains Mono** for data — the console previously used no webfonts at all.
+- **Navy `#1B3A5C` replaces brass** as the accent. The `--brass` token was renamed `--accent` across 86 references rather than left holding a colour it no longer describes.
+- **Radius 0 throughout.** Rules and edges carry separation instead of rounded cards.
+- **The dark counterpart is warm charcoal, designed rather than inverted** — the light ground is warm paper, and a cool dark would have read as a different product.
+- **Document facsimiles keep their fixed paper tones in both themes.** A payslip is paper regardless of the interface theme; theming the evidence surface would make it look like interface chrome.
+
+### Changed — entitlement display (STORY-147 [REVISED])
+- **Unlicensed books no longer appear on the product selector at all.** Previously they rendered as locked cards. That was an upsell aimed at a credit assessor with no authority to buy anything; the floor now shows an officer their own shop, and the full catalogue lives only on the Licensing screen. A licensed-but-unbuilt book is still shown and disabled — the lender paid for it and is owed the delivery status.
+
+### Fixed
+- **The dark border had never met the 3:1 non-text floor** — 1.64:1. The earlier contrast pass corrected light only and the dark theme carried the defect silently. Now 3.28:1.
+- Three brass-era hardcoded colours that bypassed the tokens: the old dark ground used as a button label colour, and the amber provenance-highlight family. Highlights moved to low-alpha navy with a strong navy edge — navy at the original alpha would have obscured the document text beneath; measured at 11.26:1 for document text under the strongest highlight.
+
+### Verified
+142 tests, 10 suites, all passing. Confirmed live: all three typefaces load, both themes resolve every token, radius is 0, and revoking two lines leaves two cards on the floor while all four stay listed on the Licensing screen.
+
+### Note
+The demo video still shows the previous brass theme and has deliberately not been regenerated.
+
+---
+
 ## [0.5.0] — 2026-09-11 — Four books you can buy one at a time
 
 ### Added — commercial model (REQ-119–123, STORY-146–148)

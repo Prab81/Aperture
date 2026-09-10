@@ -56,21 +56,34 @@ suite('10 · licensing & entitlement', () => {
     setLic(page, ['PL', 'AUTO', 'HOME', 'SME']);
   });
 
-  test('an unlicensed book locks, and locks differently from an unbuilt one', () => {
+  test('an unlicensed book is absent from the floor; an unbuilt one is shown disabled', () => {
     setLic(page, ['PL', 'SME']);
     page.evalIn('go("prod")');
 
-    const auto = cardFor(page, 'AUTO'), sme = cardFor(page, 'SME'), pl = cardFor(page, 'PL');
-    eq(auto.disabled, true, 'an unlicensed line must not be openable');
-    ok(auto.classList.contains('locked'), 'unlicensed reads as locked');
-    ok(!auto.classList.contains('off'), 'unlicensed must not be styled as unbuilt');
-    includes(auto.textContent, 'not licensed', 'the card must say why it is locked');
+    // Absent, not locked. An officer sees their own shop; a row of padlocks
+    // is a sales pitch aimed at someone who cannot act on it.
+    eq(cardFor(page, 'AUTO'), undefined, 'an unlicensed line must not appear on the origination floor');
+    eq(cardFor(page, 'HOME'), undefined, 'nor must any other unlicensed line');
+    eq(page.$$('#sc-prod .pcard').length, 2, 'exactly the licensed books should render');
 
-    eq(sme.disabled, true, 'an unbuilt line is still not openable');
-    ok(sme.classList.contains('off'), 'unbuilt reads as off, not locked');
-    includes(sme.textContent, 'pack in development', 'and says so in its own terms');
+    const sme = cardFor(page, 'SME'), pl = cardFor(page, 'PL');
+    ok(sme, 'a licensed but unbuilt line is still shown — it was paid for');
+    eq(sme.disabled, true, 'but it cannot be opened');
+    ok(sme.classList.contains('off'), 'and is styled as unavailable');
+    includes(sme.textContent, 'pack in development', 'stating the delivery reason, not a commercial one');
 
     eq(pl.disabled, false, 'the licensed, built line stays open');
+    setLic(page, ['PL', 'AUTO', 'HOME', 'SME']);
+  });
+
+  test('the full catalogue stays visible on the Licensing screen', () => {
+    // Hiding unlicensed books from the floor must not hide them from the
+    // person deciding what to buy, or nothing could ever be licensed.
+    setLic(page, ['PL']);
+    page.evalIn('go("lic")');
+    eq(page.$$('[data-lic]').length, 4, 'every line must remain listed and re-licensable');
+    page.evalIn('go("prod")');
+    eq(page.$$('#sc-prod .pcard').length, 1, 'while the floor shows only the licensed one');
     setLic(page, ['PL', 'AUTO', 'HOME', 'SME']);
   });
 
@@ -146,7 +159,7 @@ suite('10 · licensing & entitlement', () => {
     // The offering name and the product name are close but not identical
     // (the offering is the plural book, the product is singular). If the
     // visible one, voice control cannot address the card at all.
-    setLic(page, ['PL', 'SME']);
+    setLic(page, ['PL', 'AUTO', 'HOME', 'SME']);
     page.evalIn('go("prod")');
     for (const c of page.$$('#sc-prod .pcard')) {
       const visible = page.evalIn('PRODUCTS[' + JSON.stringify(c.dataset.p) + '].n');

@@ -474,3 +474,30 @@ Aligning the names also retired the Label-in-Name mismatch at its source, so the
 Historic entries above retain the old names deliberately — they record what was true when written. Any future offering that genuinely needs its own commercial name must re-check the accessible-name rule.
 
 ---
+
+## [2026-09-11] — Broadsheet Adopted; Unlicensed Books Hidden From The Floor
+**Type:** Decision
+**Impact:** Medium
+
+### Context
+Four UI directions were built as complete token sets over identical console markup and reviewed side by side (`mocks/design-directions.html`). The user selected **Broadsheet** — the editorial/institutional direction. Separately, the user asked that books the lender has not licensed not appear on the main screen.
+
+### Decision / Finding
+**Visual system.** Newsreader (display), Libre Franklin (interface), JetBrains Mono (data). Navy `#1B3A5C` replaces brass as the accent; radius drops to 0. The `--brass` token was renamed `--accent` across 86 references rather than left holding a blue.
+
+**Dark counterpart designed, not inverted.** Warm charcoal `#14130F` rather than the previous blue-black, because the light ground is warm paper and a cool dark would read as a different product.
+
+**Entitlement display.** Unlicensed books are now absent from the product selector rather than shown locked. The full catalogue lives only on the Licensing screen.
+
+### Rationale
+**Why hide rather than lock.** The locked card was a vendor's instinct: an upsell aimed at a credit assessor who has no authority to buy anything. The origination floor should show an officer their own shop. The purchase decision happens on the Licensing screen, which is where the catalogue belongs. Two states remain distinct where it still matters — a licensed-but-unbuilt book is shown and disabled, because the lender paid for it and is owed the delivery status.
+
+**Why the paper facsimiles keep fixed colours.** Document facsimiles are deliberately exempt from theming. A payslip is paper in both themes; theming it would make the evidence surface look like interface chrome, which is exactly the wrong signal on the screen where an assessor checks where a number came from.
+
+### Implications
+- Three brass-era hardcoded colours surfaced during the swap and would not have been caught by the test suite: the old dark ground used as a button label colour, and the amber provenance-highlight family. A token rename is only as clean as the audit for literals that bypassed the tokens.
+- Provenance highlights could not simply take the accent colour. Navy at the amber's alpha would have obscured the document text beneath it; they use low-alpha navy tints with a strong navy edge instead, with document text measured at 11.26:1 under the strongest highlight.
+- **The dark border had never met the 3:1 non-text floor.** It was 1.64:1 — the earlier contrast pass fixed light only, and the dark theme carried the defect silently. Now 3.28:1. There is still no automated guard on contrast; that remains the gap that lets this recur.
+- The demo video still shows the previous brass theme and is deliberately not regenerated yet, at the user's instruction.
+
+---

@@ -2484,8 +2484,10 @@ The mapping is 1:1 today and deliberately many-to-one in shape — the Personal 
 **So that** entitlement is a property of the running system rather than a line in a contract.
 
 #### Acceptance Criteria
-- [x] AC1: An unlicensed book locks on the product selector and cannot be pinned
-- [x] AC2: *Not licensed* and *policy pack in development* render as visibly different states with different copy
+- [x] ~~AC1: An unlicensed book locks on the product selector and cannot be pinned~~ **[REVISED 2026-09-11]**
+- [x] AC1a: An unlicensed book does not appear on the product selector at all, and cannot be pinned
+- [x] ~~AC2: *Not licensed* and *policy pack in development* render as visibly different states with different copy~~ **[REVISED 2026-09-11]**
+- [x] AC2a: The only unavailable state shown on the floor is *policy pack in development*; the full catalogue, including unlicensed lines, appears on the Licensing screen and nowhere else
 - [x] AC3: Revoking the pinned book moves the officer to a workable one rather than leaving a dead queue
 - [x] AC4: Revoking a licence retains every case, document and event belonging to that book
 - [x] AC5: Edge case — the licensed set can never be emptied; the last remaining line is not revocable
@@ -2496,6 +2498,7 @@ Three axes are kept distinct in code: `live` (built), `licensed` (bought), `enab
 
 #### Change History
 - [2026-09-11] Created from REQ-121
+- [2026-09-11] [REVISED] AC1 and AC2 replaced. The user asked that unlicensed books not appear on the main screen at all. The locked-card state was a vendor's instinct — an upsell shown to an officer who cannot act on it. The floor now shows an officer their own shop; the Licensing screen carries the full catalogue.
 
 ---
 
@@ -2521,3 +2524,33 @@ A named-combination matrix was implemented first and replaced. Personal Loans + 
 
 #### Change History
 - [2026-09-11] Created from REQ-122; replaced the rejected combination-matrix approach
+
+
+---
+
+### STORY-149: Broadsheet visual system
+**Status:** Done
+**Priority:** P1
+**PRD Ref:** NREQ-007
+**Last Updated:** 2026-09-11
+
+**As a** lender evaluating the product against incumbent vendors,
+**I want** an interface that reads as institutional rather than as another SaaS dashboard,
+**So that** the credit memo looks like something defensible at audit.
+
+#### Acceptance Criteria
+- [x] AC1: Newsreader for display, Libre Franklin for interface, JetBrains Mono for data, loaded from a font CDN with real fallback stacks
+- [x] AC2: Navy replaces brass as the accent; the `--brass` token is renamed `--accent` rather than left holding a colour it does not describe
+- [x] AC3: Corner radius is 0 throughout — rules and edges carry separation instead of rounded cards
+- [x] AC4: The dark counterpart is warm charcoal, designed rather than inverted, because the light ground is warm paper
+- [x] AC5: Every token declared in all four theme blocks (`:root`, light media query, both `data-theme` stamps)
+- [x] AC6: Secondary text clears WCAG AA 4.5:1 and borders clear the 3:1 non-text floor in **both** themes
+- [x] AC7: Edge case — document facsimiles keep their fixed paper tones in both themes; a payslip is paper regardless of the interface theme
+
+#### Technical Notes
+Chosen from four directions reviewed as token sets over identical markup (`mocks/design-directions.html`). Applying it was a token swap plus three genuine leftovers: the old dark ground hardcoded as a button label colour, and the amber provenance-highlight family from the brass era. Provenance highlights moved to low-alpha navy with a strong navy edge — navy at the old alpha would have obscured the document text underneath; measured at 11.26:1 for document text under the strongest highlight.
+
+The dark border was 1.64:1 before this pass and had never met the 3:1 non-text floor; the earlier contrast fix only corrected light. Now 3.28:1.
+
+#### Change History
+- [2026-09-11] Created after the design review selected Broadsheet
