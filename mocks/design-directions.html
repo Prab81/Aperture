@@ -1,0 +1,575 @@
+<title>Aperture Type Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Libre+Franklin:wght@400;500;600&family=Manrope:wght@400;500;700&display=swap">
+<style>
+/* ═══ PAGE CHROME ══════════════════════════════════════════════════
+   Steel-blue accent, deliberately not brass, so the review document
+   never competes with Direction 01 sitting inside it. */
+:root{
+  --ground:#EEF1F4; --panel:#FFFFFF; --raise:#F6F8FA;
+  --line:#C2CCD5; --line-soft:#DDE4EA;
+  --ink:#0E1418; --ink-2:#48555F; --ink-3:#5E6C77;
+  --acc:#1F5F8B; --acc-soft:#E3EDF4;
+  --good:#1B6B50; --warn:#8A5A16;
+  --disp:Archivo,"Segoe UI",system-ui,sans-serif;
+  --body:"Public Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#0D1216; --panel:#141B21; --raise:#1A232A;
+    --line:#33414C; --line-soft:#212C34;
+    --ink:#E4EAEF; --ink-2:#9BAAB6; --ink-3:#7D8D9A;
+    --acc:#68AEDC; --acc-soft:#152836;
+    --good:#5CBF9A; --warn:#D9A34E;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0D1216; --panel:#141B21; --raise:#1A232A;
+  --line:#33414C; --line-soft:#212C34;
+  --ink:#E4EAEF; --ink-2:#9BAAB6; --ink-3:#7D8D9A;
+  --acc:#68AEDC; --acc-soft:#152836;
+  --good:#5CBF9A; --warn:#D9A34E;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:var(--body);font-size:15px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 72px;}
+
+/* ── masthead ── */
+.mast{padding:52px 0 34px;border-bottom:2px solid var(--ink);}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--acc);margin:0 0 14px;}
+h1{font-family:var(--disp);font-weight:700;font-size:clamp(30px,5vw,46px);
+  line-height:1.05;letter-spacing:-.025em;margin:0;text-wrap:balance;}
+.dek{font-size:17px;color:var(--ink-2);max-width:62ch;margin:16px 0 0;line-height:1.62;}
+
+/* ── how to read ── */
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);
+  margin:34px 0 0;}
+.read div{background:var(--panel);padding:18px 20px;}
+.read h3{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-3);margin:0 0 8px;font-weight:500;}
+.read p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.6;}
+
+/* ── direction band ── */
+.dir{margin:56px 0 0;border:1px solid var(--line);background:var(--panel);}
+.dirhd{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+  padding:20px 24px;border-bottom:1px solid var(--line);}
+.num{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--acc);
+  letter-spacing:.06em;}
+.dirhd h2{font-family:var(--disp);font-size:25px;font-weight:600;
+  letter-spacing:-.02em;margin:0;}
+.tagline{font-size:14px;color:var(--ink-2);margin-left:auto;font-style:italic;}
+.dirbody{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);}
+/* minmax(0,…) not 1fr: a bare 1fr floors at min-content, so a nowrap
+   chip inside pushes the track wider than the page. */
+@media(max-width:880px){.dirbody{grid-template-columns:minmax(0,1fr);}}
+.left{padding:22px 24px;border-right:1px solid var(--line-soft);
+  display:flex;flex-direction:column;gap:20px;}
+@media(max-width:880px){.left{border-right:0;border-bottom:1px solid var(--line-soft);}}
+.right{padding:22px 24px;background:var(--raise);}
+.lbl{font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3);margin:0 0 9px;font-weight:500;}
+.rat{font-size:14px;color:var(--ink-2);line-height:1.62;margin:0;}
+.rat strong{color:var(--ink);font-weight:600;}
+.tradeoff{font-size:13px;color:var(--ink-2);line-height:1.58;margin:0;
+  padding:11px 13px;background:var(--acc-soft);border-left:2px solid var(--acc);}
+.tradeoff b{color:var(--ink);}
+
+/* palette chips + measured contrast */
+.pal{display:flex;flex-wrap:wrap;gap:7px;}
+.chip{flex:1 1 62px;min-width:62px;}
+.sw{height:34px;border:1px solid rgba(0,0,0,.16);}
+.chip code{display:block;font-family:var(--mono);font-size:8.5px;color:var(--ink-3);
+  margin-top:4px;letter-spacing:.01em;}
+.ratio{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;}
+.ratio span{font-family:var(--mono);font-size:9.5px;padding:2px 6px;
+  border:1px solid var(--line-soft);color:var(--ink-2);white-space:nowrap;}
+.ratio b{color:var(--good);font-weight:500;}
+
+/* type specimen */
+.fonts{font-family:var(--mono);font-size:11px;color:var(--ink-2);line-height:1.8;}
+.fonts b{color:var(--ink);font-weight:500;}
+
+/* ═══ SPECIMEN — one markup, four token sets ═══════════════════════
+   Specimens are pinned light in both host themes on purpose: a design
+   comparison that shifts under the reader's OS setting is not a
+   comparison. Each direction has a dark counterpart, not shown here. */
+.spec{--sr:3px;padding:18px;background:var(--sg);
+  font-family:var(--sb);color:var(--si);}
+.spec *{box-sizing:border-box;}
+
+.spec[data-d="ledger"]{
+  --sg:#D9E0E8; --sp:#FFFFFF; --sv:#EFF3F7; --sl:#7C8E9E; --sls:#C9D4DE;
+  --si:#0C141C; --si2:#45566A; --si3:#5C6D7E;
+  --sa:#8A5A16; --sj:#1B6B50; --ss:#A33228; --sr:2px;
+  --sd:Fraunces,Georgia,serif; --sb:"Public Sans",system-ui,sans-serif;
+  --sm:"JetBrains Mono",ui-monospace,monospace;}
+.spec[data-d="terminal"]{
+  --sg:#E6E9EC; --sp:#FAFBFC; --sv:#F0F2F4; --sl:#7F8B94; --sls:#CDD4D9;
+  --si:#0D1114; --si2:#414B53; --si3:#56616A;
+  --sa:#0E6E7D; --sj:#146B54; --ss:#A13A2E; --sr:0px;
+  --sd:"IBM Plex Mono",ui-monospace,monospace; --sb:"IBM Plex Sans",system-ui,sans-serif;
+  --sm:"IBM Plex Mono",ui-monospace,monospace;}
+.spec[data-d="broadsheet"]{
+  --sg:#E9E7E1; --sp:#FCFCFA; --sv:#F5F4F0; --sl:#8B877D; --sls:#D6D2C8;
+  --si:#14171A; --si2:#454A50; --si3:#5C6167;
+  --sa:#1B3A5C; --sj:#1D6349; --ss:#97302B; --sr:0px;
+  --sd:Newsreader,Georgia,serif; --sb:"Libre Franklin",system-ui,sans-serif;
+  --sm:"JetBrains Mono",ui-monospace,monospace;}
+.spec[data-d="instrument"]{
+  --sg:#E8ECEB; --sp:#FFFFFF; --sv:#F1F5F4; --sl:#82948F; --sls:#CBD8D4;
+  --si:#0B1614; --si2:#42544F; --si3:#556661;
+  --sa:#0D5E52; --sj:#146B54; --ss:#A03A2C; --sr:8px;
+  --sd:Archivo,system-ui,sans-serif; --sb:Manrope,system-ui,sans-serif;
+  --sm:"JetBrains Mono",ui-monospace,monospace;}
+
+.specimen-type{background:var(--sp);border:1px solid var(--sl);
+  border-radius:var(--sr);padding:16px 18px;margin:0 0 12px;}
+.sd{font-family:var(--sd);font-size:34px;line-height:1.1;letter-spacing:-.02em;
+  margin:0;color:var(--si);font-weight:600;}
+.sbody{font-size:13.5px;color:var(--si2);line-height:1.6;margin:9px 0 0;max-width:56ch;}
+.smono{font-family:var(--sm);font-size:11.5px;color:var(--si3);margin:10px 0 0;
+  letter-spacing:.02em;font-variant-numeric:tabular-nums;}
+
+.slab{font-family:var(--sm);font-size:9px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--si3);}
+
+/* product card */
+.scard{background:var(--sp);border:1px solid var(--sl);border-radius:var(--sr);
+  padding:15px 16px;margin:0 0 12px;}
+.scard .pt{display:inline-block;font-family:var(--sm);font-size:8.5px;
+  letter-spacing:.11em;text-transform:uppercase;color:var(--si3);
+  border:1px solid var(--sls);padding:1px 5px;border-radius:2px;}
+.scard h4{font-family:var(--sd);font-size:19px;font-weight:600;margin:8px 0 4px;
+  letter-spacing:-.015em;color:var(--si);}
+.scard p{font-size:12.5px;color:var(--si2);margin:0;line-height:1.5;}
+.smet{display:flex;gap:18px;flex-wrap:wrap;margin-top:11px;padding-top:10px;
+  border-top:1px solid var(--sls);}
+.smet div{font-family:var(--sm);font-size:9px;color:var(--si3);letter-spacing:.08em;
+  text-transform:uppercase;}
+.smet b{display:block;font-family:var(--sb);font-size:17px;color:var(--si);
+  font-variant-numeric:tabular-nums;letter-spacing:-.02em;text-transform:none;
+  margin-bottom:1px;font-weight:600;}
+
+/* queue */
+.tw{overflow-x:auto;margin:0 0 12px;}
+.stbl{width:100%;border-collapse:collapse;background:var(--sp);
+  border:1px solid var(--sl);border-radius:var(--sr);overflow:hidden;
+  font-variant-numeric:tabular-nums;}
+.stbl th{font-family:var(--sm);font-size:8.5px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--si3);text-align:left;font-weight:500;
+  padding:8px 12px;border-bottom:1px solid var(--sl);background:var(--sv);}
+.stbl td{padding:9px 12px;font-size:12.5px;border-bottom:1px solid var(--sls);
+  color:var(--si2);}
+.stbl tr:last-child td{border-bottom:0;}
+.stbl .ref{font-family:var(--sm);font-size:11px;color:var(--si);}
+.stbl .amt{text-align:right;color:var(--si);font-weight:600;}
+.pill{display:inline-block;font-family:var(--sm);font-size:8.5px;
+  letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;
+  border-radius:calc(var(--sr) + 1px);border:1px solid currentColor;}
+.p-ready{color:var(--sa);} .p-run{color:var(--sj);} .p-dec{color:var(--ss);}
+
+/* serviceability */
+.sserv{background:var(--sp);border:1px solid var(--sl);border-radius:var(--sr);
+  padding:14px 16px;}
+.sserv .row{display:flex;justify-content:space-between;gap:14px;
+  padding:6px 0;border-bottom:1px solid var(--sls);font-size:12.5px;color:var(--si2);}
+.sserv .row:last-of-type{border-bottom:0;}
+.sserv .row b{font-family:var(--sb);color:var(--si);font-variant-numeric:tabular-nums;
+  font-weight:600;}
+.sfig{display:flex;gap:22px;flex-wrap:wrap;margin-top:11px;padding-top:11px;
+  border-top:1px solid var(--sl);}
+.sfig div{font-family:var(--sm);font-size:8.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--si3);}
+.sfig b{display:block;font-family:var(--sd);font-size:24px;color:var(--si);
+  font-variant-numeric:tabular-nums;letter-spacing:-.02em;text-transform:none;
+  font-weight:600;line-height:1.1;}
+.sfoot{font-family:var(--sm);font-size:9.5px;color:var(--si3);margin:10px 0 0;
+  line-height:1.5;}
+
+/* ── comparison ── */
+.cmp{margin:56px 0 0;overflow-x:auto;}
+table.c{width:100%;border-collapse:collapse;min-width:660px;background:var(--panel);
+  border:1px solid var(--line);}
+table.c th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-3);text-align:left;font-weight:500;
+  padding:11px 14px;border-bottom:1px solid var(--line);background:var(--raise);}
+table.c td{padding:12px 14px;font-size:13px;border-bottom:1px solid var(--line-soft);
+  color:var(--ink-2);vertical-align:top;}
+table.c tr:last-child td{border-bottom:0;}
+table.c td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;}
+
+/* ── recommendation ── */
+.rec{margin:48px 0 0;border:1px solid var(--ink);background:var(--panel);padding:26px 28px;}
+.rec h2{font-family:var(--disp);font-size:23px;font-weight:600;margin:0 0 12px;
+  letter-spacing:-.02em;}
+.rec p{font-size:14.5px;color:var(--ink-2);line-height:1.65;margin:0 0 12px;max-width:70ch;}
+.rec p:last-child{margin-bottom:0;}
+.rec strong{color:var(--ink);font-weight:600;}
+.ask{margin:34px 0 0;font-size:13.5px;color:var(--ink-3);line-height:1.6;
+  border-top:1px solid var(--line);padding-top:18px;max-width:74ch;}
+h2.sec{font-family:var(--disp);font-size:20px;font-weight:600;letter-spacing:-.02em;
+  margin:0 0 4px;}
+.seclead{font-size:14px;color:var(--ink-2);margin:0 0 16px;max-width:66ch;}
+code{font-family:var(--mono);font-size:.88em;}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+</style>
+
+<div class="wrap">
+
+  <header class="mast">
+    <p class="eyebrow">Aperture · UI review · 11 September 2026</p>
+    <h1>Four type directions for the origination floor</h1>
+    <p class="dek">Each direction is a complete token set — palette, three typefaces, radius, density — applied to the same four fragments of the real console. Nothing below is a redrawn screen. The markup is identical in all four; only the tokens change, which is exactly how it would ship.</p>
+  </header>
+
+  <div class="read">
+    <div>
+      <h3>What is fixed</h3>
+      <p>The same product card, queue, and serviceability block appear in every direction, carrying real figures from the seeded cases. Comparison is only honest if the content does not move.</p>
+    </div>
+    <div>
+      <h3>Shown in light</h3>
+      <p>Specimens are pinned to light in both page themes on purpose — you raised the bright-setting problem, and a comparison that shifts under your OS setting is not a comparison. Each has a dark counterpart.</p>
+    </div>
+    <div>
+      <h3>Contrast is measured</h3>
+      <p>Every ratio below is computed, not estimated. Secondary text clears AA at 4.5:1 and borders clear the 3:1 non-text floor in all four — the pair that failed last week.</p>
+    </div>
+  </div>
+
+  <!-- ════════ 01 ════════ -->
+  <section class="dir">
+    <div class="dirhd">
+      <span class="num">01</span><h2>Ledger</h2>
+      <span class="tagline">Refine what exists</span>
+    </div>
+    <div class="dirbody">
+      <div class="left">
+        <div>
+          <p class="lbl">The case for it</p>
+          <p class="rat">Keeps the brass on cool slate you already have, and spends the change on typography alone. <strong>Fraunces</strong> carries the headings — a serif with real optical sizing, so a $685,000 figure and a 9px label both sit right. <strong>Public Sans</strong> is the US government's interface face: unglamorous, exhaustively legible, boring in the way a credit file should be.</p>
+        </div>
+        <div>
+          <p class="lbl">Palette</p>
+          <div class="pal">
+            <div class="chip"><div class="sw" style="background:#D9E0E8"></div><code>D9E0E8</code></div>
+            <div class="chip"><div class="sw" style="background:#FFFFFF"></div><code>FFFFFF</code></div>
+            <div class="chip"><div class="sw" style="background:#5C6D7E"></div><code>5C6D7E</code></div>
+            <div class="chip"><div class="sw" style="background:#8A5A16"></div><code>8A5A16</code></div>
+            <div class="chip"><div class="sw" style="background:#1B6B50"></div><code>1B6B50</code></div>
+            <div class="chip"><div class="sw" style="background:#A33228"></div><code>A33228</code></div>
+          </div>
+          <div class="ratio">
+            <span>body <b>7.52</b></span><span>muted <b>5.32</b></span>
+            <span>border <b>3.38</b></span><span>accent <b>5.91</b></span>
+          </div>
+        </div>
+        <div>
+          <p class="lbl">Typefaces</p>
+          <p class="fonts"><b>Fraunces</b> — display<br><b>Public Sans</b> — interface<br><b>JetBrains Mono</b> — data</p>
+        </div>
+        <p class="tradeoff"><b>Trade-off.</b> The safest option and the least distinctive. Fraunces is warm enough to read as friendly, which cuts against an institutional tone if that matters to you.</p>
+      </div>
+      <div class="right">
+        <div class="spec" data-d="ledger">
+          <div class="specimen-type">
+            <p class="sd">Serviceability</p>
+            <p class="sbody">Assessed against the HEM benchmark with a 3.00% rate buffer. Declared expenses were substituted where they fell below benchmark for the household size.</p>
+            <p class="smono">NSR 1.42 · UMI $2,318/mo · AP-2026-04871</p>
+          </div>
+          <div class="scard">
+            <span class="pt">Unsecured · APX-PL</span>
+            <h4>Personal Loan</h4>
+            <p>Identity, documents, income, expenses, bureau, fraud, serviceability.</p>
+            <div class="smet">
+              <div><b>11</b>in flight</div><div><b>3</b>ready</div><div><b>2</b>to decide</div>
+            </div>
+          </div>
+          <div class="tw"><table class="stbl">
+            <thead><tr><th>Reference</th><th>Applicant</th><th>Amount</th><th>State</th></tr></thead>
+            <tbody>
+              <tr><td class="ref">AP-2026-04871</td><td>Mitchell, D.</td><td class="amt">$34,000</td><td><span class="pill p-ready">ready</span></td></tr>
+              <tr><td class="ref">AP-2026-04888</td><td>Okafor, A.</td><td class="amt">$22,500</td><td><span class="pill p-run">7 / 12</span></td></tr>
+              <tr><td class="ref">AP-2026-05105</td><td>Castellano, M.</td><td class="amt">$685,000</td><td><span class="pill p-dec">decide</span></td></tr>
+            </tbody>
+          </table></div>
+          <div class="sserv">
+            <div class="row"><span>Assessable monthly income</span><b>$7,875</b></div>
+            <div class="row"><span>Benchmark expenses (HEM)</span><b>$3,240</b></div>
+            <div class="row"><span>Existing commitments</span><b>$1,120</b></div>
+            <div class="row"><span>Proposed repayment</span><b>$1,197</b></div>
+            <div class="sfig">
+              <div><b>1.42</b>NSR</div><div><b>$2,318</b>UMI</div><div><b>4.1×</b>DTI</div>
+            </div>
+            <p class="sfoot">Computed at render from the rows above · NCCP s131 not-unsuitable</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ 02 ════════ -->
+  <section class="dir">
+    <div class="dirhd">
+      <span class="num">02</span><h2>Terminal</h2>
+      <span class="tagline">Built for the eighth hour</span>
+    </div>
+    <div class="dirbody">
+      <div class="left">
+        <div>
+          <p class="lbl">The case for it</p>
+          <p class="rat">Monospace-forward, square corners, tight rows — the vernacular of a trading desk rather than a web app. <strong>IBM Plex Mono</strong> heads the sections and <strong>IBM Plex Sans</strong> carries prose, so the two never disagree: they were drawn as one family. An assessor reading twenty files a day scans reference numbers, amounts and ratios, and every one of those is a figure that wants a fixed column.</p>
+        </div>
+        <div>
+          <p class="lbl">Palette</p>
+          <div class="pal">
+            <div class="chip"><div class="sw" style="background:#E6E9EC"></div><code>E6E9EC</code></div>
+            <div class="chip"><div class="sw" style="background:#FAFBFC"></div><code>FAFBFC</code></div>
+            <div class="chip"><div class="sw" style="background:#56616A"></div><code>56616A</code></div>
+            <div class="chip"><div class="sw" style="background:#0E6E7D"></div><code>0E6E7D</code></div>
+            <div class="chip"><div class="sw" style="background:#146B54"></div><code>146B54</code></div>
+            <div class="chip"><div class="sw" style="background:#A13A2E"></div><code>A13A2E</code></div>
+          </div>
+          <div class="ratio">
+            <span>body <b>8.60</b></span><span>muted <b>6.12</b></span>
+            <span>border <b>3.37</b></span><span>accent <b>5.72</b></span>
+          </div>
+        </div>
+        <div>
+          <p class="lbl">Typefaces</p>
+          <p class="fonts"><b>IBM Plex Mono</b> — display<br><b>IBM Plex Sans</b> — interface<br><b>IBM Plex Mono</b> — data</p>
+        </div>
+        <p class="tradeoff"><b>Trade-off.</b> Highest information density and the strongest opinion. Monospace headings read as technical, which lands well with a credit risk manager and badly with a retail-brand marketing team.</p>
+      </div>
+      <div class="right">
+        <div class="spec" data-d="terminal">
+          <div class="specimen-type">
+            <p class="sd">Serviceability</p>
+            <p class="sbody">Assessed against the HEM benchmark with a 3.00% rate buffer. Declared expenses were substituted where they fell below benchmark for the household size.</p>
+            <p class="smono">NSR 1.42 · UMI $2,318/mo · AP-2026-04871</p>
+          </div>
+          <div class="scard">
+            <span class="pt">Unsecured · APX-PL</span>
+            <h4>Personal Loan</h4>
+            <p>Identity, documents, income, expenses, bureau, fraud, serviceability.</p>
+            <div class="smet">
+              <div><b>11</b>in flight</div><div><b>3</b>ready</div><div><b>2</b>to decide</div>
+            </div>
+          </div>
+          <div class="tw"><table class="stbl">
+            <thead><tr><th>Reference</th><th>Applicant</th><th>Amount</th><th>State</th></tr></thead>
+            <tbody>
+              <tr><td class="ref">AP-2026-04871</td><td>Mitchell, D.</td><td class="amt">$34,000</td><td><span class="pill p-ready">ready</span></td></tr>
+              <tr><td class="ref">AP-2026-04888</td><td>Okafor, A.</td><td class="amt">$22,500</td><td><span class="pill p-run">7 / 12</span></td></tr>
+              <tr><td class="ref">AP-2026-05105</td><td>Castellano, M.</td><td class="amt">$685,000</td><td><span class="pill p-dec">decide</span></td></tr>
+            </tbody>
+          </table></div>
+          <div class="sserv">
+            <div class="row"><span>Assessable monthly income</span><b>$7,875</b></div>
+            <div class="row"><span>Benchmark expenses (HEM)</span><b>$3,240</b></div>
+            <div class="row"><span>Existing commitments</span><b>$1,120</b></div>
+            <div class="row"><span>Proposed repayment</span><b>$1,197</b></div>
+            <div class="sfig">
+              <div><b>1.42</b>NSR</div><div><b>$2,318</b>UMI</div><div><b>4.1×</b>DTI</div>
+            </div>
+            <p class="sfoot">Computed at render from the rows above · NCCP s131 not-unsuitable</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ 03 ════════ -->
+  <section class="dir">
+    <div class="dirhd">
+      <span class="num">03</span><h2>Broadsheet</h2>
+      <span class="tagline">The memo is the product</span>
+    </div>
+    <div class="dirbody">
+      <div class="left">
+        <div>
+          <p class="lbl">The case for it</p>
+          <p class="rat">Treats the credit memo as the thing being sold, because in a compliance conversation it is. <strong>Newsreader</strong> is a high-contrast text serif built for long reading on screen; <strong>Libre Franklin</strong> handles the interface furniture. Deep navy replaces brass, rules replace boxes, and figures get room. This is the direction that photographs best in a board pack.</p>
+        </div>
+        <div>
+          <p class="lbl">Palette</p>
+          <div class="pal">
+            <div class="chip"><div class="sw" style="background:#E9E7E1"></div><code>E9E7E1</code></div>
+            <div class="chip"><div class="sw" style="background:#FCFCFA"></div><code>FCFCFA</code></div>
+            <div class="chip"><div class="sw" style="background:#5C6167"></div><code>5C6167</code></div>
+            <div class="chip"><div class="sw" style="background:#1B3A5C"></div><code>1B3A5C</code></div>
+            <div class="chip"><div class="sw" style="background:#1D6349"></div><code>1D6349</code></div>
+            <div class="chip"><div class="sw" style="background:#97302B"></div><code>97302B</code></div>
+          </div>
+          <div class="ratio">
+            <span>body <b>8.71</b></span><span>muted <b>6.08</b></span>
+            <span>border <b>3.49</b></span><span>accent <b>11.32</b></span>
+          </div>
+        </div>
+        <div>
+          <p class="lbl">Typefaces</p>
+          <p class="fonts"><b>Newsreader</b> — display<br><b>Libre Franklin</b> — interface<br><b>JetBrains Mono</b> — data</p>
+        </div>
+        <p class="tradeoff"><b>Trade-off.</b> The most premium and the least dense — it costs roughly a fifth of the rows per screen. A warm paper ground also drifts toward a familiar editorial look, so the navy has to carry the distinctiveness.</p>
+      </div>
+      <div class="right">
+        <div class="spec" data-d="broadsheet">
+          <div class="specimen-type">
+            <p class="sd">Serviceability</p>
+            <p class="sbody">Assessed against the HEM benchmark with a 3.00% rate buffer. Declared expenses were substituted where they fell below benchmark for the household size.</p>
+            <p class="smono">NSR 1.42 · UMI $2,318/mo · AP-2026-04871</p>
+          </div>
+          <div class="scard">
+            <span class="pt">Unsecured · APX-PL</span>
+            <h4>Personal Loan</h4>
+            <p>Identity, documents, income, expenses, bureau, fraud, serviceability.</p>
+            <div class="smet">
+              <div><b>11</b>in flight</div><div><b>3</b>ready</div><div><b>2</b>to decide</div>
+            </div>
+          </div>
+          <div class="tw"><table class="stbl">
+            <thead><tr><th>Reference</th><th>Applicant</th><th>Amount</th><th>State</th></tr></thead>
+            <tbody>
+              <tr><td class="ref">AP-2026-04871</td><td>Mitchell, D.</td><td class="amt">$34,000</td><td><span class="pill p-ready">ready</span></td></tr>
+              <tr><td class="ref">AP-2026-04888</td><td>Okafor, A.</td><td class="amt">$22,500</td><td><span class="pill p-run">7 / 12</span></td></tr>
+              <tr><td class="ref">AP-2026-05105</td><td>Castellano, M.</td><td class="amt">$685,000</td><td><span class="pill p-dec">decide</span></td></tr>
+            </tbody>
+          </table></div>
+          <div class="sserv">
+            <div class="row"><span>Assessable monthly income</span><b>$7,875</b></div>
+            <div class="row"><span>Benchmark expenses (HEM)</span><b>$3,240</b></div>
+            <div class="row"><span>Existing commitments</span><b>$1,120</b></div>
+            <div class="row"><span>Proposed repayment</span><b>$1,197</b></div>
+            <div class="sfig">
+              <div><b>1.42</b>NSR</div><div><b>$2,318</b>UMI</div><div><b>4.1×</b>DTI</div>
+            </div>
+            <p class="sfoot">Computed at render from the rows above · NCCP s131 not-unsuitable</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ 04 ════════ -->
+  <section class="dir">
+    <div class="dirhd">
+      <span class="num">04</span><h2>Instrument</h2>
+      <span class="tagline">Sell it to the buyer, not the user</span>
+    </div>
+    <div class="dirbody">
+      <div class="left">
+        <div>
+          <p class="lbl">The case for it</p>
+          <p class="rat">The contemporary register a Head of Lending Operations expects when comparing vendors. <strong>Archivo</strong> set tight gives headings authority without a serif; <strong>Manrope</strong> is round enough to feel current and has genuine tabular figures, which most humanist sans faces do not. Deep teal instead of brass, 8px radius, more air.</p>
+        </div>
+        <div>
+          <p class="lbl">Palette</p>
+          <div class="pal">
+            <div class="chip"><div class="sw" style="background:#E8ECEB"></div><code>E8ECEB</code></div>
+            <div class="chip"><div class="sw" style="background:#FFFFFF"></div><code>FFFFFF</code></div>
+            <div class="chip"><div class="sw" style="background:#556661"></div><code>556661</code></div>
+            <div class="chip"><div class="sw" style="background:#0D5E52"></div><code>0D5E52</code></div>
+            <div class="chip"><div class="sw" style="background:#146B54"></div><code>146B54</code></div>
+            <div class="chip"><div class="sw" style="background:#A03A2C"></div><code>A03A2C</code></div>
+          </div>
+          <div class="ratio">
+            <span>body <b>8.04</b></span><span>muted <b>6.07</b></span>
+            <span>border <b>3.19</b></span><span>accent <b>7.66</b></span>
+          </div>
+        </div>
+        <div>
+          <p class="lbl">Typefaces</p>
+          <p class="fonts"><b>Archivo</b> — display<br><b>Manrope</b> — interface<br><b>JetBrains Mono</b> — data</p>
+        </div>
+        <p class="tradeoff"><b>Trade-off.</b> The most familiar-looking, which is both the strength and the weakness — it demos well and differentiates least. Teal and green sit close, so the accent and the healthy-state colour need watching.</p>
+      </div>
+      <div class="right">
+        <div class="spec" data-d="instrument">
+          <div class="specimen-type">
+            <p class="sd">Serviceability</p>
+            <p class="sbody">Assessed against the HEM benchmark with a 3.00% rate buffer. Declared expenses were substituted where they fell below benchmark for the household size.</p>
+            <p class="smono">NSR 1.42 · UMI $2,318/mo · AP-2026-04871</p>
+          </div>
+          <div class="scard">
+            <span class="pt">Unsecured · APX-PL</span>
+            <h4>Personal Loan</h4>
+            <p>Identity, documents, income, expenses, bureau, fraud, serviceability.</p>
+            <div class="smet">
+              <div><b>11</b>in flight</div><div><b>3</b>ready</div><div><b>2</b>to decide</div>
+            </div>
+          </div>
+          <div class="tw"><table class="stbl">
+            <thead><tr><th>Reference</th><th>Applicant</th><th>Amount</th><th>State</th></tr></thead>
+            <tbody>
+              <tr><td class="ref">AP-2026-04871</td><td>Mitchell, D.</td><td class="amt">$34,000</td><td><span class="pill p-ready">ready</span></td></tr>
+              <tr><td class="ref">AP-2026-04888</td><td>Okafor, A.</td><td class="amt">$22,500</td><td><span class="pill p-run">7 / 12</span></td></tr>
+              <tr><td class="ref">AP-2026-05105</td><td>Castellano, M.</td><td class="amt">$685,000</td><td><span class="pill p-dec">decide</span></td></tr>
+            </tbody>
+          </table></div>
+          <div class="sserv">
+            <div class="row"><span>Assessable monthly income</span><b>$7,875</b></div>
+            <div class="row"><span>Benchmark expenses (HEM)</span><b>$3,240</b></div>
+            <div class="row"><span>Existing commitments</span><b>$1,120</b></div>
+            <div class="row"><span>Proposed repayment</span><b>$1,197</b></div>
+            <div class="sfig">
+              <div><b>1.42</b>NSR</div><div><b>$2,318</b>UMI</div><div><b>4.1×</b>DTI</div>
+            </div>
+            <p class="sfoot">Computed at render from the rows above · NCCP s131 not-unsuitable</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ comparison ════════ -->
+  <div class="cmp">
+    <h2 class="sec">Side by side</h2>
+    <p class="seclead">Density is rows visible in a 900px-tall queue at each direction's default row height.</p>
+    <table class="c">
+      <thead>
+        <tr><th>Direction</th><th>Reads as</th><th>Density</th><th>Radius</th><th>Strongest with</th><th>Risk</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>01 Ledger</td>
+          <td>Established, warm, careful</td><td>~24 rows</td><td>2px</td>
+          <td>Existing users; least retraining</td><td>Least differentiated</td>
+        </tr>
+        <tr>
+          <td>02 Terminal</td>
+          <td>Technical, precise, fast</td><td>~28 rows</td><td>0px</td>
+          <td>Credit risk, ops, power users</td><td>Cold for a retail brand</td>
+        </tr>
+        <tr>
+          <td>03 Broadsheet</td>
+          <td>Institutional, premium, calm</td><td>~19 rows</td><td>0px</td>
+          <td>Board packs, compliance, audit</td><td>Costs a fifth of screen density</td>
+        </tr>
+        <tr>
+          <td>04 Instrument</td>
+          <td>Modern, clean, vendor-ready</td><td>~22 rows</td><td>8px</td>
+          <td>Procurement and bake-offs</td><td>Looks like its competitors</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ════════ recommendation ════════ -->
+  <div class="rec">
+    <h2>What I would pick</h2>
+    <p><strong>02 Terminal for the floor, 03 Broadsheet for the memo.</strong> They are not competing — they serve different readers, and the product already has both surfaces.</p>
+    <p>The queue and the agent graph are operated, not read. An assessor works them for eight hours and scans reference numbers, amounts and ratios all day. Terminal's fixed-width figures and tight rows are worth more there than any amount of elegance, and its square corners and single teal accent give the product a recognisable character that <em>isn't</em> the same rounded card every vendor ships.</p>
+    <p>The credit memo is the opposite: it is read, printed, attached to a file and produced at audit years later. Broadsheet's serif and generous leading suit that, and the deep navy at <strong>11.3:1</strong> is the strongest accent contrast of the four.</p>
+    <p>Running two type systems in one product sounds like a smell, but it is the honest read of what the two surfaces do — and because these are token sets over identical markup, carrying both costs one extra block of custom properties, not a second front end.</p>
+    <p>If you would rather ship one: <strong>02 Terminal</strong>. It is the only direction here that no competitor's screenshot looks like.</p>
+  </div>
+
+  <p class="ask">Tell me which direction to take forward — or which pieces to recombine; the palette and the typefaces are independent choices, so Broadsheet's navy on Terminal's density is a valid answer. Once you pick, the next pass applies it across the real console rather than these four fragments, and re-runs the contrast checks against every token pair rather than the six shown here.</p>
+
+</div>
