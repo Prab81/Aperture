@@ -76,6 +76,20 @@ suite('10 · licensing & entitlement', () => {
     setLic(page, ['PL', 'AUTO', 'HOME', 'SME']);
   });
 
+  test('a tile is the same size whether one book is licensed or four', () => {
+    // jsdom has no layout engine, so this asserts the mechanism rather than
+    // the pixels: auto-fit collapses empty tracks and lets a lone tile stretch
+    // across the whole row, which is what a single-book lender saw.
+    // Measured in a real browser at 1440px: 273px per tile at 1, 2 and 4 books.
+    const css = page.styleText();
+    const rule = (css.match(/\.pcards\{[^}]*\}/) || [''])[0];
+    ok(rule, '.pcards rule not found');
+    ok(rule.includes('auto-fill'),
+      '.pcards must use auto-fill so tiles keep their width when few are licensed — got: ' + rule);
+    ok(!rule.includes('auto-fit'),
+      '.pcards must not use auto-fit; it collapses empty tracks and stretches a lone tile');
+  });
+
   test('the full catalogue stays visible on the Licensing screen', () => {
     // Hiding unlicensed books from the floor must not hide them from the
     // person deciding what to buy, or nothing could ever be licensed.

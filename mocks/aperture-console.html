@@ -297,7 +297,11 @@ td.amt span{display:block;font-size:10px;color:var(--ink-3);}
 .hero{padding:26px 0 18px;}
 .hero h1{font-family:var(--serif);font-size:31px;letter-spacing:-.02em;line-height:1.15;font-weight:400;}
 .hero p{font-size:14px;color:var(--ink-2);max-width:64ch;margin:9px 0 0;line-height:1.6;}
-.pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:10px;}
+/* auto-FILL, not auto-fit. auto-fit collapses the empty tracks, so a lender
+   licensed for a single book got one tile stretched across the whole row.
+   auto-fill keeps the tracks, so a tile is the same size whether there is
+   one book or four. */
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:10px;}
 .pcard{border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:16px 17px;
   text-align:left;font:inherit;color:inherit;cursor:pointer;transition:.18s;display:flex;
   flex-direction:column;gap:9px;position:relative;}
