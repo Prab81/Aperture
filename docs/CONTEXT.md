@@ -360,3 +360,42 @@ The commercial position changes and is weaker in one respect and stronger in ano
 - Model tiering matters more, not less: cheap models for extraction and classification, frontier only for synthesis and adjudication. Unit cost per application becomes a real line in the commercial case rather than zero.
 - Every artefact asserting "fully on-premise" or "no data egress" had to be corrected — the mock's provenance panel, the architecture gateway table, and both sales documents in flight.
 - OQ-003 (deployment posture) is now partly answered: SaaS and private cloud are the default shapes, on-premise with local inference is the accommodation.
+
+---
+
+## [2026-09-11] — Version Control Established, Nine Sessions In
+**Type:** Discovery
+**Impact:** High
+
+### Context
+Asked to "keep this as a separate version so that we can always revert." Investigating revealed the project was **not under version control at all** — nine sessions of work, a deployed site, 129 tests and a full docs set with no history and nothing to revert to.
+
+### Decision / Finding
+`git init`, everything committed as `v0.3-baseline`, and the new work branched to `v0.4-product-lines`. A folder copy was rejected: it gives one restore point rather than a history, and it silently diverges the moment either copy is touched.
+
+### Implications
+- `v0.3-baseline` is the revert target for the monetisation work. `git checkout v0.3-baseline` restores the exact deployed state.
+- `.gitignore` excludes `node_modules/`, `build/` and the rendered media, so the repository stays reviewable rather than binary-heavy.
+- Every future change should now be a commit with a reason, which is also what the audit story the product itself sells depends on.
+
+---
+
+## [2026-09-11] — UI Contrast Failed WCAG AA in Both Themes
+**Type:** Bug
+**Impact:** Medium
+
+### Context
+Reported that grey text "fades into the background" in bright ambient light. Measured rather than adjusted by eye.
+
+### Decision / Finding
+`--ink-3` measured **3.76:1** against panel white, below the 4.5:1 AA floor for normal text. It is the token used for every small uppercase label in the interface, which is precisely the text that disappeared. Borders were worse: `--line` at **1.49:1** and `--line-soft` at **1.25:1**, effectively invisible under glare.
+
+Corrected to 5.40:1, 2.76:1 and 1.65:1. Ground deepened from `#E8EDF2` to `#DAE2EA` so panels lift off it.
+
+The dark theme carried the same defect — `--ink-3` at 3.27:1 — and was fixed in the same pass. Fixing one theme while leaving the other failing would have been arbitrary.
+
+### Implications
+- The light palette is declared twice (under `prefers-color-scheme` and under `[data-theme="light"]`), so both must move together or the manual toggle disagrees with the OS setting. Same for dark.
+- No automated check guards contrast. Worth a test that parses the token blocks and asserts ratios, since this regressed silently through nine design passes.
+
+---

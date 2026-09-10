@@ -111,3 +111,12 @@ Specification and design groundwork. No application code yet.
 
 ### Environment verified
 Ollama at `localhost:11434` with `gpt-oss:20b`, `qwen3:30b`, `qwen3-coder:30b`, `qwen2.5:14b-instruct`, `gemma4`. Node 24.12, Python 3.11.15 (uv) and 3.14, Claude CLI available.
+
+## [0.4.0] — 2026-09-11 — Contrast, and a repository
+
+### Added
+- **Version control.** The project is now a git repository. `v0.3-baseline` tags the state as deployed; work continues on `v0.4-product-lines`.
+
+### Fixed
+- **UI contrast in both themes.** Secondary text failed WCAG AA at 3.76:1 (light) and 3.27:1 (dark) against the surfaces it sits on — the token used for every small label in the interface. Now 5.40:1 and 5.12:1. Borders raised from 1.49:1 to 2.76:1; the light ground deepened so panels separate from it.
+
