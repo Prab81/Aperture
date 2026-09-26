@@ -1,0 +1,578 @@
+openapi: 3.1.0
+
+info:
+  title: Aperture Agent Service Contract
+  version: 1.0.0
+  summary: The single interface every origination agent implements.
+  description: |
+    Every agent in Aperture — Credit Bureau, Document Intelligence, Fraud &
+    Integrity, Serviceability & Policy and the rest — implements this one
+    contract. Nothing in it is agent-specific.
+
+    That uniformity is the point. Because the contract does not vary, **where an
+    agent runs is a deployment decision rather than an architectural one**. Four
+    agents can share a container today and be split onto their own nodes
+    tomorrow without any caller changing. See `docs/API.md` §1.4 for the
+    recommended grouping and the reasoning.
+
+    **Status: specified, not built.** No `src/` exists. This contract is the
+    target that `mocks/aperture-console.html` demonstrates the behaviour of.
+
+  contact:
+    name: Aperture Platform
+    url: https://github.com/aperture/platform
+  license:
+    name: Proprietary
+    identifier: LicenseRef-Aperture-Proprietary
+
+servers:
+  - url: https://{agent}.agents.aperture.internal/v1
+    description: In-cluster service address
+    variables:
+      agent:
+        default: bureau
+        enum: [intake, ident, bureau, docoll, docint, bank, income, fraud, collat, serv, risk, memo]
+
+security:
+  - mutualTLS: []
+
+tags:
+  - name: execution
+    description: Running an agent against a case
+  - name: introspection
+    description: What this agent is and whether it is healthy
+
+paths:
+  /execute:
+    post:
+      tags: [execution]
+      operationId: executeAgent
+      summary: Run this agent against one case
+      description: |
+        Executes the agent against the case context supplied by the
+        orchestrator. The call is **synchronous but long-running** — up to the
+        agent's declared `max_duration_s` — and streams progress over the event
+        bus rather than the response body.
+
+        **Idempotent by `execution_id`.** A retry with the same `execution_id`
+        returns the original result rather than re-running the agent. This
+        matters: agents make billable external calls, and a bureau enquiry
+        written twice appears on the applicant's file twice.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/TraceParent'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ExecutionRequest' }
+      responses:
+        '200':
+          description: The agent completed, or completed by stopping. Read `status`.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AgentResult' }
+        '202':
+          description: |
+            Accepted for asynchronous execution. Returned only when the caller
+            sets `prefer: respond-async`. Poll `/executions/{execution_id}`.
+          headers:
+            Location:
+              schema: { type: string, format: uri }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409':
+          description: |
+            An execution with this `execution_id` is already running. The body
+            carries the in-flight execution so the caller can attach rather than
+            start a second one.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '422':
+          description: |
+            The case context is missing a dependency this agent requires. The
+            orchestrator dispatched out of order — a plan compilation bug, not a
+            data problem.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '424':
+          description: |
+            A dependency this agent needs was itself unavailable — an upstream
+            provider outage, typically. Distinct from 422: the plan was right,
+            the world was not.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+        '504':
+          description: The agent exceeded `max_duration_s` and was terminated.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+
+  /executions/{execution_id}:
+    get:
+      tags: [execution]
+      operationId: getExecution
+      summary: Retrieve a completed or in-flight execution
+      parameters:
+        - name: execution_id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AgentResult' }
+          description: The execution
+        '404': { $ref: '#/components/responses/Problem' }
+
+  /executions/{execution_id}/cancel:
+    post:
+      tags: [execution]
+      operationId: cancelExecution
+      summary: Stop an in-flight execution
+      description: |
+        Cancellation is cooperative and best-effort. An agent mid-way through a
+        billable external call completes that call before stopping — abandoning
+        it would leave the provider's side charged and our side unaware.
+      parameters:
+        - name: execution_id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason:
+                  type: string
+                  enum: [case_terminated, superseded, operator_request, plan_revised]
+      responses:
+        '202': { description: Cancellation requested }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { description: Already terminal; nothing to cancel }
+
+  /capabilities:
+    get:
+      tags: [introspection]
+      operationId: getCapabilities
+      summary: What this agent is, what it needs, and what it emits
+      description: |
+        Served by every agent and read by the orchestrator at plan-compile time.
+        The dependency graph is built from these declarations rather than from a
+        central table, so an agent cannot be dispatched before something it
+        declares it needs.
+      security: []
+      responses:
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '200':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Capabilities' }
+          description: The agent's self-description
+
+  /healthz:
+    get:
+      tags: [introspection]
+      operationId: health
+      summary: Liveness — is the process up
+      security: []
+      responses:
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '200': { description: Alive }
+        '503': { description: Dead; restart me }
+
+  /readyz:
+    get:
+      tags: [introspection]
+      operationId: readiness
+      summary: Readiness — can this agent accept work right now
+      description: |
+        Distinct from liveness on purpose. An agent whose upstream provider is
+        down is alive but not ready: it should stop receiving work without being
+        restarted. Reports each declared port's reachability.
+      security: []
+      responses:
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '200':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Readiness' }
+          description: Ready
+        '503':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Readiness' }
+          description: Not ready — see `ports`
+
+components:
+
+  securitySchemes:
+    mutualTLS:
+      type: mutualTLS
+      description: |
+        Service-to-service calls present an X.509 client certificate carrying a
+        SPIFFE ID (`spiffe://aperture.internal/ns/agents/sa/<agent>`). The
+        orchestrator is the only principal authorised to call `/execute`;
+        agent-to-agent calls are refused at the mesh, because a dependency graph
+        enforced only by convention is not enforced.
+
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string, format: uuid }
+      description: Equals `execution_id`. A retry returns the original result.
+    CorrelationId:
+      name: X-Correlation-Id
+      in: header
+      required: true
+      schema: { type: string }
+      description: The `case_ref`. Present on every log line and every event.
+    TraceParent:
+      name: traceparent
+      in: header
+      required: false
+      schema: { type: string }
+      description: W3C Trace Context. Propagated to every downstream call.
+
+  responses:
+    Problem:
+      description: RFC 9457 problem detail
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+
+  schemas:
+
+    ExecutionRequest:
+      type: object
+      required: [execution_id, case_ref, product, policy_pack, plan, context]
+      properties:
+        execution_id:
+          type: string
+          format: uuid
+          description: Idempotency key. The orchestrator generates it.
+        case_ref:
+          type: string
+          pattern: '^AP-[0-9]{4}-[0-9]{5}$'
+          example: AP-2026-04871
+        product:
+          type: string
+          enum: [PL, AUTO, HOME, SME]
+        policy_pack:
+          type: string
+          description: Pinned at case creation and immutable thereafter.
+          example: au_unsecured_pl@2.3.0
+        plan:
+          type: string
+          example: unsecured_personal_loan@1.0.0
+        context:
+          $ref: '#/components/schemas/CaseContext'
+        deadline:
+          type: string
+          format: date-time
+          description: |
+            Hard stop. The agent must return by this instant even if incomplete;
+            returning `status: failed` beats blocking the graph.
+        dry_run:
+          type: boolean
+          default: false
+          description: |
+            Execute against simulator adapters only. No billable external call
+            is made and no bureau enquiry is written. Used for policy back-tests
+            and for replaying historical cases.
+
+    CaseContext:
+      type: object
+      description: |
+        Everything this agent is entitled to see. The orchestrator projects it
+        per agent from the case's event log — **an agent never receives the
+        whole case file**, only the findings its declared dependencies produced
+        plus the artefacts it declares it reads. Least privilege applies inside
+        the system, not only at its edge.
+      required: [applicant, findings]
+      properties:
+        applicant:
+          $ref: '#/components/schemas/Applicant'
+        loan:
+          $ref: '#/components/schemas/LoanRequest'
+        findings:
+          type: array
+          description: Findings from this agent's declared dependencies only.
+          items: { $ref: '#/components/schemas/Finding' }
+        artefacts:
+          type: array
+          items: { $ref: '#/components/schemas/ArtefactRef' }
+        consents:
+          type: array
+          items: { $ref: '#/components/schemas/Consent' }
+
+    Applicant:
+      type: object
+      properties:
+        applicant_id: { type: string }
+        full_name: { type: string }
+        date_of_birth: { type: string, format: date }
+        residential_address: { type: string }
+        employment_status:
+          type: string
+          enum: [full_time, part_time, casual, self_employed, contract, retired, unemployed]
+        declared_income_annual: { type: integer, description: AUD, minimum: 0 }
+        dependants: { type: integer, minimum: 0 }
+        joint_applicants:
+          type: array
+          items: { $ref: '#/components/schemas/Applicant' }
+
+    LoanRequest:
+      type: object
+      properties:
+        amount: { type: integer, description: AUD }
+        term_months: { type: integer }
+        purpose: { type: string }
+        channel:
+          type: string
+          enum: [broker, direct_online, branch, phone, aggregator]
+
+    AgentResult:
+      type: object
+      required: [execution_id, agent, status, findings, confidence, metrics]
+      properties:
+        execution_id: { type: string, format: uuid }
+        agent: { type: string, example: bureau }
+        status:
+          type: string
+          enum: [completed, needs_input, failed, skipped, cancelled]
+          description: |
+            `needs_input` suspends the node without failing the graph — the case
+            waits, the other branches keep running. This is an expected state,
+            not an error.
+        findings:
+          type: array
+          items: { $ref: '#/components/schemas/Finding' }
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: The agent's self-assessment of its own output.
+        conflicts:
+          type: array
+          items: { $ref: '#/components/schemas/Conflict' }
+        dissents:
+          type: array
+          description: |
+            Reserved for Fraud & Integrity, the only agent with standing to
+            dissent. A dissent escalates; it is never averaged away.
+          items: { $ref: '#/components/schemas/Dissent' }
+        interventions:
+          type: array
+          items: { $ref: '#/components/schemas/Intervention' }
+        narrative:
+          type: string
+          description: Assessor-readable summary. Never the basis of a decision.
+        metrics: { $ref: '#/components/schemas/Metrics' }
+
+    Finding:
+      type: object
+      required: [key, value, confidence, evidence, agent_id]
+      description: |
+        **A finding cannot exist without evidence.** `evidence` must be
+        non-empty; the runtime raises otherwise. This is enforced in code, not
+        requested in a prompt, and it is what makes the audit trail a ledger
+        rather than a log.
+      properties:
+        key: { type: string, example: assessable_monthly_income }
+        value:
+          description: Scalar, or a structured value for composite findings.
+        confidence: { type: number, minimum: 0, maximum: 1 }
+        evidence:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/EvidenceRef' }
+        reasoning: { type: string }
+        agent_id: { type: string }
+        derived_from:
+          type: array
+          description: Other finding keys this one was computed from.
+          items: { type: string }
+        supersedes:
+          type: string
+          description: |
+            Finding id this replaces after a correction. The original is
+            retained — a correction appends a supersession, it never mutates.
+
+    EvidenceRef:
+      type: object
+      required: [artefact_id, locator, source_type, observed_at]
+      properties:
+        artefact_id: { type: string }
+        locator:
+          type: string
+          description: Where in the artefact the value was read.
+          examples: ['page:2/bbox:[120,340,410,362]', 'field:rhi[0].status']
+        excerpt: { type: string, description: The literal text or value observed }
+        source_type:
+          type: string
+          enum: [document, bureau, banking, external, declared, register]
+        observed_at: { type: string, format: date-time }
+
+    Conflict:
+      type: object
+      required: [key, positions]
+      description: |
+        Two sources disagree about the same fact. Surfaced, never reconciled
+        silently — a confident wrong answer is the expensive failure mode.
+      properties:
+        key: { type: string }
+        severity: { type: string, enum: [material, minor] }
+        positions:
+          type: array
+          minItems: 2
+          items:
+            type: object
+            properties:
+              value: {}
+              source: { type: string }
+              evidence: { $ref: '#/components/schemas/EvidenceRef' }
+
+    Dissent:
+      type: object
+      required: [against, reason, evidence]
+      properties:
+        against: { type: string, description: The agent or finding dissented from }
+        reason: { type: string }
+        evidence:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/EvidenceRef' }
+
+    Intervention:
+      type: object
+      required: [kind, prompt]
+      properties:
+        kind:
+          type: string
+          enum: [document_required, clarification_required, authority_required, consent_required]
+        prompt: { type: string }
+        blocking:
+          type: boolean
+          description: Whether the graph may proceed on other branches meanwhile.
+
+    Metrics:
+      type: object
+      properties:
+        duration_ms: { type: integer }
+        model_tier: { type: string, enum: [FAST, BALANCED, DEEP, DETERMINISTIC, HUMAN] }
+        model: { type: string, example: claude-sonnet-5 }
+        input_tokens: { type: integer }
+        output_tokens: { type: integer }
+        external_calls: { type: integer }
+        external_cost_aud: { type: number }
+        cache_hits: { type: integer }
+
+    ArtefactRef:
+      type: object
+      properties:
+        artefact_id: { type: string }
+        kind:
+          type: string
+          enum: [payslip, bank_statement, drivers_licence, passport, notice_of_assessment,
+                 medicare_card, utility_bill, contract_of_sale, rates_notice, financial_statement, other]
+        pages: { type: integer }
+        classification_confidence: { type: number }
+        uri: { type: string, format: uri, description: 'Presigned, short-lived' }
+
+    Consent:
+      type: object
+      properties:
+        type: { type: string, enum: [cdr, bureau_permissible_purpose, privacy_collection, marketing] }
+        granted_at: { type: string, format: date-time }
+        expires_at: { type: string, format: date-time }
+        purpose: { type: string }
+        scope: { type: string }
+        withdrawn_at: { type: [string, 'null'], format: date-time }
+
+    Capabilities:
+      type: object
+      required: [agent, name, depends_on, emits, ports, model_tier, max_duration_s]
+      properties:
+        agent: { type: string, example: bureau }
+        name: { type: string, example: Credit Bureau }
+        version: { type: string, example: 1.4.0 }
+        depends_on:
+          type: array
+          items: { type: string }
+          example: [intake]
+        emits:
+          type: array
+          description: Finding keys this agent may produce.
+          items: { type: string }
+        reads_artefacts:
+          type: array
+          items: { type: string }
+        ports:
+          type: array
+          description: Integration ports this agent calls.
+          items: { type: string }
+          example: [bureau]
+        model_tier: { type: string, enum: [FAST, BALANCED, DEEP, DETERMINISTIC, HUMAN] }
+        max_duration_s: { type: integer, example: 90 }
+        products:
+          type: array
+          description: Products this agent participates in. Absent means all.
+          items: { type: string, enum: [PL, AUTO, HOME, SME] }
+        deterministic:
+          type: boolean
+          description: |
+            True for agents that run no model inference. Serviceability & Policy
+            and Risk Scoring are deterministic by design — NREQ-009: LLMs never
+            compute the number that decides the loan.
+
+    Readiness:
+      type: object
+      properties:
+        ready: { type: boolean }
+        ports:
+          type: array
+          items:
+            type: object
+            properties:
+              port: { type: string }
+              reachable: { type: boolean }
+              adapter: { type: string, enum: [live, simulator] }
+              last_success: { type: string, format: date-time }
+              latency_p95_ms: { type: integer }
+        model_gateway:
+          type: object
+          properties:
+            reachable: { type: boolean }
+            provider: { type: string }
+
+    Problem:
+      type: object
+      description: RFC 9457 Problem Details.
+      required: [type, title, status]
+      properties:
+        type: { type: string, format: uri, example: 'https://aperture.dev/problems/dependency-unavailable' }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        instance: { type: string }
+        case_ref: { type: string }
+        execution_id: { type: string, format: uuid }
+        port: { type: string, description: Present when an upstream provider caused this }
+        retryable: { type: boolean }
+        retry_after_s: { type: integer }

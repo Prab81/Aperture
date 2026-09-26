@@ -2666,3 +2666,38 @@ The demonstrator holds a 5,000-event ring buffer in the browser. `docs/SPLUNK.md
 
 #### Change History
 - [2026-09-27] Created from REQ-127
+
+
+---
+
+### STORY-154: API reference and machine-readable contracts
+**Status:** Done
+**Priority:** P1
+**PRD Ref:** REQ-090, REQ-126, REQ-129
+**Last Updated:** 2026-09-27
+
+**As an** architect at a prospective lender evaluating Aperture,
+**I want** the full API surface documented with real request and response shapes,
+**So that** I can judge whether the design is sound before anyone writes an adapter.
+
+#### Acceptance Criteria
+- [x] AC1: A uniform agent service contract every agent implements, as OpenAPI 3.1
+- [x] AC2: The control plane API as OpenAPI 3.1 — cases, documents, findings, corrections, decisions, policy, entitlement, log export
+- [x] AC3: All eight integration ports documented with auth mechanism, request, response, error modes and cost model
+- [x] AC4: Both specs validate clean against the OpenAPI 3.1 schema
+- [x] AC5: A recommended service grouping with the reasoning, not thirteen deployments by reflex
+- [x] AC6: Automated tests assert the documentation matches the implementation — ports, TTLs, agent roster, scopes
+- [x] AC7: Browsable HTML rendered from the specs as part of `build-site.js`, not committed by hand
+- [x] AC8: Edge case — port request/response shapes are flagged as modelled rather than verified against vendor docs
+
+#### Technical Notes
+**The contract is uniform, so deployment grouping is configuration.** Thirteen separately deployed agents would be a mistake now: they share one case context, sit inside a five-minute end-to-end budget, and would cost thirteen CI pipelines for a team with no running service. Six services along real seams — orchestrator, evidence, verification, adjudication, decisioning, narrative.
+
+`decisioning` (serv + risk) being its own deployment is the one that earns itself: it ships without a model-gateway credential, so NREQ-009 is enforced by infrastructure rather than discipline.
+
+Auth mechanisms are real. Request/response shapes are modelled from published patterns and flagged in §6.0 as needing verification against current vendor specs — most of these APIs sit behind commercial agreements and are not public.
+
+Suite 12 fails if a port is added without documentation, a TTL changes, an agent is renamed, or a scope is granted without being declared. Verified by injecting a TTL change and confirming the failure.
+
+#### Change History
+- [2026-09-27] Created

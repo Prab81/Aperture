@@ -17,7 +17,8 @@ const FILES = [
   '08-a11y.test.js',
   '09-corrections.test.js',
   '10-licensing.test.js',
-  '11-auth.test.js'
+  '11-auth.test.js',
+  '12-api-contract.test.js'
 ];
 
 const only = process.argv.slice(2).filter(a => !a.startsWith('-'));

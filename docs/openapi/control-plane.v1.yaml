@@ -1,0 +1,712 @@
+openapi: 3.1.0
+
+info:
+  title: Aperture Control Plane API
+  version: 1.0.0
+  summary: Cases, plans, policy, decisions, entitlement and the event stream.
+  license:
+    name: Proprietary
+    identifier: LicenseRef-Aperture-Proprietary
+  description: |
+    The API a lender's own systems integrate with — broker aggregator, core
+    banking, customer portal — and the API the console itself is built on.
+    There is no privileged back door: the console uses these endpoints with the
+    signed-in officer's own token, so anything the UI can do is something the
+    API can do, and anything it cannot do the API refuses too.
+
+    **Status: specified, not built.** See `docs/API.md` §0.
+
+servers:
+  - url: https://api.aperture.{tenant}.com.au/v1
+    variables:
+      tenant: { default: contoso-financial }
+
+security:
+  - officerToken: []
+
+tags:
+  - name: cases
+    description: Applications, the work queue and the findings on a file
+  - name: documents
+    description: Artefacts attached to a case
+  - name: decisions
+    description: The human decision and the credit memo
+  - name: policy
+    description: Policy packs, rules and back-testing
+  - name: entitlement
+    description: What the caller may actually do
+  - name: stream
+    description: The case event stream
+  - name: observability
+    description: System log access and export
+
+paths:
+
+  /cases:
+    post:
+      tags: [cases]
+      operationId: createCase
+      summary: Submit an application
+      description: |
+        Creates the case, pins the policy pack and plan, and returns
+        immediately. Processing does not begin until the evidence schedule is
+        satisfied — a case with missing documents lands in `AWAITING_DOCUMENTS`
+        rather than starting and stalling.
+      parameters: [ { $ref: '#/components/parameters/IdempotencyKey' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CaseCreate' }
+          application/xml:
+            schema:
+              type: object
+              description: LIXI2 CAL payload, for broker aggregator submission.
+      responses:
+        '201':
+          headers:
+            Location: { schema: { type: string, format: uri } }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Case' }
+          description: Created
+        '400': { $ref: '#/components/responses/Problem' }
+        '403':
+          description: |
+            The caller's tenant is not licensed for this product, or the officer
+            is not entitled to it. The two are different refusals and the
+            problem `type` distinguishes them.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '409': { description: Duplicate `Idempotency-Key`; original returned }
+        '422': { $ref: '#/components/responses/Problem' }
+
+    get:
+      tags: [cases]
+      operationId: listCases
+      summary: The work queue
+      description: Scoped to books the caller is entitled to. Never returns others.
+      parameters:
+        - name: product
+          in: query
+          schema: { type: string, enum: [PL, AUTO, HOME, SME] }
+        - name: status
+          in: query
+          schema:
+            type: array
+            items: { $ref: '#/components/schemas/CaseStatus' }
+        - name: assigned_to
+          in: query
+          schema: { type: string }
+        - name: sla
+          in: query
+          schema: { type: string, enum: [breached, at_risk, ok] }
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/CaseSummary' }
+                  next_cursor: { type: [string, 'null'] }
+          description: A page of cases
+
+  /cases/{case_ref}:
+    parameters: [ { $ref: '#/components/parameters/CaseRef' } ]
+    get:
+      tags: [cases]
+      operationId: getCase
+      summary: Retrieve one case in full
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Case' }
+          description: The case
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+
+  /cases/{case_ref}/dispatch:
+    parameters: [ { $ref: '#/components/parameters/CaseRef' } ]
+    post:
+      tags: [cases]
+      operationId: dispatchCase
+      summary: Begin processing
+      description: |
+        Compiles the plan into a dependency graph and dispatches the agents
+        whose dependencies are already satisfied. Returns as soon as the graph
+        is running — progress arrives on the event stream.
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  run_id: { type: string, format: uuid }
+                  agents_dispatched: { type: array, items: { type: string } }
+                  max_parallelism: { type: integer }
+          description: Running
+        '409':
+          description: |
+            Not dispatchable. Either the evidence schedule is unsatisfied, or
+            the case is already running, or it is terminal.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+
+  /cases/{case_ref}/events:
+    parameters: [ { $ref: '#/components/parameters/CaseRef' } ]
+    get:
+      tags: [stream]
+      operationId: streamCaseEvents
+      summary: The case event stream
+      description: |
+        Server-Sent Events. The UI is a **projection** of this stream, not a
+        poller against a state table — the same mechanism serves the live
+        console, the audit trail and deterministic replay.
+
+        Pass `from_sequence` to resume after a disconnect without gaps. Pass
+        `replay=true` to fold the whole log from the beginning, which is how a
+        case is reconstructed at any past moment.
+      parameters:
+        - name: from_sequence
+          in: query
+          schema: { type: integer }
+        - name: replay
+          in: query
+          schema: { type: boolean, default: false }
+      responses:
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '200':
+          content:
+            text/event-stream:
+              schema: { $ref: '#/components/schemas/CaseEvent' }
+          description: Event stream
+
+  /cases/{case_ref}/documents:
+    parameters: [ { $ref: '#/components/parameters/CaseRef' } ]
+    post:
+      tags: [documents]
+      operationId: uploadDocument
+      summary: Attach an artefact
+      description: |
+        Accepts a merged multi-document scan. Splitting into constituent
+        documents, classification and extraction all happen downstream in
+        Document Intelligence — the caller is not expected to know what they
+        uploaded.
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file: { type: string, format: binary }
+                declared_kind:
+                  type: string
+                  description: Optional hint. Classification does not trust it.
+      responses:
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '201':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Artefact' }
+          description: Stored
+        '413': { description: Over the per-artefact size limit }
+        '415': { description: Unsupported media type }
+
+  /cases/{case_ref}/findings:
+    parameters: [ { $ref: '#/components/parameters/CaseRef' } ]
+    get:
+      tags: [cases]
+      operationId: listFindings
+      summary: Every finding, with its evidence
+      responses:
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Finding' }
+          description: Findings
+
+  /cases/{case_ref}/findings/{finding_id}/correct:
+    parameters:
+      - { $ref: '#/components/parameters/CaseRef' }
+      - name: finding_id
+        in: path
+        required: true
+        schema: { type: string }
+    post:
+      tags: [cases]
+      operationId: correctFinding
+      summary: Supersede a finding and re-derive what depended on it
+      description: |
+        **Appends a supersession; never mutates.** Both values survive, along
+        with who chose between them and why. Every agent downstream of the
+        corrected one is invalidated and re-run — a corrected income figure that
+        left the old serviceability ratio on screen would be worse than no
+        correction at all.
+
+        Requires `finding:correct`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [value, justification]
+              properties:
+                value: {}
+                justification: { type: string, minLength: 10 }
+                evidence: { $ref: '#/components/schemas/EvidenceRef' }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  superseded: { type: string }
+                  new_finding_id: { type: string }
+                  invalidated_agents: { type: array, items: { type: string } }
+                  rerun_id: { type: string, format: uuid }
+          description: Corrected; re-derivation started
+        '403': { $ref: '#/components/responses/Problem' }
+
+  /cases/{case_ref}/decision:
+    parameters: [ { $ref: '#/components/parameters/CaseRef' } ]
+    post:
+      tags: [decisions]
+      operationId: recordDecision
+      summary: Record the human decision
+      description: |
+        Enforced against the officer's delegated authority. An approval above
+        the caller's limit is **refused and logged as a rejected action** naming
+        the delegation that blocked it — it is not silently downgraded to a
+        referral.
+
+        A case on `FRAUD_HOLD` cannot be decided here at all: clearing the hold
+        requires financial-crime authority, and approving the loan is not a way
+        to resolve it.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [outcome, reasoning]
+              properties:
+                outcome:
+                  type: string
+                  enum: [approved, approved_with_conditions, referred, declined]
+                reasoning: { type: string, minLength: 20 }
+                conditions: { type: array, items: { type: string } }
+                counter_offer: { $ref: '#/components/schemas/CounterOffer' }
+      responses:
+        '201':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Decision' }
+          description: Recorded
+        '403':
+          description: Beyond the caller's delegated authority, or wrong queue.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '409': { description: 'Already decided, or not decision-ready' }
+
+  /cases/{case_ref}/memo:
+    parameters: [ { $ref: '#/components/parameters/CaseRef' } ]
+    get:
+      tags: [decisions]
+      operationId: getMemo
+      summary: The credit memo
+      description: |
+        `application/pdf` returns the artefact an auditor receives unedited —
+        recommendation, serviceability with its component rows, policy
+        evaluation, conflict register, evidence index and the NCCP obligation
+        map.
+      responses:
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '200':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CreditMemo' }
+            application/pdf:
+              schema: { type: string, format: binary }
+          description: The memo
+
+  /policy-packs:
+    get:
+      tags: [policy]
+      operationId: listPolicyPacks
+      summary: List policy packs
+      responses:
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/PolicyPack' }
+          description: Packs
+
+  /policy-packs/{pack_id}/backtest:
+    parameters:
+      - name: pack_id
+        in: path
+        required: true
+        schema: { type: string }
+    post:
+      tags: [policy]
+      operationId: backtestPolicyPack
+      summary: Replay a candidate pack over historical cases
+      description: |
+        A publication gate, not a report. Reports the delta — outcomes changed,
+        approval-rate shift, risk-grade migration — and a pack that has not been
+        back-tested cannot be published.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                corpus: { type: string, enum: [last_90d, last_12m, custom] }
+                case_refs: { type: array, items: { type: string } }
+      responses:
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '200':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BacktestResult' }
+          description: Delta
+
+  /entitlements:
+    get:
+      tags: [entitlement]
+      operationId: getEntitlements
+      summary: What this caller may actually do
+      description: |
+        The intersection of tenant licence and officer role, plus the scope set
+        and delegated authority. Clients render from this rather than
+        hard-coding a role table.
+      responses:
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '200':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Entitlements' }
+          description: Entitlements
+
+  /logs/export:
+    get:
+      tags: [observability]
+      operationId: exportLogs
+      summary: System log as Splunk-ready JSON Lines
+      description: |
+        One HEC envelope per line, ingestible without transformation. Requires
+        `log:export`. The export is itself a logged event.
+      parameters:
+        - name: from
+          in: query
+          schema: { type: string, format: date-time }
+        - name: to
+          in: query
+          schema: { type: string, format: date-time }
+        - name: case_ref
+          in: query
+          schema: { type: string }
+        - name: level
+          in: query
+          schema: { type: string, enum: [DEBUG, INFO, AUDIT, SECURITY, WARN, ERROR] }
+      responses:
+        '200':
+          content:
+            application/x-ndjson:
+              schema: { type: string }
+          description: JSON Lines
+        '403': { $ref: '#/components/responses/Problem' }
+
+components:
+
+  securitySchemes:
+    officerToken:
+      type: oauth2
+      description: |
+        OIDC access token issued by the lender's identity provider. Aperture
+        validates the signature, issuer, audience and expiry, and maps claims to
+        role, scopes and delegated authority. Aperture issues no tokens of its
+        own and stores no passwords.
+      flows:
+        authorizationCode:
+          authorizationUrl: https://sso.contoso-financial.com.au/oauth2/authorize
+          tokenUrl: https://sso.contoso-financial.com.au/oauth2/token
+          scopes:
+            'queue:read': Read the work queue
+            'case:process': Dispatch and watch cases
+            'doc:read': Read artefacts
+            'doc:reveal_pii': Reveal redacted fields
+            'decision:recommend': Record a recommendation
+            'decision:approve': Record an approval within delegation
+            'decision:override': Override a failing policy rule
+            'finding:correct': Correct a finding and trigger re-derivation
+            'policy:read': Read policy packs
+            'policy:write': Author and publish policy
+            'application:create': Submit applications
+            'portal:write': Issue and chase document requests
+            'audit:read': Read the audit trail
+            'log:read': Read the system log
+            'log:export': Export the system log
+
+  parameters:
+    CaseRef:
+      name: case_ref
+      in: path
+      required: true
+      schema: { type: string, pattern: '^AP-[0-9]{4}-[0-9]{5}$' }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string, format: uuid }
+    Cursor:
+      name: cursor
+      in: query
+      schema: { type: string }
+    Limit:
+      name: limit
+      in: query
+      schema: { type: integer, default: 50, maximum: 200 }
+
+  responses:
+    Problem:
+      description: RFC 9457 problem detail
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+
+  schemas:
+
+    CaseStatus:
+      type: string
+      enum: [NEW, AWAITING_DOCUMENTS, READY, PROCESSING, READY_FOR_APPROVAL,
+             FRAUD_HOLD, AUTO_DECLINED, APPROVED, DECLINED]
+      description: |
+        `AUTO_DECLINED` and `FRAUD_HOLD` are terminal without being credit
+        decisions. The first never reaches an officer; the second cannot be
+        resolved by approving the loan.
+
+    CaseCreate:
+      type: object
+      required: [product, applicant, loan]
+      properties:
+        product: { type: string, enum: [PL, AUTO, HOME, SME] }
+        applicant: { type: object }
+        loan: { type: object }
+        documents: { type: array, items: { type: object } }
+        channel: { type: string, enum: [broker, direct_online, branch, phone, aggregator] }
+        external_ref: { type: string, description: The submitting system's own id }
+
+    CaseSummary:
+      type: object
+      properties:
+        case_ref: { type: string }
+        product: { type: string }
+        applicant_name: { type: string }
+        amount: { type: integer }
+        status: { $ref: '#/components/schemas/CaseStatus' }
+        progress:
+          type: object
+          properties:
+            agents_complete: { type: integer }
+            agents_total: { type: integer }
+        sla_due: { type: string, format: date-time }
+        created_at: { type: string, format: date-time }
+
+    Case:
+      allOf:
+        - $ref: '#/components/schemas/CaseSummary'
+        - type: object
+          properties:
+            plan: { type: string }
+            policy_pack: { type: string }
+            findings: { type: array, items: { $ref: '#/components/schemas/Finding' } }
+            conflicts: { type: array, items: { type: object } }
+            artefacts: { type: array, items: { $ref: '#/components/schemas/Artefact' } }
+            serviceability: { $ref: '#/components/schemas/Serviceability' }
+
+    Serviceability:
+      type: object
+      description: |
+        **Computed at render from the component rows, never stored.** A stored
+        ratio and its inputs drift, and the first thing a credit risk manager
+        does is check it with a calculator.
+      properties:
+        components:
+          type: array
+          items:
+            type: object
+            properties:
+              label: { type: string }
+              amount: { type: number }
+        nsr: { type: number, description: Net surplus ratio }
+        umi: { type: number, description: 'Uncommitted monthly income, AUD' }
+        dti: { type: number }
+        assessment_rate: { type: number, description: Includes the policy buffer }
+        assessable: { type: boolean, description: False where no income could be established }
+
+    Finding:
+      type: object
+      properties:
+        finding_id: { type: string }
+        key: { type: string }
+        value: {}
+        confidence: { type: number }
+        evidence: { type: array, minItems: 1, items: { $ref: '#/components/schemas/EvidenceRef' } }
+        agent_id: { type: string }
+        superseded_by: { type: [string, 'null'] }
+
+    EvidenceRef:
+      type: object
+      properties:
+        artefact_id: { type: string }
+        locator: { type: string }
+        excerpt: { type: string }
+        source_type: { type: string }
+        observed_at: { type: string, format: date-time }
+
+    Artefact:
+      type: object
+      properties:
+        artefact_id: { type: string }
+        kind: { type: string }
+        pages: { type: integer }
+        classification_confidence: { type: number }
+        split_from: { type: [string, 'null'], description: 'Parent artefact, for a merged scan' }
+        page_range: { type: string, example: '3-7' }
+        integrity_checks:
+          type: array
+          items:
+            type: object
+            properties:
+              name: { type: string }
+              result: { type: string, enum: [pass, warn, fail] }
+              detail: { type: string }
+
+    Decision:
+      type: object
+      properties:
+        decision_id: { type: string }
+        outcome: { type: string }
+        decided_by: { type: string }
+        decided_at: { type: string, format: date-time }
+        within_delegation: { type: boolean }
+        second_approver: { type: [string, 'null'] }
+        reasoning: { type: string }
+
+    CounterOffer:
+      type: object
+      properties:
+        amount: { type: integer }
+        term_months: { type: integer }
+        rate: { type: number }
+        comparison_rate: { type: number }
+        conditions: { type: array, items: { type: string } }
+        expires_at: { type: string, format: date-time }
+
+    CreditMemo:
+      type: object
+      properties:
+        recommendation: { type: string }
+        serviceability: { $ref: '#/components/schemas/Serviceability' }
+        policy_evaluation: { type: array, items: { type: object } }
+        conflicts: { type: array, items: { type: object } }
+        evidence_index: { type: array, items: { $ref: '#/components/schemas/EvidenceRef' } }
+        obligations:
+          type: array
+          description: NCCP s128–131 obligation map, generated not asserted.
+          items:
+            type: object
+            properties:
+              obligation: { type: string }
+              satisfied_by: { type: array, items: { type: string } }
+
+    PolicyPack:
+      type: object
+      properties:
+        pack_id: { type: string, example: au_unsecured_pl@2.3.0 }
+        status: { type: string, enum: [draft, backtested, published, archived] }
+        rule_count: { type: integer }
+        published_at: { type: [string, 'null'], format: date-time }
+
+    BacktestResult:
+      type: object
+      properties:
+        cases_replayed: { type: integer }
+        outcomes_changed: { type: integer }
+        approval_rate_before: { type: number }
+        approval_rate_after: { type: number }
+        risk_grade_migration: { type: object, additionalProperties: { type: integer } }
+
+    Entitlements:
+      type: object
+      properties:
+        user: { type: string }
+        role: { type: string }
+        scopes: { type: array, items: { type: string } }
+        delegated_limit: { type: integer, description: 'AUD; 0 means no lending authority' }
+        books:
+          type: array
+          description: Licence ∩ role. Never the licence alone.
+          items: { type: string }
+        licensed_books: { type: array, items: { type: string } }
+
+    CaseEvent:
+      type: object
+      properties:
+        event_id: { type: string }
+        case_ref: { type: string }
+        sequence: { type: integer }
+        timestamp: { type: string, format: date-time }
+        type:
+          type: string
+          examples: [agent.dispatched, agent.completed, finding.emitted,
+                     conflict.raised, external.call_succeeded, human.decision_made]
+        actor: { type: string, enum: [agent, human, system, external] }
+        payload: { type: object }
+        causation_id: { type: [string, 'null'] }
+
+    Problem:
+      type: object
+      required: [type, title, status]
+      properties:
+        type: { type: string, format: uri }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        case_ref: { type: string }
+        required_scope: { type: string }
+        delegated_limit: { type: integer }
+        retryable: { type: boolean }

@@ -55,6 +55,28 @@ fs.writeFileSync(path.join(SITE, 'pack.html'), wrap(pack, {
   description: 'What Aperture is, what makes it different, where it fits, and what exists today.',
 }));
 
+// ── API reference, rendered from the OpenAPI specs ───────────────────
+// Generated rather than committed, so the published docs cannot drift from
+// the specs the test suite checks against the implementation.
+const { execSync } = require('child_process');
+const SPECS = [
+  ['docs/openapi/control-plane.v1.yaml', 'api-control-plane.html'],
+  ['docs/openapi/agent-contract.v1.yaml', 'api-agent-contract.html'],
+];
+for (const [spec, out] of SPECS) {
+  try {
+    // Relative paths only. The project directory contains spaces, so the
+    // absolute form needs quoting a shell will not do for us; keeping both
+    // arguments relative to ROOT sidesteps it entirely.
+    execSync(`npx --yes @redocly/cli@latest build-docs ${spec} -o site/${out}`,
+      { cwd: ROOT, stdio: 'pipe' });
+  } catch (err) {
+    // A missing renderer must not silently ship a stale page.
+    if (fs.existsSync(path.join(SITE, out))) fs.unlinkSync(path.join(SITE, out));
+    console.error('  ! could not render ' + out + ' — ' + String(err.message || '').slice(0, 120));
+  }
+}
+
 const assets = [
   ['packs/Aperture-Demo-Narrated.mp4', 'demo.mp4'],
   ['packs/Aperture-Product-Pack.pptx', 'Aperture-Product-Pack.pptx'],
@@ -77,6 +99,9 @@ fs.writeFileSync(path.join(SITE, 'vercel.json'), JSON.stringify({
 
 const kb = f => (fs.statSync(path.join(SITE, f)).size / 1024).toFixed(0) + ' KB';
 console.log('Built site/');
+for (const [, out] of SPECS) {
+  if (fs.existsSync(path.join(SITE, out))) console.log(`  ${out.padEnd(30)} ${kb(out)}`);
+}
 console.log(`  index.html (console)           ${kb('index.html')}`);
 console.log(`  pack.html                      ${kb('pack.html')}`);
 report.forEach(r => console.log(r));

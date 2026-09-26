@@ -4,6 +4,29 @@ All notable changes to this project. Newest first.
 
 ---
 
+## [0.8.0] - 2026-09-27 - The API surface, written down
+
+### Added - API documentation (STORY-154)
+- **`docs/API.md`** - the full reference. Service topology, conventions, error model, authentication, the control plane, the agent contract, all eight upstream providers with request and response shapes, rate limits and SLOs, and the implementation order that de-risks fastest.
+- **`docs/openapi/agent-contract.v1.yaml`** - the single interface every agent implements. Both specs validate clean against OpenAPI 3.1.
+- **`docs/openapi/control-plane.v1.yaml`** - cases, documents, findings, corrections, decisions, policy back-testing, entitlement and log export.
+- **Browsable HTML** rendered from the specs by `build-site.js` rather than committed by hand, so the published docs cannot lag the source.
+
+### Decided
+- **Six services, not thirteen.** The contract is uniform, so deployment grouping is configuration rather than architecture. Thirteen deployed agents share one case context, sit inside a five-minute end-to-end budget and would buy thirteen on-call surfaces for a team with no running service. Grouped along real seams: orchestrator, evidence, verification, adjudication, decisioning, narrative.
+- **`decisioning` (serviceability + risk) deploys without a model-gateway credential.** NREQ-009 says LLMs never compute the number that decides the loan; a service that cannot reach a model *cannot*, whatever is written in it later. A policy becomes a property.
+
+### Added - drift protection
+- **Suite 12** asserts the documentation against the implementation: every port documented, no phantom ports, auth mechanisms and token TTLs matching, the agent roster and the OpenAPI service enum in step, every granted scope declared, and the deterministic agents still flagged as deterministic. Verified by injecting a TTL change and confirming the failure.
+
+### Verified
+174 tests, 12 suites, all passing. Both OpenAPI specs lint clean under Redocly.
+
+### Note
+Port **auth mechanisms are real**; port **request/response shapes are modelled** from published patterns and flagged in §6.0 as requiring verification against current vendor documentation. Most of these APIs are behind commercial agreements and their specs are not public. Nothing here is deployed - `docs/API.md` §0 carries the status table.
+
+---
+
 ## [0.7.0] - 2026-09-27 - Who are you, and what did you just do
 
 ### Added - identity and access (REQ-124-125, STORY-151)

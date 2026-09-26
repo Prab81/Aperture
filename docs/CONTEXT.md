@@ -542,3 +542,33 @@ The platform had no notion of who was using it. Every screen was open to anyone 
 Two self-inflicted bugs, same root cause: `$$` in a `String.replace` replacement collapses to a single `$`, which silently rewrote every `$$(...)` selector in an inserted block to `$(...)`. The repair then hit the same rule and looped forever. Use `split`/`join` for literal replacement, never `String.replace`, when the replacement text contains `$`.
 
 ---
+
+## [2026-09-27] - API Documentation, and a Deliberate Retreat From Thirteen Microservices
+**Type:** Decision
+**Impact:** Medium
+
+### Context
+The user asked for full API documentation covering every stubbed and used API, based on a microservices architecture for agents.
+
+### Decision / Finding
+**One uniform agent service contract**, so that where an agent runs is a deployment decision rather than an architectural one. Every agent implements the same `/execute`, `/capabilities`, `/healthz`, `/readyz`.
+
+**Six services, not thirteen.** Grouped along seams that genuinely differ: orchestrator, evidence (OCR-bound), verification (I/O-bound on providers), adjudication (adversarial input), decisioning (deterministic), narrative (latency-tolerant).
+
+Two OpenAPI 3.1 specifications, both validating clean, plus a prose reference covering all eight upstream providers with request and response shapes.
+
+### Rationale
+**Why not thirteen microservices.** The user asked for microservices and the honest answer is "yes, by contract; no, by deployment". Thirteen deployed services share one case context (chatty), sit inside NREQ-001's five-minute budget (every hop costs), and would buy thirteen CI pipelines and on-call surfaces for a team that does not yet have one service running. The uniform contract means this is reversible for free: split any group later without a caller changing.
+
+**Why `decisioning` is its own service regardless.** NREQ-009 says LLMs never compute the number that decides the loan. A service deployed without a model-gateway credential *cannot*, whatever anyone later writes in it. That converts a policy into a property.
+
+**Why the port shapes carry a caveat.** The auth mechanisms are real and verifiable. The request/response bodies are modelled from published patterns — most of these APIs sit behind commercial agreements and their specs are not public. Presenting modelled shapes as verified would be the kind of detail a buyer's integration lead checks first.
+
+**Why the docs are tested.** Documentation drifts silently and is usually discovered wrong by a customer. Suite 12 asserts ports, TTLs, agent roster, scopes and the deterministic flags against the running code. Verified by injecting a TTL change and watching it fail.
+
+### Implications
+- `build-site.js` now renders the browsable HTML from the specs, so the published docs cannot lag the source.
+- If the platform is built, §9 gives the order that de-risks fastest: control plane and event bus, then one agent end to end against its simulator, then the plan compiler, then `serv` to prove the deterministic claim.
+- Getting `execSync` to run the renderer took three attempts on Windows: `shell:true` does not quote arguments and the project path contains spaces; `.cmd` cannot be spawned without a shell. Relative paths for both arguments sidestep both.
+
+---
