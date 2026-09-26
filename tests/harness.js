@@ -206,8 +206,18 @@ async function loadPage() {
   const evalIn = code => window.eval(code);
   const json = code => JSON.parse(window.eval('JSON.stringify(' + code + ')'));
 
+  // The console now opens on a sign-in gate. Every suite below it assumes an
+  // authenticated officer, so authenticate one here rather than repeating it.
+  // Daniel Osei is the Credit Risk Manager: entitled to all four books and
+  // carrying every scope, so suites see the console unrestricted. Tests that
+  // care about entitlement sign in as someone else explicitly.
+  const signInAs = (uid = 'd.osei') => {
+    window.eval(`signIn(${JSON.stringify(uid)}); AUTHSTEP='done'; enterConsole();`);
+  };
+  signInAs();
+
   return {
-    dom, window, document, errors, $, $$, click, evalIn, json,
+    dom, window, document, errors, $, $$, click, evalIn, json, signInAs,
     text: sel => (($(sel) || {}).textContent || '').trim(),
     styleText: () => $$('style').map(s => s.textContent).join('\n'),
     settle: (ms = 20) => new Promise(r => setTimeout(r, ms)),

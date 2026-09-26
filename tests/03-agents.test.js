@@ -177,14 +177,15 @@ suite('03 · agent orchestration', () => {
     }
   });
 
-  test('secured products insert the collateral node — 13 agents, not 12', () => {
+  test('secured products insert the collateral node — 14 agents, not 13', () => {
     const sizes = page.json(`({PL: roster('PL').length, AUTO: roster('AUTO').length, HOME: roster('HOME').length,
       SME: roster('SME').length,
       plIds: roster('PL').map(function(a){return a.id;}),
       autoIds: roster('AUTO').map(function(a){return a.id;})})`);
-    eq(sizes.PL, 12, 'the unsecured roster is 12 agents');
-    eq(sizes.AUTO, 13, 'a secured product adds exactly one agent');
-    eq(sizes.HOME, 13, 'residential mortgage is secured too');
+    // 13 = orchestrator + 11 specialists + the human decision node.
+    eq(sizes.PL, 13, 'the unsecured roster is 13 nodes including the orchestrator');
+    eq(sizes.AUTO, 14, 'a secured product adds exactly one agent');
+    eq(sizes.HOME, 14, 'residential mortgage is secured too');
     ok(!sizes.plIds.includes('collat'), 'the unsecured roster must not carry a collateral agent');
     includes(sizes.autoIds, 'collat', 'the secured roster must carry the collateral agent');
 
@@ -199,7 +200,7 @@ suite('03 · agent orchestration', () => {
     page.evalIn('openCase("AP-2026-05012","proc")');
 
     const nodes = page.$$('#grid .node').map(n => n.id);
-    eq(nodes.length, 13, 'the secured graph must draw 13 agent nodes');
+    eq(nodes.length, 14, 'the secured graph must draw 14 agent nodes');
     includes(nodes, 'n-collat', 'the collateral agent must appear in the graph');
 
     const collat = page.json('({findings: RT["AP-2026-05012"].ag.collat.find.length, state: RT["AP-2026-05012"].ag.collat.s})');
@@ -239,7 +240,10 @@ suite('03 · agent orchestration', () => {
     page.evalIn('PROD="PL"; go("queue");');
     const r = runCase(page, 'AP-2026-04941');
     eq(r.st, 'AUTO', 'a hard knockout must terminate the case at AUTO_DECLINED');
-    eq(r.agentsDone, 1, 'auto-decline must consume exactly one agent, not a full roster');
+    // Two nodes run: the orchestrator, which is the thing that decides NOT to
+    // dispatch, and intake, where the knockout is evaluated. The requirement is
+    // about specialist agent cost, and that is still exactly one.
+    eq(r.agentsDone, 2, 'auto-decline must consume the orchestrator plus intake, not a full roster');
 
     const states = page.json(`(function(){
       var st = RT["AP-2026-04941"].ag, o = {};
@@ -247,10 +251,12 @@ suite('03 · agent orchestration', () => {
       return o;
     })()`);
     eq(states.intake, 'done', 'intake runs — it is where the knockout is evaluated');
+    eq(states.orch, 'done', 'the orchestrator runs — withholding dispatch is its decision to make');
     const skipped = Object.keys(states).filter(k => states[k] === 'skip');
     const rosterSize = page.json('roster("PL").length');
-    eq(skipped.length, rosterSize - 1, 'every agent other than intake must be marked not-run');
+    eq(skipped.length, rosterSize - 2, 'every agent other than the orchestrator and intake must be marked not-run');
     ok(!skipped.includes('intake'), 'intake must not be marked as skipped');
+    ok(!skipped.includes('orch'), 'the orchestrator must not be marked as skipped');
 
     // and the case is still fully auditable
     const findings = page.json('RT["AP-2026-04941"].ag.intake.find.map(function(f){return f.t;})');

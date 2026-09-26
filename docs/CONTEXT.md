@@ -501,3 +501,44 @@ Four UI directions were built as complete token sets over identical console mark
 - The demo video still shows the previous brass theme and is deliberately not regenerated yet, at the user's instruction.
 
 ---
+
+## [2026-09-27] - Identity, API Authentication and a System Log
+**Type:** Scope Change
+**Impact:** High
+
+### Context
+The platform had no notion of who was using it. Every screen was open to anyone who loaded the page, the delegated authority matrix (REQ-103) had nothing to enforce against, and external calls were depicted without the credentials a real integration cannot move without. The user asked for user authentication, API-level authentication visible in logs, a system log forwardable to Splunk, and separate agents per task with an orchestrator tying them together.
+
+### Decision / Finding
+**The specialist agents were already separate.** Credit Bureau, Document Intelligence, Income Verification, Banking & Expense and Fraud & Integrity have been distinct since v0.1. The genuine gap was that the orchestrator did the dispatching without appearing anywhere - twelve specialists and an invisible conductor. It is now a node whose activity is *derived* from the case's own plan rather than authored, because dispatch is what it does.
+
+**Three access layers, kept apart:** authentication (IdP), entitlement (tenant licence intersected with officer role), authority (delegated limit + scopes).
+
+**Aperture holds no passwords.** The credential is collected on the identity provider's screen; Aperture receives a signed assertion. Failed attempts and lockout are modelled because those are the events a SOC watches.
+
+**No external call leaves without a credential**, cached to expiry and purged on sign-out. Acquisition and use are separate events.
+
+**A system log separate from the case feed**, flat JSON with Splunk CIM names in HEC envelopes.
+
+### Rationale
+**Why the password sits on the IdP screen, not Aperture's.** It is the architectural claim made visible: swapping Ping for Entra ID changes nothing in the platform. Putting a password field on Aperture's own screen would have taught the buyer the opposite of the truth.
+
+**Why the sign-in is not styled as a real vendor login.** A demo that looks like a live Ping or Okta page is a phishing pattern, and it misleads a technical buyer about what has been built. The screen names the protocol and states plainly that it authenticates against nothing. A labelled demonstration survives a security review; a convincing fake does not.
+
+**Why AUDIT and SECURITY are separate levels.** `SECURITY` is the identity and credential path a SOC watches; `AUDIT` is the regulatory record a compliance officer watches. Different readers, usually different retention.
+
+**Why `case_ref` is on every event.** It makes "show me everything that happened on this file" a single search, which is the question a regulator actually asks.
+
+**Why denials are logged.** An access control that fails silently cannot be evidenced at audit.
+
+### Implications
+- Adding the orchestrator changed every roster count by one and moved six existing tests. REQ-064 (auto-decline consumes one agent) needed re-reading rather than re-writing: the orchestrator runs on a knockout because withholding dispatch is its decision. The requirement is about *specialist* cost, still exactly one.
+- The harness now signs in before every suite. Suites that care about entitlement sign in as someone else explicitly.
+- **Splunk is not stood up.** The format, envelope, config and a batched forwarder (`tools/splunk-forward.js`) exist. Splunk Free has no authentication, which rules it out for anything but synthetic data - noted in `docs/SPLUNK.md`.
+- Still missing for production: hash chaining (specified in section 2, not built), a real forwarder, retention matched to the NCCP's seven years, and PII classification in the log.
+- The demo video still shows the pre-authentication console and was deliberately not regenerated, at the user's instruction.
+
+### Process note
+Two self-inflicted bugs, same root cause: `$$` in a `String.replace` replacement collapses to a single `$`, which silently rewrote every `$$(...)` selector in an inserted block to `$(...)`. The repair then hit the same rule and looped forever. Use `split`/`join` for literal replacement, never `String.replace`, when the replacement text contains `$`.
+
+---

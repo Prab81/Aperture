@@ -370,6 +370,124 @@ td.amt span{display:block;font-size:10px;color:var(--ink-3);}
   border-left:1px solid var(--accent-dim);padding-left:8px;margin-left:2px;}
 .prodchip button:hover{color:var(--accent);}
 
+
+/* ══ SIGN-IN GATE ═══════════════════════════════════════════════════ */
+.gate{position:fixed;inset:0;z-index:600;background:var(--ground);
+  display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto;}
+.gate[hidden]{display:none;}
+.gcard{width:100%;max-width:560px;background:var(--panel);border:1px solid var(--line);}
+.ghd{padding:22px 26px;border-bottom:1px solid var(--line);}
+.gbrand{display:flex;align-items:center;gap:10px;}
+.gbrand b{font-size:17px;letter-spacing:-.01em;}
+.gbrand span{font-family:var(--mono);font-size:9px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3);border-left:1px solid var(--line);padding-left:10px;}
+.ghd h2{font-family:var(--serif);font-size:23px;font-weight:600;margin:14px 0 0;letter-spacing:-.01em;}
+.ghd p{font-size:13px;color:var(--ink-2);margin:6px 0 0;line-height:1.55;}
+.gbody{padding:20px 26px 24px;}
+.idpbar{display:flex;align-items:center;gap:9px;padding:9px 12px;background:var(--sunk);
+  border:1px solid var(--line-soft);margin-bottom:16px;}
+.idpbar .dot{width:7px;height:7px;border-radius:50%;background:var(--jade);flex:none;}
+.idpbar span{font-family:var(--mono);font-size:10px;color:var(--ink-2);letter-spacing:.03em;}
+.persona{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;
+  color:inherit;background:var(--panel);border:1px solid var(--line-soft);padding:11px 13px;
+  cursor:pointer;transition:.14s;margin-bottom:7px;}
+.persona:hover{border-color:var(--accent);background:var(--raise);}
+.persona[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-glow);}
+.persona:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.persona>span:nth-child(2){min-width:0;flex:1;}
+.persona .av{width:32px;height:32px;flex:none;border-radius:50%;background:var(--sunk);
+  border:1px solid var(--line);display:grid;place-items:center;font-family:var(--mono);
+  font-size:10px;letter-spacing:.04em;color:var(--ink-2);}
+.persona .pn{display:block;font-size:13.5px;font-weight:600;line-height:1.3;}
+.persona .pr{display:block;font-family:var(--mono);font-size:9.5px;color:var(--ink-3);
+  letter-spacing:.06em;margin-top:3px;line-height:1.45;}
+.persona .ent{margin-left:auto;text-align:right;font-family:var(--mono);font-size:9px;
+  color:var(--ink-3);letter-spacing:.06em;line-height:1.6;}
+.gsteps{display:flex;flex-direction:column;gap:0;margin:2px 0 16px;}
+.gstep{display:flex;gap:11px;align-items:flex-start;padding:8px 0;
+  border-bottom:1px solid var(--line-soft);font-size:12.5px;color:var(--ink-2);}
+.gstep:last-child{border-bottom:0;}
+.gstep .ix{font-family:var(--mono);font-size:9px;color:var(--ink-3);flex:none;width:52px;
+  letter-spacing:.06em;padding-top:2px;}
+.gstep.on{color:var(--ink);} .gstep.on .ix{color:var(--jade);}
+.gstep code{font-family:var(--mono);font-size:10.5px;color:var(--accent);}
+.gfield{display:flex;flex-direction:column;gap:5px;margin-bottom:13px;}
+.gfield label{font-family:var(--mono);font-size:9px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-3);}
+.gfield input{background:var(--sunk);border:1px solid var(--line);color:var(--ink);
+  font:inherit;font-size:14px;padding:10px 11px;}
+.gfield input:focus{outline:none;border-color:var(--accent);}
+.gfield input.bad{border-color:var(--signal);}
+.gerr{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;margin-bottom:13px;
+  background:var(--flag-bg);border:1px solid var(--signal);font-size:12.5px;color:var(--ink);}
+.gerr b{color:var(--signal);}
+.gcred{font-family:var(--mono);font-size:10.5px;color:var(--ink-2);background:var(--sunk);
+  border:1px solid var(--line-soft);padding:9px 11px;margin-bottom:14px;line-height:1.7;}
+.gcred b{color:var(--accent);}
+.otp{display:flex;gap:7px;margin:4px 0 14px;}
+.otp input{width:38px;height:44px;text-align:center;font-family:var(--mono);font-size:17px;
+  background:var(--sunk);border:1px solid var(--line);color:var(--ink);}
+.otp input:focus{outline:none;border-color:var(--accent);}
+.gnote{font-size:11.5px;color:var(--ink-3);line-height:1.55;margin-top:14px;
+  padding-top:13px;border-top:1px solid var(--line-soft);}
+.gnote b{color:var(--ink-2);}
+.gbtn{width:100%;padding:11px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;
+  background:var(--accent);border:1px solid var(--accent);color:#FCFCFA;}
+:root[data-theme="dark"] .gbtn{color:#14130F;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gbtn{color:#14130F;}}
+.gbtn:hover{opacity:.9;} .gbtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+.gbtn[disabled]{opacity:.5;cursor:not-allowed;}
+
+/* ══ SESSION CHIP ═══════════════════════════════════════════════════ */
+.who{position:relative;}
+.who .sbtn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;
+  display:flex;align-items:center;gap:9px;text-align:left;}
+.who .sbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+.spop{position:absolute;top:calc(100% + 9px);right:0;width:272px;background:var(--panel);
+  border:1px solid var(--line);z-index:500;padding:14px 15px;}
+.spop[hidden]{display:none;}
+.spop h4{font-size:13.5px;font-weight:600;margin:0;}
+.spop .r{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);letter-spacing:.06em;margin-top:2px;}
+.spop dl{display:grid;grid-template-columns:auto 1fr;gap:5px 11px;margin:12px 0 0;font-size:11.5px;}
+.spop dt{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);}
+.spop dd{margin:0;color:var(--ink-2);font-family:var(--mono);font-size:10px;word-break:break-all;}
+.scopes{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;}
+.scopes span{font-family:var(--mono);font-size:8.5px;letter-spacing:.04em;color:var(--ink-2);
+  border:1px solid var(--line-soft);padding:1px 5px;}
+.sout{width:100%;margin-top:13px;padding:8px;font:inherit;font-size:12px;cursor:pointer;
+  background:var(--sunk);border:1px solid var(--line);color:var(--ink);}
+.sout:hover{border-color:var(--signal);color:var(--signal);}
+
+.pre{font-family:var(--mono);font-size:10.5px;line-height:1.65;color:var(--ink-2);
+  background:var(--sunk);border:1px solid var(--line-soft);padding:12px 13px;margin:0;
+  overflow-x:auto;white-space:pre;}
+
+/* ══ SYSTEM LOG ═════════════════════════════════════════════════════ */
+.logbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px;}
+.logbar select,.logbar input{background:var(--sunk);border:1px solid var(--line);color:var(--ink);
+  font:inherit;font-size:12px;padding:6px 8px;}
+.logbar input{flex:1;min-width:150px;font-family:var(--mono);font-size:11px;}
+.logbar select:focus,.logbar input:focus{outline:none;border-color:var(--accent);}
+.logwrap{border:1px solid var(--line);background:var(--panel);overflow-x:auto;}
+table.lg{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:10.5px;
+  min-width:880px;}
+table.lg th{text-align:left;font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line);
+  background:var(--raise);position:sticky;top:0;}
+table.lg td{padding:5px 10px;border-bottom:1px solid var(--line-soft);color:var(--ink-2);
+  vertical-align:top;white-space:nowrap;}
+table.lg tr:last-child td{border-bottom:0;}
+table.lg td.kv{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:520px;
+  color:var(--ink-3);font-size:10px;}
+.lvl{font-size:8.5px;letter-spacing:.09em;padding:1px 5px;border:1px solid currentColor;}
+.lvl.INFO{color:var(--ink-3);} .lvl.DEBUG{color:var(--slate);}
+.lvl.AUDIT{color:var(--steel);} .lvl.SECURITY{color:var(--accent);}
+.lvl.WARN{color:var(--signal);} .lvl.ERROR{color:var(--signal);}
+.logstat{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:9.5px;
+  color:var(--ink-3);letter-spacing:.06em;margin:10px 0 0;}
+.logstat b{color:var(--ink);}
+
 /* ══ FORM ═══════════════════════════════════════════════════════════ */
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:11px;padding:15px 17px;}
 .fld{display:flex;flex-direction:column;gap:4px;}
@@ -838,7 +956,10 @@ table.d td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;text-alig
   display:flex;gap:20px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-3);}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
 </style>
-<div class="wrap">
+<!-- ═══════════ SIGN-IN GATE ═══════════ -->
+<div class="gate" id="gate"></div>
+
+<div class="wrap" id="wrap" hidden>
 
   <div class="topbar">
     <div class="brand"><div class="mark"></div><b>Aperture</b><span>Origination Floor</span></div>
@@ -850,12 +971,11 @@ table.d td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;text-alig
       <button class="nv" role="tab" aria-selected="false" data-nv="portal" aria-controls="sc-portal">Document portal</button>
       <button class="nv" role="tab" aria-selected="false" data-nv="rules" aria-controls="sc-rules">Credit policy</button>
       <button class="nv" role="tab" aria-selected="false" data-nv="lic" aria-controls="sc-lic">Licensing</button>
+      <button class="nv" role="tab" aria-selected="false" data-nv="logs" aria-controls="sc-logs">System log</button>
     </div>
     <button class="btn" id="demo" title="Run the presenter reel">▶ Demo</button>
     <button class="btn" id="thm" title="Toggle theme">◐</button>
-    <div class="who"><span class="av">PK</span>
-      <div><div style="color:var(--ink);font-weight:600">P. Kaur</div>
-        <div class="lbl" style="margin-top:0">Senior credit assessor</div></div></div>
+    <div class="who" id="who"></div>
   </div>
 
   <!-- ═══════════ QUEUE ═══════════ -->
@@ -905,6 +1025,9 @@ table.d td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;text-alig
 
   <!-- ═══════════ LICENSING ═══════════ -->
   <section class="screen" id="sc-lic" role="tabpanel" tabindex="0"></section>
+
+  <!-- ═══════════ SYSTEM LOG ═══════════ -->
+  <section class="screen" id="sc-logs" role="tabpanel" tabindex="0"></section>
 
   <!-- ═══════════ CASE ═══════════ -->
   <section class="screen" id="sc-case">
@@ -999,8 +1122,170 @@ table.d td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;text-alig
   </div>
 </div>
 <script>
+/* ═══════════ SYSTEM LOG ═══════════
+   One append-only structured log for the whole console. Every entry is a flat
+   JSON object with Splunk CIM-compatible field names (action, user, status,
+   duration, dest), so a line can be forwarded to an indexer without a
+   transform. The on-screen activity feed is a *case* narrative for an
+   assessor; this is the *system* record for an operator. Deliberately two
+   different surfaces with two different audiences.                          */
+const LOGHOST='aperture-syd-01', LOGIDX='lending', LOGMAX=5000;
+const LOG=[]; let logSeq=0; const logSubs=[];
+
+function slog(level,source,action,f){
+  const now=new Date();
+  const e=Object.assign({
+    seq:++logSeq,
+    time:now.toISOString(),
+    epoch:+(now.getTime()/1000).toFixed(3),
+    level:level, source:source, action:action,
+    host:LOGHOST,
+    user:(SESSION&&SESSION.user)?SESSION.user.id:'-',
+    session_id:(SESSION&&SESSION.sid)?SESSION.sid:'-'
+  },f||{});
+  LOG.push(e); if(LOG.length>LOGMAX)LOG.shift();
+  logSubs.forEach(function(fn){try{fn(e);}catch(_){}});
+  return e;
+}
+/* Splunk HTTP Event Collector envelope. The indexer reads `event` as the
+   payload and lifts time/host/source/sourcetype/index from the wrapper. */
+const hec=e=>({time:e.epoch,host:e.host,source:'aperture:'+e.source,
+  sourcetype:'aperture:json',index:LOGIDX,event:e});
+/* JSON Lines — one object per line — is what a universal forwarder tails and
+   what `splunk add oneshot` ingests unmodified. */
+const logJSONL=()=>LOG.map(e=>JSON.stringify(hec(e))).join('\n');
+
+/* ═══════════ IDENTITY ═══════════
+   Roles carry scopes and a delegated lending authority. Entitlement to a book
+   is the INTERSECTION of what the lender licensed (LIC — commercial) and what
+   the officer's role permits (user.books — regulatory). Two layers that must
+   not be merged: a fully licensed lender still has officers who may not
+   approve above their delegation.                                           */
+const ROLES={
+ assessor:  {n:'Credit Assessor',        limit:50000,
+   scopes:['queue:read','case:process','doc:read','decision:recommend']},
+ senior:    {n:'Senior Credit Assessor', limit:75000,
+   scopes:['queue:read','case:process','doc:read','doc:reveal_pii','decision:recommend','decision:approve','finding:correct']},
+ manager:   {n:'Credit Risk Manager',    limit:2000000,
+   scopes:['queue:read','case:process','doc:read','doc:reveal_pii','decision:recommend','decision:approve','decision:override','policy:read','policy:write','finding:correct','log:read']},
+ ops:       {n:'Lending Operations',     limit:0,
+   scopes:['queue:read','portal:write','application:create','log:read']},
+ compliance:{n:'Compliance & Risk',      limit:0,
+   scopes:['queue:read','doc:read','audit:read','policy:read','log:read','log:export']}};
+
+/* Demo personas. The passcode is a fixed value printed on screen — this is a
+   simulator and authenticates against nothing. */
+const USERS=[
+ {id:'p.kaur', n:'Priya Kaur',  role:'senior',     books:['PL','AUTO'],             av:'PK', dept:'Consumer Credit · Sydney'},
+ {id:'d.osei', n:'Daniel Osei', role:'manager',    books:['PL','AUTO','HOME','SME'],av:'DO', dept:'Credit Risk · Sydney'},
+ {id:'a.lim',  n:'Angela Lim',  role:'ops',        books:['PL','AUTO','HOME'],      av:'AL', dept:'Lending Operations · Melbourne'},
+ {id:'m.chen', n:'Marcus Chen', role:'compliance', books:['PL','AUTO','HOME','SME'],av:'MC', dept:'Compliance & Risk · Sydney'}];
+
+const IDP={n:'Contoso Financial SSO', proto:'OpenID Connect 1.0',
+  issuer:'https://sso.contoso-financial.com.au',
+  flow:'authorization_code + PKCE', cid:'aperture-origination-prod',
+  note:'IdP-agnostic. The same flow runs against Ping, Entra ID, Okta or ForgeRock — Aperture holds no passwords and no directory of its own.'};
+
+let SESSION=null;        /* {sid,user,role,scopes,books,limit,iat,exp,jti} */
+/* One fixed demo password, printed on the sign-in screen. It is checked in the
+   browser against a literal, which is exactly why this is a simulator and not
+   an authentication system — a real deployment never sees the password at all,
+   because the IdP holds it. Lockout after three attempts is modelled because
+   failed sign-ins and lockouts are the events a SOC actually watches for. */
+const DEMOPW='Aperture#2026', MAXTRY=3;
+let AUTHFAIL=0, AUTHLOCK=false, AUTHERR='';
+let AUTHSTEP='signin';   /* signin → idp → mfa → done */
+let AUTHPICK='p.kaur';
+
+const has=s=>!!(SESSION&&SESSION.scopes.indexOf(s)>=0);
+/* Books an officer may actually open: licensed AND role-entitled. */
+const myBooks=()=>Object.keys(PRODUCTS).filter(k=>licensed(k)&&!!SESSION&&SESSION.books.indexOf(k)>=0);
+const rid=n=>Array.from({length:n},()=>'0123456789abcdef'[Math.floor(Math.random()*16)]).join('');
+
+/* ═══════════ API / PORT AUTHENTICATION ═══════════
+   Every external dependency declares how Aperture authenticates to it. The
+   mechanisms are the ones each provider actually uses; the calls are
+   simulated, the auth pattern is not invented.                              */
+const PORTAUTH={
+ bureau:   {n:'Equifax AU',                  m:'oauth2_client_credentials', aud:'api.equifax.com.au',      scope:'bureau.enquiry.write bureau.file.read',            ttl:900},
+ identity: {n:'DVS · Attorney-General',      m:'mtls + saml_assertion',     aud:'dvs.gov.au',              scope:'dvs.verify',                                       ttl:1800},
+ aml:      {n:'Dow Jones Risk & Compliance', m:'oauth2_client_credentials', aud:'api.dowjones.com',        scope:'riskcenter.screen',                                ttl:3600},
+ banking:  {n:'CDR · Basiq',                 m:'oauth2_authorization_code', aud:'au-api.basiq.io',         scope:'bank:accounts.basic:read bank:transactions:read',  ttl:600, consent:1},
+ employer: {n:'ATO · STP',                   m:'mtls',                      aud:'api.ato.gov.au',          scope:'stp.employment.read',                              ttl:1800},
+ valuation:{n:'CoreLogic AU',                m:'api_key + hmac_sha256',     aud:'api.corelogic.asia',      scope:'avm.read property.read',                           ttl:0},
+ register: {n:'PPSR · AFSA',                 m:'mtls',                      aud:'api.ppsr.gov.au',         scope:'ppsr.search',                                      ttl:1200},
+ nevdis:   {n:'NEVDIS · Austroads',          m:'mtls',                      aud:'nevdis.austroads.com.au', scope:'vehicle.status',                                   ttl:1200}};
+
+const TOKENS={};  /* port → {tok,exp,jti} — cached until expiry, then refreshed */
+
+/* Acquire (or reuse) a credential for a port. The point being demonstrated is
+   that no external call leaves without one, that reuse is bounded by expiry,
+   and that acquisition is logged separately from the call it enables. */
+function portAuth(port,ref){
+  const p=PORTAUTH[port]; if(!p)return null;
+  const now=Date.now()/1000, cached=TOKENS[port];
+  if(cached&&cached.exp>now+30){
+    slog('DEBUG','gateway','token.reuse',{dest:p.aud,port:port,auth_method:p.m,
+      jti:cached.jti,expires_in:Math.round(cached.exp-now),case_ref:ref||'-'});
+    return cached;
+  }
+  const jti=rid(16);
+  const t={tok:'ey'+rid(26)+'.'+rid(38)+'.'+rid(30),exp:now+(p.ttl||900),jti:jti,port:port};
+  TOKENS[port]=t;
+  slog('SECURITY','gateway','token.request',{dest:p.aud,port:port,auth_method:p.m,
+    scope:p.scope,case_ref:ref||'-'});
+  slog('SECURITY','gateway','token.issued',{dest:p.aud,port:port,auth_method:p.m,
+    jti:jti,expires_in:p.ttl||900,status:'success',case_ref:ref||'-'});
+  if(p.consent)slog('AUDIT','gateway','consent.asserted',{dest:p.aud,port:port,
+    consent_type:'CDR',purpose:'credit_assessment',case_ref:ref||'-'});
+  return t;
+}
+function portCall(port,op,ref,ms){
+  const p=PORTAUTH[port]; if(!p)return;
+  const t=portAuth(port,ref);
+  slog('INFO','port','ext.call',{dest:p.aud,port:port,provider:p.n,operation:op,
+    auth_method:p.m,jti:t?t.jti:'-',
+    authorization:'Bearer '+(t?t.tok.slice(0,14):'')+'…',
+    status:'success',duration:ms||Math.round(120+Math.random()*900),
+    case_ref:ref||'-',simulated:true});
+}
+
+/* ═══════════ SIGN-IN ═══════════ */
+function signIn(uid){
+  const u=USERS.find(x=>x.id===uid)||USERS[0], R=ROLES[u.role];
+  const sid=rid(12), jti=rid(16), now=Math.floor(Date.now()/1000);
+  SESSION={sid:sid,user:u,role:u.role,roleName:R.n,scopes:R.scopes.slice(),
+    books:u.books.slice(),limit:R.limit,iat:now,exp:now+28800,jti:jti,
+    amr:['pwd','otp'],idp:IDP.issuer};
+  slog('SECURITY','auth','session.established',{action_result:'success',
+    user:u.id,role:u.role,idp:IDP.issuer,jti:jti,amr:'pwd,otp',
+    scopes:R.scopes.join(' '),books:u.books.join(','),
+    delegated_limit:R.limit,session_id:sid});
+  return SESSION;
+}
+function signOut(){
+  if(SESSION)slog('SECURITY','auth','session.ended',{user:SESSION.user.id,
+    reason:'user_initiated',session_id:SESSION.sid});
+  SESSION=null; AUTHSTEP='signin';
+  Object.keys(TOKENS).forEach(k=>delete TOKENS[k]);
+  slog('SECURITY','gateway','token.cache.purged',{reason:'session_ended'});
+}
+/* A denial is an event, not a silent no-op. This is the line an auditor asks
+   for: prove someone tried and was stopped. */
+function denied(scope,what){
+  slog('SECURITY','authz','access.denied',{action_result:'failure',
+    required_scope:scope,resource:what,
+    user:SESSION?SESSION.user.id:'-',role:SESSION?SESSION.role:'-'});
+  if(typeof toast==='function')toast('Not permitted — '+scope+' required for this action');
+  return false;
+}
+function require_(scope,what){ return has(scope)?true:denied(scope,what); }
+</script>
+
+<script>
 /* ═══════════ ROSTER ═══════════ */
 const AGENTS=[
+ {id:'orch',   n:'Orchestrator',            c:1,r:1,t:'DET'},
  {id:'intake', n:'Intake',                  c:1,r:2,t:'FAST'},
  {id:'ident',  n:'Identity & KYC',          c:2,r:1,t:'FAST'},
  {id:'bureau', n:'Credit Bureau',           c:2,r:2,t:'BAL'},
@@ -1013,14 +1298,14 @@ const AGENTS=[
  {id:'risk',   n:'Risk Scoring',            c:4,r:3,t:'DET'},
  {id:'memo',   n:'Credit Memo',             c:5,r:2,t:'DEEP'},
  {id:'human',  n:'Assessor Decision',       c:5,r:3,t:'HUMAN'}];
-const EDGES=[['intake','ident'],['intake','bureau'],['intake','docoll'],['intake','bank'],
+const EDGES=[['orch','intake'],['intake','ident'],['intake','bureau'],['intake','docoll'],['intake','bank'],
  ['docoll','docint'],['docint','income'],['bank','income'],['ident','fraud'],['bureau','fraud'],
  ['income','fraud'],['bank','fraud'],['income','serv'],['bank','serv'],['bureau','serv'],
  ['serv','risk'],['fraud','risk'],['risk','memo'],['serv','memo'],['fraud','memo'],['memo','human']];
-const DEPS={intake:[],ident:['intake'],bureau:['intake'],docoll:['intake'],bank:['intake'],
+const DEPS={orch:[],intake:['orch'],ident:['intake'],bureau:['intake'],docoll:['intake'],bank:['intake'],
  docint:['docoll'],income:['docint','bank'],fraud:['income','bureau','ident'],
  serv:['fraud'],risk:['serv'],memo:['risk']};
-const ORDER=['intake','ident','bureau','docoll','bank','docint','income','fraud','serv','risk','memo'];
+const ORDER=['orch','intake','ident','bureau','docoll','bank','docint','income','fraud','serv','risk','memo'];
 
 /* ═══════════ PRODUCTS ═══════════
    The kernel is product-agnostic. A product is a roster delta, a policy pack
@@ -2399,8 +2684,49 @@ const RT={};                 // ref → runtime state
 let open=null, filter='ALL', tSec=0;
 
 /* ── timeline generation from compact agent steps ── */
+
+/* The Orchestrator's activity is DERIVED from the case's own plan rather than
+   authored per case. Dispatch, dependency resolution and credential pre-flight
+   are what it actually does, so they are what it reports. */
+function orchScript(c){
+  const pr=c.pr||'PL', R=roster(pr), D=depsOf(pr), P=PRODUCTS[pr];
+  const fanout=Object.keys(D).filter(k=>(D[k]||[]).length===1&&D[k][0]==='intake');
+  const ports=[...new Set(R.map(a=>AGENT_PORT[a.id]).filter(Boolean))];
+  if(c.auto) return [
+    ['a','Plan selected · '+P.plan],
+    ['a','Policy pack pinned · '+P.pack+' (immutable for this case)'],
+    ['a','Hard-knockout gate evaluated before dispatch'],
+    ['x','Dispatch withheld — knockout satisfied at intake',
+      (R.length-1)+' agents never dispatched · 1 external call consumed','orch:knockout']];
+  return [
+    ['a','Plan selected · '+P.plan],
+    ['a','Policy pack pinned · '+P.pack+' (immutable for this case)'],
+    ['a','Dependency graph compiled · '+R.length+' agents, '+fanout.length+' parallel at phase 2'],
+    ['a','Credential pre-flight · '+ports.length+' ports · mTLS and OAuth2 client-credentials'],
+    ['f','Execution plan admitted','' + R.length+' agents · max parallelism '+fanout.length+' · deterministic replay id '+(c.ref||'').slice(-5),'orch:plan'],
+    ['a','Dispatching phase 2 in parallel · '+fanout.map(k=>(R.find(a=>a.id===k)||{}).n).filter(Boolean).join(', ')]];
+}
+/* Which external dependency each agent speaks to. Used to attach a credential
+   to every simulated call and to log the two events separately. */
+const AGENT_PORT={ident:'identity',bureau:'bureau',bank:'banking',income:'employer',
+  fraud:'aml',collat:'valuation',serv:null,risk:null,memo:null,docint:null,docoll:null};
+/* Text-to-port routing for activity lines that name a provider directly. */
+function portFor(txt,id){
+  if(/DVS|document verification service/i.test(txt))return 'identity';
+  if(/bureau|credit file|Equifax|comprehensive credit/i.test(txt))return 'bureau';
+  if(/CDR|Basiq|bank feed|open banking/i.test(txt))return 'banking';
+  if(/screening|PEP|sanction|watchlist|adverse media/i.test(txt))return 'aml';
+  if(/ATO|STP|employer/i.test(txt))return 'employer';
+  if(/PPSR|AFSA|secured party|encumbrance/i.test(txt))return 'register';
+  if(/NEVDIS|written.off|write.off|stolen|theft/i.test(txt))return 'nevdis';
+  if(/valuation|Redbook|CoreLogic|AVM|title search|Land Titles|Land Use/i.test(txt))return 'valuation';
+  return AGENT_PORT[id]||null;
+}
+
 function buildTimeline(c){
   const ev=[],end={},D=depsOf(c.pr||'PL');
+  if(!c.ag)c.ag={};
+  if(!c.ag.orch)c.ag.orch=orchScript(c);
   orderOf(c.pr||'PL').forEach(id=>{
     const steps=c.ag&&c.ag[id]; if(!steps)return;
     const ready=(D[id]||[]).filter(d=>end[d]!=null).map(d=>end[d]+1);
@@ -2483,10 +2809,12 @@ function apply(c,r,e){
     if(showing)pushFeed(r.feed[r.feed.length-1],r.seq);
   };
   if(k==='auto'){
-    c.st='AUTO'; r.V.ag=1;
-    roster(c.pr||'PL').forEach(a=>{if(a.id!=='intake'&&r.ag[a.id]&&r.ag[a.id].s==='idle'){r.ag[a.id].s='skip';
+    /* Two nodes ran: the orchestrator, which decided to withhold dispatch,
+       and intake, where the knockout was evaluated. Every specialist is skipped. */
+    c.st='AUTO'; r.V.ag=2;
+    roster(c.pr||'PL').forEach(a=>{if(a.id!=='intake'&&a.id!=='orch'&&r.ag[a.id]&&r.ag[a.id].s==='idle'){r.ag[a.id].s='skip';
       if(showing)setNode(a.id,'skip','not dispatched — case terminated at intake');}});
-    push('c','Orchestrator','<b>AUTO-DECLINED</b> — case terminated at intake',(roster(c.pr||'PL').length)+' of '+(roster(c.pr||'PL').length+1)+' agents never dispatched','case.auto_declined');
+    push('c','Orchestrator','<b>AUTO-DECLINED</b> — case terminated at intake',(roster(c.pr||'PL').length-2)+' of '+(roster(c.pr||'PL').length)+' agents never dispatched','case.auto_declined');
     renderQueue(); return;
   }
   if(k==='armed'){
@@ -2501,23 +2829,32 @@ function apply(c,r,e){
   const a=roster(c.pr||'PL').find(x=>x.id===id), s=r.ag[id]; if(!a||!s)return;
   switch(k){
     case 'start': s.s='run'; if(showing)setNode(id,'run','initialising…');
+      slog('INFO','agent','agent.dispatched',{agent:id,agent_name:a.n,model_tier:a.t,case_ref:c.ref,product:c.pr||'PL',dispatched_by:'orchestrator'});
       push('','Orchestrator','Dispatched <b style="color:var(--ink)">'+a.n+'</b>','','agent.dispatched'); break;
     case 'a': s.act=txt; if(showing)setNode(id,'run',txt);
-      if(/DVS|bureau|credit file|CDR|screening|AFSA|register|PPSR|NEVDIS|valuation|Redbook|CoreLogic|title search|payout|insurance|ABR|Land Use|Land Titles|secured party/i.test(txt))r.V.ex++;
+      if(/DVS|bureau|credit file|CDR|screening|AFSA|register|PPSR|NEVDIS|valuation|Redbook|CoreLogic|title search|payout|insurance|ABR|Land Use|Land Titles|secured party/i.test(txt)){
+        r.V.ex++;
+        /* No external call leaves without a credential. The token acquisition
+           and the call it enables are logged as separate events. */
+        const pt=portFor(txt,id); if(pt)portCall(pt,txt.slice(0,64),c.ref);
+      }
       push('',a.n,txt,'',''); break;
     case 'f': s.f++; r.V.fi++; r.V.ee+=1+(s.f%3);
       s.find.push({k:'f',t:txt,s:sub,r:src});
       if(showing)retally(id);
+      slog('AUDIT','agent','finding.emitted',{agent:id,agent_name:a.n,finding:txt,evidence:src||'-',case_ref:c.ref});
       push('f',a.n,'<b>'+txt+'</b>',sub,src);
       if(r.ob.size<OBLIG.length&&s.f%2===0){const i=r.ob.size;r.ob.add(i);
         if(showing){const o=$('#ob-'+i);if(o)o.classList.add('ok');}} break;
     case 'c': r.V.cf++; s.flag=1; s.find.push({k:'c',t:txt,s:sub,r:src});
       if(showing){flagNode(id);retally(id);}
+      slog('WARN','agent','conflict.raised',{agent:id,agent_name:a.n,conflict:txt,evidence:src||'-',case_ref:c.ref});
       push('c',a.n,'⚠ CONFLICT — <b>'+txt+'</b>',sub,src); break;
     case 'x': s.flag=1; s.find.push({k:'x',t:txt,s:sub,r:src});
       if(showing){flagNode(id);retally(id);}
       push('c',a.n,'⚑ '+txt,sub,src); break;
     case 'done': s.s='done'; r.V.ag=Math.min(roster(c.pr||'PL').length+1,r.V.ag+1);
+      slog('INFO','agent','agent.completed',{agent:id,agent_name:a.n,findings:s.f,case_ref:c.ref,status:'success'});
       if(showing)setNode(id,'done',s.f+' finding'+(s.f===1?'':'s')+' emitted');
       push('',a.n,'Completed','','agent.completed'); break;
   }
@@ -3523,7 +3860,7 @@ function renderProducts(){
      problem, and a row of padlocks is a sales pitch aimed at someone who
      cannot act on it. The full catalogue lives on the Licensing screen, which
      is where a purchase decision actually gets made. */
-  '<div class="pcards">'+Object.entries(PRODUCTS).filter(([k])=>licensed(k)).map(([k,p])=>{
+  '<div class="pcards">'+Object.entries(PRODUCTS).filter(([k])=>myBooks().indexOf(k)>=0).map(([k,p])=>{
     const cs=CASES.filter(c=>c.pr===k), o=OFFERINGS[k];
     const ready=cs.filter(c=>c.st==='READY').length, appr=cs.filter(c=>c.st==='APPROVAL').length;
     const on=enabled(k);
@@ -3542,7 +3879,7 @@ function renderProducts(){
      p.rng+' · '+p.term+'</div><div style="min-width:100%;color:var(--ink-3)">'+o.sku+' · '+p.pack+
      '</div></div></button>';}).join('')+'</div>'+
   '<div class="note" style="border:0;padding:16px 2px;max-width:74ch">'+
-   'Showing the '+LIC.size+' book'+(LIC.size===1?'':'s')+' this lender is licensed for. Each is licensed on its own '+
+   'Showing the '+myBooks().length+' book'+(myBooks().length===1?'':'s')+' you are entitled to work '+'— the lender’s licence and your role both apply. Each book is licensed on its own '+
    'and runs on its own — nothing here is a prerequisite for anything else. A book whose policy pack is still in '+
    'development is shown but cannot be opened: a lender rolls products out one at a time, and the platform should '+
    'say so rather than pretend otherwise. <button class="lnk" id="tolic">Review licensing →</button></div>';
@@ -4954,6 +5291,307 @@ function wireReel(){
 }
 addEventListener('keydown',e=>{ if(e.key==='Escape'&&reelOn)exitReel(); });
 
+
+/* ═══════════ SIGN-IN GATE ═══════════
+   A faithful demonstration of an OIDC authorization-code flow against a
+   corporate IdP. It authenticates against NOTHING — there is no directory and
+   no credential leaves this page. It is labelled as such on screen, because a
+   demo that implies security the platform has not built is worse than no demo.
+*/
+const STEPS=[
+ ['302','Redirect to IdP authorization endpoint with <code>code_challenge</code> (PKCE S256)'],
+ ['auth','Directory authenticates the officer — Aperture never sees the password'],
+ ['mfa','Second factor challenged — TOTP or push, per the IdP policy'],
+ ['code','Authorization code returned to the registered redirect URI'],
+ ['token','Code exchanged at the token endpoint for <code>id_token</code> + <code>access_token</code>'],
+ ['claims','Claims mapped to role, scopes and delegated lending authority']];
+
+function renderGate(){
+  const g=$('#gate'); if(!g)return;
+  const u=USERS.find(x=>x.id===AUTHPICK)||USERS[0], R=ROLES[u.role];
+  let body='';
+  if(AUTHSTEP==='signin'){
+    body='<div class="idpbar"><span class="dot"></span><span>'+IDP.n+' · '+IDP.proto+
+      ' · '+IDP.flow+'</span></div>'+
+     '<p class="lbl" style="margin-bottom:9px">Select an officer to sign in as</p>'+
+     USERS.map(function(x){ var r=ROLES[x.role];
+      return '<button class="persona" data-u="'+x.id+'" aria-pressed="'+(x.id===AUTHPICK)+'">'+
+       '<span class="av">'+x.av+'</span>'+
+       '<span><span class="pn">'+x.n+'</span><span class="pr">'+r.n+' · '+x.dept+'</span></span>'+
+       '<span class="ent">'+x.books.length+' book'+(x.books.length===1?'':'s')+'<br>'+
+       (r.limit?('approve to '+money(r.limit)):'no lending authority')+'</span></button>';}).join('')+
+     '<button class="gbtn" id="g-go" style="margin-top:12px">Continue to '+IDP.n+' →</button>'+
+     '<p class="gnote"><b>Simulated identity provider.</b> No password is collected and nothing '+
+     'authenticates against a real directory. '+IDP.note+'</p>';
+  } else if(AUTHSTEP==='idp'){
+    /* The password is collected HERE, on the identity provider's screen, and
+       never on Aperture's. That is the architectural point, not a detail. */
+    body='<div class="idpbar"><span class="dot"></span><span>'+IDP.issuer+'</span></div>'+
+     (AUTHERR?'<div class="gerr"><b>&#9888;</b><span>'+AUTHERR+'</span></div>':'')+
+     '<div class="gfield"><label for="g-user">Username</label>'+
+       '<input id="g-user" autocomplete="off" spellcheck="false" value="'+
+       esc(u.id)+'@contoso-financial.com.au"'+(AUTHLOCK?' disabled':'')+'></div>'+
+     '<div class="gfield"><label for="g-pw">Password</label>'+
+       '<input id="g-pw" type="password" autocomplete="off"'+(AUTHLOCK?' disabled':'')+'></div>'+
+     '<div class="gcred">Demo credential &middot; this directory is not real<br>'+
+       'username <b>'+esc(u.id)+'@contoso-financial.com.au</b><br>'+
+       'password <b>'+DEMOPW+'</b></div>'+
+     '<button class="gbtn" id="g-auth"'+(AUTHLOCK?' disabled':'')+'>'+
+       (AUTHLOCK?'Account locked':'Sign in')+'</button>'+
+     (AUTHLOCK
+       ? '<p class="gnote">Three failed attempts locked the account, and the lockout is an '+
+         'event in the system log. <button class="lnk" id="g-reset">Reset for the demo</button></p>'
+       : '<p class="gnote">Aperture never receives this password. The directory verifies it and '+
+         'returns a signed assertion — which is why swapping Ping for Entra ID changes nothing '+
+         'in the platform.'+(AUTHFAIL?' <b>'+(MAXTRY-AUTHFAIL)+' attempt'+
+         (MAXTRY-AUTHFAIL===1?'':'s')+' remaining.</b>':'')+'</p>');
+  } else if(AUTHSTEP==='mfa'){
+    body='<div class="idpbar"><span class="dot"></span><span>Second factor · TOTP</span></div>'+
+     '<p style="font-size:13px;color:var(--ink-2);margin:0 0 4px">Enter the six-digit code from the '+
+     'authenticator registered to <b>'+u.n+'</b>.</p>'+
+     '<p class="lbl" style="margin:0 0 6px">Demo code — <b style="color:var(--accent)">248 913</b></p>'+
+     '<div class="otp">'+[0,1,2,3,4,5].map(function(i){
+       return '<input inputmode="numeric" maxlength="1" data-otp="'+i+'" aria-label="Digit '+(i+1)+'">';}).join('')+'</div>'+
+     '<button class="gbtn" id="g-done">Verify and sign in</button>'+
+     '<p class="gnote">The code is fixed and printed above because this is a simulator. A real '+
+     'deployment delegates the factor entirely to the IdP — Aperture never validates one itself.</p>';
+  }
+  g.innerHTML='<div class="gcard"><div class="ghd">'+
+    '<div class="gbrand"><div class="mark"></div><b>Aperture</b><span>Origination Floor</span></div>'+
+    '<h2>'+(AUTHSTEP==='signin'?'Sign in to continue':AUTHSTEP==='idp'?'Contoso Financial SSO':'Verify it is you')+'</h2>'+
+    '<p>'+(AUTHSTEP==='signin'
+      ? 'Access to the origination floor is governed by your role. What you can open, correct and approve follows from it.'
+      : AUTHSTEP==='idp' ? 'Aperture has handed the browser to your organisation&rsquo;s identity provider.'
+      : 'One more factor and the session is established.')+'</p></div>'+
+    '<div class="gbody">'+body+'</div></div>';
+
+  $$('[data-u]').forEach(function(b){ b.onclick=function(){ AUTHPICK=b.dataset.u;
+    slog('INFO','auth','signin.persona_selected',{selected:AUTHPICK}); renderGate(); };});
+  var go1=$('#g-go'); if(go1)go1.onclick=function(){
+    AUTHSTEP='idp';
+    slog('SECURITY','auth','authorize.request',{idp:IDP.issuer,client_id:IDP.cid,
+      flow:'authorization_code',pkce:'S256',scope:'openid profile aperture.origination',
+      redirect_uri:'https://aperture.contoso-financial.com.au/auth/callback',subject:AUTHPICK});
+    renderGate();};
+  var au=$('#g-auth'); if(au)au.onclick=function(){ tryAuth(); };
+  var pw=$('#g-pw'); if(pw){ pw.focus();
+    pw.onkeydown=function(e){ if(e.key==='Enter')tryAuth(); }; }
+  var uf=$('#g-user'); if(uf)uf.onkeydown=function(e){ if(e.key==='Enter'){ var p=$('#g-pw'); if(p)p.focus(); } };
+  var rs=$('#g-reset'); if(rs)rs.onclick=function(){
+    AUTHLOCK=false; AUTHFAIL=0; AUTHERR='';
+    slog('SECURITY','auth','account.unlocked',{subject:AUTHPICK,reason:'demo_reset'});
+    renderGate();};
+  $$('[data-otp]').forEach(function(inp,i){ inp.oninput=function(){
+    if(inp.value){ var nx=$('[data-otp="'+(i+1)+'"]'); if(nx)nx.focus(); }};});
+  var done=$('#g-done'); if(done)done.onclick=function(){
+    slog('SECURITY','auth','mfa.verified',{factor:'totp',subject:AUTHPICK,status:'success'});
+    slog('SECURITY','auth','token.exchange',{idp:IDP.issuer,grant:'authorization_code',
+      subject:AUTHPICK,status:'success'});
+    signIn(AUTHPICK); AUTHSTEP='done'; enterConsole();};
+}
+
+/* Verify the demo credential. A wrong password is a logged security event and
+   counts toward a lockout, because "show me failed sign-ins" is the first
+   question asked of any SIEM. */
+function tryAuth(){
+  if(AUTHLOCK)return;
+  var pwEl=$('#g-pw'), userEl=$('#g-user');
+  var pw=pwEl?pwEl.value:'', uname=userEl?userEl.value.trim():'';
+  var expect=AUTHPICK+'@contoso-financial.com.au';
+  if(uname.toLowerCase()!==expect){
+    AUTHFAIL++; AUTHERR='That username is not registered to this directory.';
+    slog('SECURITY','auth','authn.failed',{action_result:'failure',reason:'unknown_principal',
+      attempted_user:uname.slice(0,64),idp:IDP.issuer,attempt:AUTHFAIL});
+  } else if(pw!==DEMOPW){
+    AUTHFAIL++; AUTHERR='Incorrect password.';
+    slog('SECURITY','auth','authn.failed',{action_result:'failure',reason:'bad_credential',
+      attempted_user:uname,idp:IDP.issuer,attempt:AUTHFAIL});
+  } else {
+    AUTHFAIL=0; AUTHERR=''; AUTHSTEP='mfa';
+    slog('SECURITY','auth','authn.succeeded',{action_result:'success',subject:AUTHPICK,
+      idp:IDP.issuer,factor:'password'});
+    slog('SECURITY','auth','mfa.challenged',{factor:'totp',subject:AUTHPICK,idp:IDP.issuer});
+    renderGate(); var i0=$('[data-otp="0"]'); if(i0)i0.focus(); return;
+  }
+  if(AUTHFAIL>=MAXTRY){
+    AUTHLOCK=true;
+    AUTHERR='Account locked after '+MAXTRY+' failed attempts.';
+    slog('SECURITY','auth','account.locked',{action_result:'failure',subject:AUTHPICK,
+      failed_attempts:AUTHFAIL,idp:IDP.issuer});
+  }
+  renderGate();
+  var p=$('#g-pw'); if(p){ p.classList.add('bad'); p.focus(); }
+}
+
+function enterConsole(){
+  $('#gate').hidden=true; $('#wrap').hidden=false;
+  renderWho();
+  /* Land the officer in a book they are actually entitled to open. */
+  var mine=myBooks(); if(mine.length&&mine.indexOf(PROD)<0)PROD=mine[0];
+  go('prod');
+  toast('Signed in as '+SESSION.user.n+' · '+SESSION.roleName);
+}
+
+function renderWho(){
+  var w=$('#who'); if(!w||!SESSION)return;
+  var S=SESSION;
+  w.innerHTML='<button class="sbtn" id="s-btn" aria-expanded="false" aria-haspopup="true">'+
+    '<span class="av">'+S.user.av+'</span>'+
+    '<span><span style="color:var(--ink);font-weight:600;display:block">'+S.user.n+'</span>'+
+    '<span class="lbl" style="margin-top:0">'+S.roleName+'</span></span></button>'+
+   '<div class="spop" id="s-pop" hidden role="dialog" aria-label="Session detail">'+
+    '<h4>'+S.user.n+'</h4><div class="r">'+S.user.id+' · '+S.user.dept+'</div>'+
+    '<dl><dt>Role</dt><dd>'+S.role+'</dd>'+
+    '<dt>Authority</dt><dd>'+(S.limit?money(S.limit):'none')+'</dd>'+
+    '<dt>Books</dt><dd>'+(myBooks().map(function(k){return PRODUCTS[k].n;}).join(', ')||'none')+'</dd>'+
+    '<dt>IdP</dt><dd>'+S.idp.replace('https://','')+'</dd>'+
+    '<dt>AMR</dt><dd>'+S.amr.join(', ')+'</dd>'+
+    '<dt>Token</dt><dd>jti '+S.jti+'</dd>'+
+    '<dt>Expires</dt><dd>'+new Date(S.exp*1000).toLocaleTimeString('en-AU')+'</dd></dl>'+
+    '<div class="scopes">'+S.scopes.map(function(x){return '<span>'+x+'</span>';}).join('')+'</div>'+
+    '<button class="sout" id="s-out">Sign out</button></div>';
+  var b=$('#s-btn'), p=$('#s-pop');
+  b.onclick=function(e){ e.stopPropagation(); var h=p.hidden; p.hidden=!h;
+    b.setAttribute('aria-expanded',String(h)); };
+  document.addEventListener('click',function(){ if(p&&!p.hidden){p.hidden=true;
+    b.setAttribute('aria-expanded','false');} });
+  p.onclick=function(e){ e.stopPropagation(); };
+  $('#s-out').onclick=function(){ signOut(); $('#wrap').hidden=true; $('#gate').hidden=false;
+    renderGate(); };
+}
+
+/* Text destined for innerHTML. Config and JSON below are generated here, not
+   user input, but escaping them is the habit that keeps it that way. */
+function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+  .replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+/* Generic panel over the drawer DOM, for content that is not a case artefact. */
+function openPanel(title,sub,html){
+  $('#dw-t').textContent=title;
+  $('#dw-s').textContent=sub;
+  $('#dw-body').innerHTML=html;
+  $('#drawer').classList.add('on'); $('#scrim').classList.add('on');
+  drawerOpen=true; $('#drawer').focus();
+}
+
+/* ═══════════ SYSTEM LOG VIEWER ═══════════ */
+var logFilter={level:'',source:'',q:''};
+var LOGKEYS=['seq','time','level','source','action','user'];
+function renderLogs(){
+  if(!has('log:read')){
+    $('#sc-logs').innerHTML='<div class="hero"><h1>System log</h1>'+
+      '<p>Your role does not carry <code>log:read</code>. Sign in as Lending Operations, '+
+      'Credit Risk or Compliance to view it.</p></div>';
+    denied('log:read','system_log'); return;
+  }
+  var rows=LOG.filter(function(e){
+    if(logFilter.level&&e.level!==logFilter.level)return false;
+    if(logFilter.source&&e.source!==logFilter.source)return false;
+    if(logFilter.q){ var hay=JSON.stringify(e).toLowerCase();
+      if(hay.indexOf(logFilter.q.toLowerCase())<0)return false; }
+    return true;});
+  var shown=rows.slice(-400).reverse();
+  var srcs=[...new Set(LOG.map(function(e){return e.source;}))].sort();
+  var lvls=[...new Set(LOG.map(function(e){return e.level;}))];
+  var order=['DEBUG','INFO','AUDIT','SECURITY','WARN','ERROR'];
+  lvls.sort(function(a,b){return order.indexOf(a)-order.indexOf(b);});
+
+  $('#sc-logs').innerHTML='<div class="hero" style="padding:20px 0 14px"><h1>System log</h1>'+
+   '<p>The operator&rsquo;s record, separate from the case activity feed an assessor reads. '+
+   'Every line is flat JSON with Splunk CIM field names, so it forwards to an indexer without '+
+   'a transform. Authentication, token acquisition, every external call and every access denial '+
+   'appear here.</p></div>'+
+  '<div class="logbar">'+
+   '<select id="lf-lvl"><option value="">All levels</option>'+
+     lvls.map(function(l){return '<option'+(logFilter.level===l?' selected':'')+'>'+l+'</option>';}).join('')+'</select>'+
+   '<select id="lf-src"><option value="">All sources</option>'+
+     srcs.map(function(x){return '<option'+(logFilter.source===x?' selected':'')+'>'+x+'</option>';}).join('')+'</select>'+
+   '<input id="lf-q" placeholder="search · action, user, dest, case_ref…" value="'+
+     (logFilter.q||'').replace(/"/g,'&quot;')+'">'+
+   '<button class="btn" id="lf-dl"'+(has('log:export')||has('log:read')?'':' disabled')+
+     '>↓ Export JSONL</button>'+
+   '<button class="btn" id="lf-hec">Splunk HEC sample</button>'+
+  '</div>'+
+  '<div class="logwrap"><table class="lg"><thead><tr>'+
+    '<th>#</th><th>Time (UTC)</th><th>Level</th><th>Source</th><th>Action</th><th>User</th><th>Detail</th>'+
+   '</tr></thead><tbody>'+
+   (shown.length?shown.map(function(e){
+     var kv=Object.keys(e).filter(function(k){return LOGKEYS.indexOf(k)<0&&k!=='host'&&k!=='epoch'&&k!=='session_id';})
+       .map(function(k){return k+'='+e[k];}).join('  ');
+     return '<tr><td>'+e.seq+'</td><td>'+e.time.slice(11,23)+'</td>'+
+      '<td><span class="lvl '+e.level+'">'+e.level+'</span></td>'+
+      '<td>'+e.source+'</td><td>'+e.action+'</td><td>'+e.user+'</td>'+
+      '<td class="kv" title="'+esc(kv)+'">'+esc(kv)+'</td></tr>';}).join('')
+    :'<tr><td colspan="7" style="padding:18px;color:var(--ink-3)">No events match.</td></tr>')+
+   '</tbody></table></div>'+
+  '<div class="logstat"><span><b>'+LOG.length+'</b> events held</span>'+
+   '<span><b>'+rows.length+'</b> matching</span>'+
+   '<span>showing most recent <b>'+shown.length+'</b></span>'+
+   '<span>ring buffer <b>'+LOGMAX+'</b></span>'+
+   '<span>sourcetype <b>aperture:json</b></span>'+
+   '<span>index <b>'+LOGIDX+'</b></span></div>'+
+  '<div class="note" style="border:0;padding:16px 2px;max-width:78ch">In this demonstrator the log '+
+   'lives in a browser ring buffer. In a deployment the same records are written to stdout as JSON '+
+   'Lines and scraped by a forwarder, or POSTed to a Splunk HTTP Event Collector — the envelope is '+
+   'already the right shape. See <code>docs/SPLUNK.md</code> for the index, sourcetype and HEC setup.</div>';
+
+  $('#lf-lvl').onchange=function(e){logFilter.level=e.target.value;renderLogs();};
+  $('#lf-src').onchange=function(e){logFilter.source=e.target.value;renderLogs();};
+  var q=$('#lf-q'); q.oninput=function(e){logFilter.q=e.target.value;
+    var p=e.target.selectionStart; renderLogs();
+    var n=$('#lf-q'); if(n){n.focus();n.setSelectionRange(p,p);}};
+  $('#lf-dl').onclick=function(){ exportLog(); };
+  $('#lf-hec').onclick=function(){ showHec(); };
+}
+function exportLog(){
+  if(!has('log:read'))return denied('log:read','log_export');
+  var blob=new Blob([logJSONL()],{type:'application/x-ndjson'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='aperture-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'')+'.log';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  slog('AUDIT','log','log.exported',{events:LOG.length,format:'jsonl_hec',
+    user:SESSION?SESSION.user.id:'-'});
+  toast(LOG.length+' events exported as JSON Lines');
+}
+function showHec(){
+  var sample=LOG.slice(-1)[0]||slog('INFO','log','sample.generated',{note:'no events yet'});
+  var body=JSON.stringify(hec(sample),null,2);
+  var curl='curl -k https://splunk.internal:8088/services/collector/event \\\n'+
+    '  -H "Authorization: Splunk $HEC_TOKEN" \\\n'+
+    "  -d '"+JSON.stringify(hec(sample))+"'";
+  openPanel('Splunk HTTP Event Collector','aperture:json · index '+LOGIDX,
+   '<div class="sect"><h3>Event envelope</h3><pre class="pre">'+esc(body)+'</pre></div>'+
+   '<div class="sect"><h3>Forwarding one event</h3><pre class="pre">'+esc(curl)+'</pre></div>'+
+   '<div class="sect"><h3>Index-time configuration</h3><pre class="pre">'+esc(
+     '# inputs.conf\n[http://aperture]\ndisabled = 0\ntoken = <generated by Splunk>\nindex = '+LOGIDX+
+     '\nsourcetype = aperture:json\n\n# props.conf\n[aperture:json]\nINDEXED_EXTRACTIONS = json\nKV_MODE = none\n'+
+     'TIME_PREFIX = "time":\nTIME_FORMAT = %s.%3N\nSHOULD_LINEMERGE = false')+'</pre></div>'+
+   '<div class="sect"><h3>Why these field names</h3><div class="doc"><p>'+
+     'Actions, users, destinations and outcomes use Splunk Common Information Model names '+
+     '(<code>action</code>, <code>user</code>, <code>dest</code>, <code>status</code>, '+
+     '<code>duration</code>), so Enterprise Security data models bind to them without a '+
+     'field-alias layer. Authentication events map to the Authentication data model and '+
+     'external calls to Web.</p></div></div>');
+}
+
+/* ═══════════ ENTITLEMENT ═══════════
+   What appears on the floor is the intersection of two independent layers:
+   the tenant's licence (commercial) and the officer's role (regulatory). */
+const _origGo=go;
+go=function(v){
+  if(!SESSION)return;
+  if(v==='logs'){
+    $$('.nv').forEach(function(x){x.setAttribute('aria-selected',String(x.dataset.nv===v));});
+    open=null; $$('.screen').forEach(function(x){x.classList.remove('on');});
+    renderLogs(); $('#sc-logs').classList.add('on');
+    slog('INFO','ui','screen.viewed',{screen:'system_log'});
+    return;
+  }
+  slog('DEBUG','ui','screen.viewed',{screen:v});
+  return _origGo(v);
+};
+
 /* ═══════════ INIT ═══════════ */
 $('#thm').onclick=()=>{
   const cur=document.documentElement.getAttribute('data-theme')||
@@ -4965,7 +5603,8 @@ addEventListener('resize',()=>{if(open)requestAnimationFrame(()=>drawEdges(findC
 wireReel();
 $('#demo').onclick=enterReel;
 if(location.hash==='#reel'){ setTimeout(enterReel,400); }
-go('prod');
+slog('INFO','system','console.started',{version:'0.7.0',host:LOGHOST,build:'broadsheet'});
+renderGate();
 setInterval(tickClock,4000); tickClock();
 requestAnimationFrame(loop);
 </script>

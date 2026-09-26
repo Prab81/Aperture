@@ -204,7 +204,11 @@ suite('07 · application simulator', () => {
 
   test('the generated agent roster matches the product roster', () => {
     for (const d of draws) {
-      const expected = page.json('roster("' + d.pr + '").map(function(a){return a.id;}).filter(function(i){return i!=="human";})');
+      // The orchestrator's script is derived from the plan at dispatch time,
+      // not authored per case, so a freshly generated case has no 'orch' key
+      // until buildTimeline() materialises it. Compare the authored roster.
+      const expected = page.json('roster("' + d.pr + '").map(function(a){return a.id;})' +
+        '.filter(function(i){return i!=="human"&&i!=="orch";})');
       if (d.agents.length === 1) { eq(d.agents, ['intake'], d.ref + ' knockout draws run intake only'); continue; }
       eq(d.agents.slice().sort(), expected.slice().sort(),
         d.ref + ' (' + d.pr + ') generated a roster that does not match the product');
@@ -258,7 +262,8 @@ suite('07 · application simulator', () => {
     const enabled = page.$$('#cp-dec .dbtn').filter(b => !b.disabled).length;
 
     eq({ status: r.st, agentsNeverRun: detail.skip, enabledDecisionButtons: enabled },
-      { status: 'AUTO', agentsNeverRun: page.evalIn('roster("PL").length') - 1, enabledDecisionButtons: 0 },
+      // −2: the orchestrator and intake both run; every specialist is skipped.
+      { status: 'AUTO', agentsNeverRun: page.evalIn('roster("PL").length') - 2, enabledDecisionButtons: 0 },
       'a generated hard knockout (' + declared.verdict + ') must terminate at AUTO_DECLINED with its ' +
       'downstream agents marked not-run and no credit outcome available — instead it reached ' + r.st +
       ' with ' + detail.idle + ' agents left merely queued and ' + enabled + ' decision buttons live');

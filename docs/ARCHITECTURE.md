@@ -1,10 +1,10 @@
 # Architecture — Aperture
 
-**Version:** 0.3
-**Last Updated:** 2026-09-11
-**Status:** Blueprint (pre-implementation) — §14 is implemented in the demonstrator only
+**Version:** 0.4
+**Last Updated:** 2026-09-27
+**Status:** Blueprint (pre-implementation) — §14 and §15 are implemented in the demonstrator only
 
-> **Read this first.** Sections 1–13 describe a target architecture. There is no `src/` and no running platform: no kernel, no scheduler, no agent has called a model against real evidence. What exists today is a browser demonstrator (`mocks/aperture-console.html`) and this specification. Section 14 is the exception — the offering and entitlement model is built and tested in the demonstrator.
+> **Read this first.** Sections 1–13 describe a target architecture. There is no `src/` and no running platform: no kernel, no scheduler, no agent has called a model against real evidence. What exists today is a browser demonstrator (`mocks/aperture-console.html`) and this specification. Sections 14 and 15 are the exceptions — the offering/entitlement model and the identity, access and logging layer are built and tested in the demonstrator. §15.6 states precisely which parts of that are real and which are simulated; read it before quoting §15 to a buyer.
 
 ---
 
@@ -691,3 +691,93 @@ A fully licensed lender still has officers who cannot approve above their delega
 Implemented in the demonstrator (`mocks/aperture-console.html`), covered by `tests/10-licensing.test.js`. In the production platform, entitlement belongs in the tenant configuration read at case instantiation and pinned to the case alongside the policy pack, so a decision made under a lapsed licence remains reconstructable.
 
 **List prices in `OFFERINGS` are indicative configuration, not a rate card.**
+
+
+---
+
+## 15. Identity, Access & Observability
+
+*Added 2026-09-27 (REQ-124-129). The platform had no notion of who was using it. This section closes what a security review opens with.*
+
+### 15.1 Three layers of access control, deliberately separate
+
+```
+AUTHENTICATION   who are you               IdP (OIDC) -> signed assertion -> session
+      |
+ENTITLEMENT      which book may you open   tenant licence  n  officer role
+      |
+AUTHORITY        what may you approve      delegated limit + scopes (REQ-103)
+```
+
+Collapsing any two produces a familiar bug. Merge authentication and entitlement and every authenticated user sees every product. Merge entitlement and authority and a lender who licenses Home Loans has implicitly given every officer mortgage approval rights.
+
+### 15.2 Aperture holds no passwords
+
+Sign-in is an OIDC authorization-code flow with PKCE against the lender's IdP. The password is entered on the **identity provider's** screen and Aperture receives only a signed assertion - which is why swapping Ping for Entra ID, Okta or ForgeRock changes nothing in the platform.
+
+The second factor is the IdP's policy, not Aperture's. The platform records which factors were used (`amr`) and never evaluates one itself.
+
+| Event | When |
+|---|---|
+| `authorize.request` | Redirect to the IdP, with `code_challenge` |
+| `authn.failed` | Wrong credential or unknown principal - with the reason |
+| `account.locked` | Threshold of failed attempts reached |
+| `authn.succeeded` | Password verified by the directory |
+| `mfa.challenged` / `mfa.verified` | Second factor |
+| `token.exchange` | Code exchanged at the token endpoint |
+| `session.established` | Claims mapped to role, scopes and delegated authority |
+
+A session may not be established before its factors are verified; the log ordering is asserted in the test suite, because "prove the MFA actually gated it" is a question an assessor will ask.
+
+### 15.3 No external call leaves without a credential
+
+Each of the eight ports declares the mechanism its provider actually uses:
+
+| Port | Provider | Mechanism |
+|---|---|---|
+| `bureau` | Equifax AU | OAuth2 client-credentials |
+| `identity` | DVS (Attorney-General) | mTLS + SAML assertion |
+| `aml` | Dow Jones Risk & Compliance | OAuth2 client-credentials |
+| `banking` | CDR / Basiq | OAuth2 authorization-code + **consumer consent** |
+| `employer` | ATO STP | mTLS |
+| `valuation` | CoreLogic AU | API key + HMAC-SHA256 |
+| `register` | PPSR (AFSA) | mTLS |
+| `nevdis` | NEVDIS (Austroads) | mTLS |
+
+Credentials are acquired before the call, cached until shortly before expiry, re-acquired when stale, and **purged when the session ends**. Acquisition and use are logged as separate events: one is a security concern, the other an availability concern, and they are read by different people.
+
+A CDR call additionally asserts the consumer consent it relies on, with its type and purpose, before any data moves - Competition and Consumer Act Pt IVD.
+
+### 15.4 Two logs, two audiences
+
+The **case activity feed** is a narrative for an assessor: what the agents found, in the order they found it.
+
+The **system log** is an operational record for an operator: authentication, credentials, external calls, agent dispatch, findings, and access denials. Flat JSON with Splunk CIM field names, emitted in HEC envelopes.
+
+`AUDIT` and `SECURITY` are separate levels on purpose - `SECURITY` is the identity and credential path a SOC watches, `AUDIT` is the regulatory record a compliance officer watches. Different readers, often different retention policies.
+
+Every event carries `case_ref`, so one search returns everything that happened to one application:
+
+```
+index=lending case_ref="AP-2026-04871" | sort _time
+```
+
+That is the query behind "show me everything that happened on this file", which is what ASIC, AFCA or an internal auditor actually asks for. See `docs/SPLUNK.md`.
+
+### 15.5 A refused action is an event
+
+Denials record the missing scope, the resource sought and who was refused. An access control that fails silently cannot be evidenced at audit, and "prove someone tried and was stopped" is a question a regulator asks.
+
+### 15.6 Status - read this before quoting the section above
+
+| Claim | Real? |
+|---|---|
+| Access control enforced in the demonstrator | **Yes** - screens and books genuinely gate on scope and role |
+| Security events logged and exportable | **Yes** - 163 tests, including the log ordering |
+| Port auth *mechanisms* correctly modelled | **Yes** - these are the real ones |
+| Actual OIDC against a real IdP | **No** - the flow is simulated, in-browser, and labelled as such on screen |
+| Actual credentials on actual API calls | **No** - every call is `simulated: true` in the log |
+| Tamper-evident log | **No** - hash chaining is specified in section 2 and not built |
+| PII classification in the log | **No** - required before real applicant data flows |
+
+The sign-in screen is deliberately **not** styled as a real vendor's login page. A demonstration that looks like a live Ping or Okta sign-in is a phishing pattern and misleads a technical buyer about what has been built.

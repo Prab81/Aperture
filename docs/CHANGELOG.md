@@ -4,6 +4,42 @@ All notable changes to this project. Newest first.
 
 ---
 
+## [0.7.0] - 2026-09-27 - Who are you, and what did you just do
+
+### Added - identity and access (REQ-124-125, STORY-151)
+- **Sign-in gate.** The console no longer opens on the floor. An OIDC authorization-code + PKCE flow runs against a named but vendor-neutral IdP, with **username and password collected on the identity provider's screen** - not Aperture's, because Aperture holds no passwords and receives only a signed assertion.
+- **Failed sign-ins and lockout.** A wrong password or unknown principal is refused, explained, and logged as a `SECURITY` event with its reason; three failures lock the account and the lockout is its own event. These are the first things a SOC searches for.
+- **Four demo officers** spanning the access surface: Senior Credit Assessor (2 books, $75k), Credit Risk Manager (4 books, $2m, log access), Lending Operations (3 books, no lending authority), Compliance (read and audit only).
+- **Entitlement is licence intersected with role.** A book appears only if the tenant licensed it *and* the officer's role permits it. Priya sees two books where the tenant licenses four.
+- **Session detail** in the topbar - role, delegated authority, books, IdP, `amr`, token id, expiry, and the full scope set.
+
+### Added - API authentication (REQ-126, STORY-152)
+- **No external call leaves without a credential.** Each of the eight ports declares the mechanism its provider actually uses - OAuth2 client-credentials, OAuth2 authorization-code, mTLS, mTLS + SAML, API key + HMAC.
+- Credentials are cached to expiry, reused, re-acquired when stale, and **purged on sign-out**. Acquisition and use are separate log events.
+- **CDR calls assert consumer consent**, its type and purpose, before data moves.
+
+### Added - system log (REQ-127-128, STORY-153)
+- **A System log screen**, separate from the case activity feed: the operator's record, not the assessor's narrative. Level, source and free-text filters.
+- Flat JSON with **Splunk CIM field names**, emitted in **HTTP Event Collector envelopes**. Export produces JSON Lines ingestible without transformation.
+- Every event carries `case_ref`, so one search returns everything that happened to one application.
+- **A refused action is an event** - the missing scope, the resource, and who was refused.
+- `docs/SPLUNK.md` documents index, sourcetype, `inputs.conf`, `props.conf` and worked searches. `tools/splunk-forward.js` batches an export to HEC with validation and retry.
+
+### Added - orchestration made visible (REQ-129, STORY-150)
+- **The Orchestrator is now a node in the graph.** The specialist agents were always one-per-task; what was missing was the conductor. Its activity is *derived* from the case's own plan - plan selected, pack pinned, dependency graph compiled, credential pre-flight, parallel dispatch - rather than authored per case.
+
+### Changed
+- **STORY-147 [REVISED]**, **REQ-064 re-read.** Auto-decline now runs two nodes, not one: the orchestrator, because withholding dispatch is its decision, and intake, where the knockout is evaluated. The requirement is about *specialist* cost and that is still exactly one.
+- The test harness authenticates before every suite.
+
+### Verified
+163 tests, 11 suites, all passing - including that a session cannot be established before its factors are verified, that a locked account cannot sign in even when the handler is called directly, that no logged external call lacks a credential, and that every exported line parses as independent JSON.
+
+### Note
+**Not production security.** The OIDC flow is simulated in-browser and labelled as such on screen; every external call is marked `simulated: true`; the log is not yet tamper-evident. `ARCHITECTURE.md` section 15.6 carries the full real/not-real table. The demo video still shows the pre-authentication console and has deliberately not been regenerated.
+
+---
+
 ## [0.6.0] — 2026-09-11 — Broadsheet
 
 ### Changed — visual system (STORY-149)

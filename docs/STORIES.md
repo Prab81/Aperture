@@ -2554,3 +2554,115 @@ The dark border was 1.64:1 before this pass and had never met the 3:1 non-text f
 
 #### Change History
 - [2026-09-11] Created after the design review selected Broadsheet
+
+
+---
+
+### STORY-150: Orchestrator becomes a node in the graph
+**Status:** Done
+**Priority:** P1
+**PRD Ref:** REQ-129
+**Last Updated:** 2026-09-27
+
+**As a** buyer being shown the agent architecture,
+**I want** to see the component that coordinates the specialists,
+**So that** the system does not look like twelve agents and no conductor.
+
+#### Acceptance Criteria
+- [x] AC1: `orch` is the first node in the roster for every product, secured and unsecured
+- [x] AC2: `intake` depends on the orchestrator; the orchestrator depends on nothing
+- [x] AC3: Its activity is derived from the case's own plan — plan selected, pack pinned, dependency graph compiled, credential pre-flight, parallel dispatch — not authored per case
+- [x] AC4: On a hard knockout it reports dispatch withheld, and every specialist is still marked not-run
+- [x] AC5: Edge case — a generated case has no authored `orch` script; the plan materialises one at `buildTimeline()`
+
+#### Technical Notes
+The specialist agents were already one-per-task — Credit Bureau, Document Intelligence, Income Verification, Banking & Expense and Fraud & Integrity have been separate since v0.1. The gap was purely that the orchestrator did the dispatching without appearing anywhere. Adding it changed every roster count by one, which is why six existing tests moved.
+
+REQ-064 (auto-decline consumes one agent) needed re-reading rather than re-writing: the orchestrator runs on a knockout because withholding dispatch is its decision to make. The requirement is about *specialist* cost, and that is still exactly one.
+
+#### Change History
+- [2026-09-27] Created from REQ-129
+
+---
+
+### STORY-151: Sign-in against the lender's identity provider
+**Status:** Done
+**Priority:** P0
+**PRD Ref:** REQ-124, REQ-125
+**Last Updated:** 2026-09-27
+
+**As a** credit assessor,
+**I want** to sign in with my corporate identity,
+**So that** what I can open and approve follows from who I am.
+
+#### Acceptance Criteria
+- [x] AC1: The console opens on a sign-in gate; the floor is not reachable unauthenticated
+- [x] AC2: An OIDC authorization-code + PKCE flow is shown leg by leg, against a named but vendor-neutral IdP
+- [x] AC3: A session may not be established before its second factor is verified — asserted on log ordering
+- [x] AC4: The session carries role, scopes, delegated lending authority, `amr` and a correlatable `jti`
+- [x] AC5: Books visible on the floor are the intersection of tenant licence and officer role
+- [x] AC6: Sign-out destroys the session and purges cached port credentials
+- [x] AC7: Edge case — the gate collects no password and authenticates against nothing, and says so on screen
+
+#### Technical Notes
+Deliberately **not** styled as a real vendor's sign-in page. A demonstration that looks like a live Ping or Okta login is a phishing pattern and would mislead a technical buyer about what has been built. The screen names the protocol and states plainly that it is a simulator.
+
+Four personas span the access surface: Senior Credit Assessor (2 books, $75k), Credit Risk Manager (4 books, $2m, log access), Lending Operations (3 books, no lending authority), Compliance (read and audit only).
+
+#### Change History
+- [2026-09-27] Created from REQ-124
+
+---
+
+### STORY-152: Credentialled external calls
+**Status:** Done
+**Priority:** P0
+**PRD Ref:** REQ-126
+**Last Updated:** 2026-09-27
+
+**As a** security reviewer at a prospective lender,
+**I want** to see how Aperture authenticates to each external provider,
+**So that** the integration story survives a security assessment.
+
+#### Acceptance Criteria
+- [x] AC1: Each of the eight ports declares its real mechanism — OAuth2 client-credentials, OAuth2 authorization-code, mTLS, mTLS + SAML, API key + HMAC
+- [x] AC2: No external call is logged without a credential id and an `Authorization` presentation
+- [x] AC3: Token acquisition and token use are separate log events
+- [x] AC4: A credential is reused within its TTL and re-acquired once stale
+- [x] AC5: A CDR call asserts consumer consent, its type and its purpose, before data moves
+- [x] AC6: Edge case — every simulated call is marked `simulated: true` in the log rather than passing as real
+
+#### Technical Notes
+Mechanisms are the ones each provider actually uses; the calls are simulated, the auth pattern is not invented. Activity text is routed to a port by `portFor()`, so a line that names CoreLogic acquires a CoreLogic credential.
+
+#### Change History
+- [2026-09-27] Created from REQ-126
+
+---
+
+### STORY-153: System log, exportable and Splunk-ready
+**Status:** Done
+**Priority:** P1
+**PRD Ref:** REQ-127, REQ-128
+**Last Updated:** 2026-09-27
+
+**As a** lending operations lead,
+**I want** an operational log separate from the case narrative,
+**So that** it can be forwarded to the SIEM the bank already runs.
+
+#### Acceptance Criteria
+- [x] AC1: A System log screen with level, source and free-text filters
+- [x] AC2: Entries are flat JSON with Splunk CIM field names — `action`, `user`, `dest`, `status`, `duration`
+- [x] AC3: Every entry carries `case_ref`, so one search returns everything that happened to one application
+- [x] AC4: Export produces JSON Lines in HTTP Event Collector envelopes, ingestible without transformation
+- [x] AC5: The screen itself requires `log:read`; a refusal is recorded with the missing scope and who was refused
+- [x] AC6: `inputs.conf` / `props.conf` and a worked HEC example are shown in-app and documented
+- [x] AC7: Edge case — the export is validated line by line before forwarding; a malformed file is refused whole
+
+#### Technical Notes
+`AUDIT` and `SECURITY` are separate levels on purpose. `SECURITY` is the identity and credential path a SOC watches; `AUDIT` is the regulatory record a compliance officer watches. Different readers, often different retention.
+
+The demonstrator holds a 5,000-event ring buffer in the browser. `docs/SPLUNK.md` documents the forwarding path and `tools/splunk-forward.js` implements batched HEC delivery. A live Splunk instance has **not** been stood up — Splunk Free has no authentication, which rules it out for anything but synthetic data.
+
+#### Change History
+- [2026-09-27] Created from REQ-127

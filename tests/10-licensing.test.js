@@ -48,7 +48,7 @@ suite('10 · licensing & entitlement', () => {
       setLic(page, [k]);
       eq(page.evalIn('enabled(' + JSON.stringify(k) + ')'), true,
         k + ' must be fully workable as the only licensed line');
-      eq(page.evalIn('roster(' + JSON.stringify(k) + ').length'), k === 'PL' ? 12 : 13,
+      eq(page.evalIn('roster(' + JSON.stringify(k) + ').length'), k === 'PL' ? 13 : 14,
         k + ' must get its complete agent roster when licensed alone');
       page.evalIn('PROD=' + JSON.stringify(k) + '; go("queue");');
       ok(page.$('#sc-queue').classList.contains('on'), k + ' alone must still reach its work queue');
