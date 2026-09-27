@@ -572,3 +572,34 @@ Two OpenAPI 3.1 specifications, both validating clean, plus a prose reference co
 - Getting `execSync` to run the renderer took three attempts on Windows: `shell:true` does not quote arguments and the project path contains spaces; `.cmd` cannot be spawned without a shell. Relative paths for both arguments sidestep both.
 
 ---
+
+## [2026-09-27] - External Assessment Remediated; Two More Sinks Found
+**Type:** Bug
+**Impact:** High
+
+### Context
+An external public-site-only assessment on 27 September 2026 reported three confirmed findings: F01 XSS via the applicant name, F02 an empty second factor accepted, F03 missing browser hardening headers. All three were real defects.
+
+### Decision / Finding
+All three closed, plus **two more of the same class found while fixing them** - the report predicted analogous renderers but could not reach them without a correction flow or `policy:write`:
+- **A01** corrected field values reached the activity feed unescaped.
+- **A02** rule id and expression were injected into HTML attributes, not just content.
+
+Escaping is applied **at the point of render**, not at input. Encoding on the way in corrupts the stored value, survives only until a second entry path appears, and double-encodes on re-render. Only the render site knows the output context.
+
+CSP enforces **hash-based `script-src` with no `unsafe-inline`**, which was only affordable because the console has zero inline `on*=` attributes - every handler is a JS property assignment.
+
+### Rationale
+**Why F01's severity needed restating.** Low is right for the demonstrator, where the attacker is the operator typing into their own form. The same path in the target architecture takes the applicant name from a broker aggregator feed and renders it in an authenticated assessor's session - attacker-controlled input, privileged victim. And once agents produce real output, model output through the same renderer is the LLM01 to XSS chain: a prompt injection in an uploaded payslip becomes script in the assessor's browser. The pattern had to be fixed, not the field.
+
+**Why F02 was the worst of the three despite its Low rating.** The handler logged `mfa.verified status=success` without reading the inputs. A log that asserts a check which did not happen is worse than no log, because it is the artefact an auditor relies on. Fixing it does not create MFA - the code is a constant compared in the browser - it makes the simulation honest.
+
+**Why `connect-src 'self'` stays closed.** Nothing calls out today. Introducing the OpenRouter/Hermes gateway must widen it deliberately; an exfiltration path should require a conscious edit rather than already being open.
+
+### Implications
+- **The regression suite had codified F02.** It clicked through MFA with empty boxes and asserted success, so fixing the code broke the test. A test suite that encodes a vulnerability actively defends it. Worth checking the rest of the suite for the same shape.
+- A retest searching the DOM for the execution marker string will still find it, as escaped text inside the payload. The correct check is whether an `<img>` element exists and whether anything carries an `onerror` attribute.
+- G01-G03 are unchanged. No frontend work closes them, and this remediation must not be presented as a production security pass.
+- The Hermes and OpenRouter inference work was paused mid-investigation for this. `HERMES_HOME=V:\Hermes` is installed with a running gateway; `nvidia/nemotron-3-ultra-550b-a55b:free` confirmed available on OpenRouter at 1M context.
+
+---

@@ -1,0 +1,8 @@
+# Aperture — demonstration deployment. Synthetic data only.
+Contact: mailto:security@aperture.invalid
+Preferred-Languages: en
+Expires: 2027-09-27T00:00:00.000Z
+Policy: https://site-chi-ten-91.vercel.app/
+
+# This host serves a browser demonstrator with simulated identity and
+# simulated external integrations. It holds no real applicant data.

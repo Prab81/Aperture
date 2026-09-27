@@ -48,6 +48,11 @@ suite('11 · authentication & system log', () => {
     page.click(page.$('#g-auth'));
 
     eq(page.evalIn('AUTHSTEP'), 'mfa', 'a correct credential advances to the second factor');
+
+    // The second factor must actually be entered. This test previously clicked
+    // straight through with the boxes empty and asserted success — it had
+    // encoded F02 of the 27 Sep 2026 assessment as expected behaviour.
+    page.evalIn("DEMOOTP.split('').forEach(function(d,i){ $('[data-otp=\"'+i+'\"]').value=d; });");
     page.click(page.$('#g-done'));
 
     eq(page.evalIn('AUTHSTEP'), 'done', 'the flow must complete');

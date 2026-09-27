@@ -4,6 +4,41 @@ All notable changes to this project. Newest first.
 
 ---
 
+## [0.9.0] - 2026-09-27 - Assessment remediation
+
+Closes the three findings of the external assessment of 27 September 2026, plus two more of the same class found while fixing them.
+
+### Fixed - F01 output encoding (Critical pattern, Low instance)
+- **Values reaching `innerHTML` are escaped at the point of render** - 46 call sites: applicant name, occupation, loan purpose, case reference, uploaded filenames, document subtitles, integrity-check descriptions, extracted entity values, correction values, rule fields and the reflected log search box.
+- Escaping at render rather than at input is deliberate: encoding on the way in corrupts the stored value, survives only until a second entry path appears, and double-encodes on re-render.
+- Both halves of the report's acceptance criterion hold - the recorded payload is inert AND `Siobhan O'Brien & Sons`, `Zoe Muller-Nguyen` and `Li Ming` render exactly as entered.
+
+### Fixed - A01 and A02 (found during remediation, not in the report)
+- **A01** - a corrected field value reached the activity feed unescaped. `pushFeed` builds rows with `innerHTML`, so escaping happens at each push site.
+- **A02** - rule id and expression were injected into `title="..."` and `data-*="..."`. Attribute injection, not content injection: a double quote escaped the attribute.
+
+### Fixed - F02 the second factor was never read
+- `verifyOtp()` now compares all six digits. Empty, incomplete and wrong are three distinct logged failure reasons at `SECURITY` level, and **`mfa.verified` is emitted only after a real comparison**. A log that asserts a check which did not happen is worse than no log.
+- Second-factor failures count toward the same three-strike lockout as the password step.
+- **This is not MFA.** Fixing F02 made the simulation honest; it did not create authentication.
+
+### Fixed - F03 browser hardening
+- Enforced CSP with **hash-based `script-src` and no `unsafe-inline`** - affordable because the console has zero inline `on*=` attributes and zero `javascript:` URLs. Hashes are generated at build time and a test asserts every inline block is covered.
+- `frame-ancestors 'none'`, `object-src 'none'`, `base-uri 'none'`, `form-action 'none'`, `default-src 'none'`, plus `X-Frame-Options`, `nosniff`, `Referrer-Policy`, a closed `Permissions-Policy`, COOP and CORP.
+- `connect-src 'self'` is a deliberate tripwire: introducing a model gateway must widen it by hand.
+- `/.well-known/security.txt` added.
+
+### Process finding
+- **The regression suite had codified F02** - it clicked through MFA with empty boxes and asserted success. A test suite that encodes a vulnerability defends it against being fixed. Fixing the code broke the test, which is how it surfaced.
+
+### Verified
+187 tests, 13 suites, all passing. Confirmed on the live deployment: the report's exact payload renders inert with zero `<img>` elements and zero `onerror` attributes, an empty second factor is refused, and all headers are present with zero CSP violations.
+
+### Note
+`docs/SECURITY.md` records the remediation, the accepted residuals and what remains open. **G01-G03 are unchanged and no frontend work closes them.** This is not a production security pass.
+
+---
+
 ## [0.8.0] - 2026-09-27 - The API surface, written down
 
 ### Added - API documentation (STORY-154)

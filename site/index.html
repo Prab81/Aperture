@@ -1131,6 +1131,26 @@ table.d td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;text-alig
   </div>
 </div>
 <script>
+/* ═══════════ HTML ESCAPING ═══════════
+   Every value that reaches innerHTML and did not originate in this file goes
+   through esc() at the point of render — applicant names, occupations, loan
+   purposes, uploaded filenames, extracted entity values.
+
+   Escaping at render rather than at input is deliberate. Escaping on the way
+   in corrupts the stored value (an applicant really named O'Brien is not
+   "O&#39;Brien"), survives only as long as nobody adds a second entry path,
+   and silently double-escapes when a value is re-rendered. The render site is
+   the only place that knows the output context.
+
+   Remediates F01 of the 27 Sep 2026 assessment. In this demonstrator the
+   attacker is the operator typing into their own form, which is why the
+   report rated it Low. In the target architecture the same field arrives from
+   a broker aggregator feed and renders in a credit assessor's authenticated
+   session — attacker-controlled input, privileged victim. The pattern is the
+   defect, not the one field. */
+function esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+  .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+
 /* ═══════════ SYSTEM LOG ═══════════
    One append-only structured log for the whole console. Every entry is a flat
    JSON object with Splunk CIM-compatible field names (action, user, status,
@@ -1201,7 +1221,7 @@ let SESSION=null;        /* {sid,user,role,scopes,books,limit,iat,exp,jti} */
    an authentication system — a real deployment never sees the password at all,
    because the IdP holds it. Lockout after three attempts is modelled because
    failed sign-ins and lockouts are the events a SOC actually watches for. */
-const DEMOPW='Aperture#2026', MAXTRY=3;
+const DEMOPW='Aperture#2026', DEMOOTP='248913', MAXTRY=3;
 let AUTHFAIL=0, AUTHLOCK=false, AUTHERR='';
 let AUTHSTEP='signin';   /* signin → idp → mfa → done */
 let AUTHPICK='p.kaur';
@@ -3052,7 +3072,7 @@ function renderQueue(){
     else btn='<button class="act" disabled>—</button>';
     return '<tr class="qrow'+(c.flash?' new':'')+(c.st==='PROCESSING'?' busy':'')+'">'+
       '<td><span class="st '+s.k+'">'+s.l+'</span></td>'+
-      '<td><div class="who2">'+c.nm+'</div><div class="who3">'+c.occ+' · '+c.purp+'</div><div class="ref">'+c.ref+'</div></td>'+
+      '<td><div class="who2">'+esc(c.nm)+'</div><div class="who3">'+esc(c.occ)+' · '+esc(c.purp)+'</div><div class="ref">'+esc(c.ref)+'</div></td>'+
       '<td class="amt"><b>'+money(c.amt)+'</b><span>'+c.term+' months</span></td>'+
       '<td style="font-size:11.5px;color:var(--ink-2)">'+c.chan+'</td>'+
       '<td class="num" style="font-size:11px;color:var(--ink-3)">'+age(c.arr)+'</td>'+
@@ -3362,7 +3382,7 @@ function realDoc(d){
   }
   return '<div class="realdoc pdfbox">'+
     '<div class="pdfmark">PDF</div>'+
-    '<div class="pdfmeta"><b>'+d.sub+'</b>'+
+    '<div class="pdfmeta"><b>'+esc(d.sub)+'</b>'+
       '<div>'+d.pg+' page'+(pages(d.pg)===1?'':'s')+' · '+(d.mime||'application/pdf')+'</div>'+
       '<div class="pdfnote">This prototype has no PDF renderer and no OCR — both run server-side '+
       'in the platform. Classify the document above, then add its values below; each one is '+
@@ -3407,8 +3427,8 @@ function addField(c,dIdx,label,value,rgn){
   c.corrections.push({ agent:'docint', label:d.type+' · '+label, from:'(not extracted)',
     to:value, kind:'manual', at:$('#clock').textContent, by:'P. Kaur' });
   const r=rt(c);
-  r.feed.push({ kind:'f', who:'P. Kaur · assessor', x:'✎ FIELD ENTERED — <b>'+label+'</b>',
-    s:value+(rgn?' · region marked on the source document':' · no region marked'),
+  r.feed.push({ kind:'f', who:'P. Kaur · assessor', x:'✎ FIELD ENTERED — <b>'+esc(label)+'</b>',
+    s:esc(value)+(rgn?' · region marked on the source document':' · no region marked'),
     sr:'human.field_entered · confidence 1.00, manually sourced' });
 }
 
@@ -3437,7 +3457,7 @@ function renderDocs(c){
      '<div class="r"><span>Origin</span><b>'+B.link.ip+'</b></div>'+
      '<div class="r"><span>Expires</span><b>'+B.link.expires+'</b></div>'+
      '<div class="linkurl">https://apply.aperture.au/u/'+c.ref.slice(-5).toLowerCase()+'k7q2 · single-use, expiring</div></div>'+
-    B.files.map(f=>'<div class="filecard"><div class="fn">'+f.n+'</div>'+
+    B.files.map(f=>'<div class="filecard"><div class="fn">'+esc(f.n)+'</div>'+
       '<div class="fm">'+f.pg+' page'+(f.pg===1?'':'s')+' · '+f.sz+' · received '+f.at+'</div></div>').join('')+
     (B.merged?'<div class="splitnote">⑂ Single file containing '+B.split.length+
       ' distinct documents — split at logical boundaries, every page accounted for</div>':
@@ -3445,7 +3465,7 @@ function renderDocs(c){
     '<div class="dlist">'+B.split.map((x,i)=>'<button class="ditem" data-d="'+i+'" aria-current="'+(i===selDoc)+'">'+
       '<div class="dt">'+x.type+'<span class="cf '+cf(x.conf)+'">'+x.conf.toFixed(2)+'</span>'+
       (x.checks.some(k=>k.r==='fail')?'<span class="cf lo">⚠ integrity</span>':'')+'</div>'+
-      '<div class="ds">'+x.sub+'</div><div class="dp">pages '+x.pg+' · '+x.ent.length+' entities</div></button>').join('')+'</div></div>'+
+      '<div class="ds">'+esc(x.sub)+'</div><div class="dp">pages '+esc(x.pg)+' · '+x.ent.length+' entities</div></button>').join('')+'</div></div>'+
 
    /* ── page ── */
    '<div class="pane"><div class="pane-hd"><span class="lbl">'+d.type+' — source</span>'+
@@ -3464,7 +3484,7 @@ function renderDocs(c){
       (failN?failN+' failed':'all passed')+'</span></div>'+
     '<div class="checks">'+d.checks.map(k=>'<div class="ck '+k.r+'"><span class="ci">'+
       (k.r==='pass'?'✓':k.r==='fail'?'✕':'!')+'</span><div><div class="cn">'+k.n+'</div>'+
-      (k.d?'<div class="cd">'+k.d+'</div>':'')+'</div></div>').join('')+'</div></div>'+
+      (k.d?'<div class="cd">'+esc(k.d)+'</div>':'')+'</div></div>').join('')+'</div></div>'+
 
    /* ── entities ── */
    '<div class="pane"><div class="pane-hd"><span class="lbl">Extracted entities</span>'+
@@ -3477,7 +3497,7 @@ function renderDocs(c){
       return '<div class="ent'+(e.c<.75&&!st?' low':'')+(st?' '+st:'')+'" data-e="'+i+
        '" tabindex="0" role="button" aria-current="'+(selEnt===i)+'">'+
        '<div class="ek">'+e.k+bdg+'</div>'+
-       '<div class="erow"><span class="ev2">'+e.v+'</span>'+
+       '<div class="erow"><span class="ev2">'+esc(e.v)+'</span>'+
        (e.pii?'<span class="piitag">PII</span>':'')+'<span class="cf '+cf(e.c)+'">'+e.c.toFixed(2)+'</span></div>'+
        '<div class="el">'+e.loc+'</div>'+
        (e.corrected!=null?'<div class="was">was <s>'+e.corrected+'</s> · corrected by P. Kaur, original retained</div>':'')+
@@ -3786,17 +3806,18 @@ function ruleRow(r,cls){
   if(editing===id) return ruleForm(r);
   const ed = edits[id];
   const dsc = ed?ed[1]:desc, exp2 = ed?ed[2]:expr, sv2 = ed?ed[3]:sev;
-  return '<div class="rulerow '+cls+(ed?' cand':'')+'"><div class="rid">'+id+'</div>'+
-   '<div><div class="rdesc">'+dsc+(ed?' <span class="badge c">edited</span>':'')+'</div>'+
-   '<div class="rcite">'+src+'</div>'+
-   (warn?'<div class="rcite" style="color:var(--accent);margin-top:3px">⚠ '+warn+'</div>':'')+
-   (ed?'<div class="rcite" style="color:var(--accent);margin-top:3px">was: '+desc+'</div>':'')+'</div>'+
-   '<div class="rexp" title="'+exp2+'">'+exp2+'</div>'+
-   '<div class="rsev sv-'+sv2+'">'+sv2+'</div>'+
+  const idA=esc(id);
+  return '<div class="rulerow '+cls+(ed?' cand':'')+'"><div class="rid">'+esc(id)+'</div>'+
+   '<div><div class="rdesc">'+esc(dsc)+(ed?' <span class="badge c">edited</span>':'')+'</div>'+
+   '<div class="rcite">'+esc(src)+'</div>'+
+   (warn?'<div class="rcite" style="color:var(--accent);margin-top:3px">⚠ '+esc(warn)+'</div>':'')+
+   (ed?'<div class="rcite" style="color:var(--accent);margin-top:3px">was: '+esc(desc)+'</div>':'')+'</div>'+
+   '<div class="rexp" title="'+esc(exp2)+'">'+esc(exp2)+'</div>'+
+   '<div class="rsev sv-'+esc(sv2)+'">'+esc(sv2)+'</div>'+
    '<div>'+(conf!=null?'<div class="cf '+cf(conf)+'" style="display:block;text-align:center;margin-bottom:4px">'+conf.toFixed(2)+'</div>':'')+
-   (cand?'<button class="rbtn'+(accepted.has(id)?' on':'')+'" data-acc="'+id+'">'+(accepted.has(id)?'✓ Accepted':'Activate')+'</button>'
-        :'<button class="rbtn'+(archived.has(id)?'':' on')+'" data-arch="'+id+'">'+(archived.has(id)?'Restore':'Active')+'</button>')+
-   '<button class="rbtn" data-edit="'+id+'" style="margin-top:4px">✎ Edit</button>'+
+   (cand?'<button class="rbtn'+(accepted.has(id)?' on':'')+'" data-acc="'+idA+'">'+(accepted.has(id)?'✓ Accepted':'Activate')+'</button>'
+        :'<button class="rbtn'+(archived.has(id)?'':' on')+'" data-arch="'+idA+'">'+(archived.has(id)?'Restore':'Active')+'</button>')+
+   '<button class="rbtn" data-edit="'+idA+'" style="margin-top:4px">✎ Edit</button>'+
    '</div></div>';
 }
 /* Authoring form. Severity and category are constrained choices rather than free
@@ -4459,7 +4480,7 @@ function renderNew(){
      '<div class="us">PDF · JPG · PNG — your actual files, read locally and never uploaded anywhere</div></div>'+
     draftDocs.map((f,i)=>'<div class="uprow">'+
       (f.img?'<img class="uthumb" src="'+f.img+'" alt="">':'<span class="ui2">PDF</span>')+
-      '<span class="un">'+f.n+'<small>'+f.pg+' page'+(f.pg===1?'':'s')+' · '+f.sz+
+      '<span class="un">'+esc(f.n)+'<small>'+f.pg+' page'+(f.pg===1?'':'s')+' · '+esc(f.sz)+
       (f.w?' · '+f.w+'×'+f.h:'')+'</small></span>'+
       '<button class="ebtn no" data-rm="'+i+'">remove</button></div>').join('')+
     '<div class="note">Or leave this empty and issue an upload link — the applicant submits from their phone '+
@@ -4473,7 +4494,7 @@ function renderNew(){
     if([...$('#f-pu').options].some(o=>o.value===c.purp))$('#f-pu').value=c.purp;
     if([...$('#f-ch').options].some(o=>o.value===c.chan))$('#f-ch').value=c.chan;
     window.__draft=c;
-    $('#simnote').innerHTML='<b style="color:var(--jade)">Simulated</b> — '+c.nm+', '+c.occ+
+    $('#simnote').innerHTML='<b style="color:var(--jade)">Simulated</b> — '+esc(c.nm)+', '+esc(c.occ)+
       '. Archetype and figures randomised; serviceability computed from the generated evidence. '+
       'Press <b>Add to queue</b> to submit it.';
   };
@@ -4521,7 +4542,7 @@ function renderPortal(){
     '<div class="pane-hd"><span class="lbl">Case</span></div>'+
     '<div class="fgrid" style="grid-template-columns:1fr"><div class="fld"><label>Attach documents to</label>'+
      '<select id="p-case">'+avail.map(x=>'<option value="'+x.ref+'"'+(x.ref===portalRef?' selected':'')+'>'+
-       x.nm+' — '+x.ref+' ('+ST[x.st].l+')</option>').join('')+'</select></div></div>'+
+       esc(x.nm)+' — '+esc(x.ref)+' ('+ST[x.st].l+')</option>').join('')+'</select></div></div>'+
     '<div class="shareln"><div class="lbl" style="margin-bottom:5px">Customer link — single use, expires in 7 days</div>'+
      '<div class="sl">https://apply.aperture.au/u/'+c.ref.slice(-5).toLowerCase()+'k7q2</div></div>'+
     '<div class="uprow" style="border-top:1px solid var(--line-soft)"><span class="um" style="flex:1">'+
@@ -4533,11 +4554,11 @@ function renderPortal(){
    '<div class="pane"><div class="pane-hd"><span class="lbl">Upload</span>'+
      '<span class="lbl rt">'+(c.upl?c.upl.length:0)+' uploaded this session</span></div>'+
     '<div class="upl" id="pdrop"><div class="ui">⤒</div>'+
-     '<div class="ul">Drop documents for '+c.nm+', or click to browse</div>'+
+     '<div class="ul">Drop documents for '+esc(c.nm)+', or click to browse</div>'+
      '<div class="us">Your actual files — read in this browser, never sent anywhere</div></div>'+
     (c.upl||[]).map(f=>'<div class="uprow">'+
       (f.img?'<img class="uthumb" src="'+f.img+'" alt="">':'<span class="ui2">PDF</span>')+
-      '<span class="un">'+f.n+'<small>'+f.pg+' page'+(f.pg===1?'':'s')+' · '+f.sz+'</small></span>'+
+      '<span class="un">'+esc(f.n)+'<small>'+f.pg+' page'+(f.pg===1?'':'s')+' · '+esc(f.sz)+'</small></span>'+
       '</div>').join('')+
     '<div class="note">When the bundle satisfies the evidence checklist the case moves to '+
      '<b>Documents received</b> and becomes dispatchable from the queue. Document Intelligence then splits, '+
@@ -4749,8 +4770,8 @@ function confirmEntity(c, dIdx, eIdx){
   c.corrections.push({ agent:'docint', label:d.type+' · '+e.k, from:e.v, to:e.v,
     kind:'confirm', at:$('#clock').textContent, by:'P. Kaur' });
   const r = rt(c);
-  r.feed.push({ kind:'f', who:'P. Kaur · assessor', x:'✓ CONFIRMED — <b>'+e.k+'</b>',
-    s:e.v+' verified against the source region', sr:'human.confirmation · confidence raised to 1.00' });
+  r.feed.push({ kind:'f', who:'P. Kaur · assessor', x:'✓ CONFIRMED — <b>'+esc(e.k)+'</b>',
+    s:esc(e.v)+' verified against the source region', sr:'human.confirmation · confidence raised to 1.00' });
   if(open===c.ref){ renderDocs(c); $('#feed').innerHTML=''; r.feed.forEach((f,i)=>pushFeed(f,i+1)); }
   toast(e.k+' confirmed — extraction accepted at full confidence');
 }
@@ -5336,7 +5357,7 @@ function renderGate(){
     /* The password is collected HERE, on the identity provider's screen, and
        never on Aperture's. That is the architectural point, not a detail. */
     body='<div class="idpbar"><span class="dot"></span><span>'+IDP.issuer+'</span></div>'+
-     (AUTHERR?'<div class="gerr"><b>&#9888;</b><span>'+AUTHERR+'</span></div>':'')+
+     (AUTHERR?'<div class="gerr"><b>&#9888;</b><span>'+esc(AUTHERR)+'</span></div>':'')+
      '<div class="gfield"><label for="g-user">Username</label>'+
        '<input id="g-user" autocomplete="off" spellcheck="false" value="'+
        esc(u.id)+'@contoso-financial.com.au"'+(AUTHLOCK?' disabled':'')+'></div>'+
@@ -5356,9 +5377,11 @@ function renderGate(){
          (MAXTRY-AUTHFAIL===1?'':'s')+' remaining.</b>':'')+'</p>');
   } else if(AUTHSTEP==='mfa'){
     body='<div class="idpbar"><span class="dot"></span><span>Second factor · TOTP</span></div>'+
+     (AUTHERR?'<div class="gerr"><b>&#9888;</b><span>'+esc(AUTHERR)+'</span></div>':'')+
      '<p style="font-size:13px;color:var(--ink-2);margin:0 0 4px">Enter the six-digit code from the '+
-     'authenticator registered to <b>'+u.n+'</b>.</p>'+
-     '<p class="lbl" style="margin:0 0 6px">Demo code — <b style="color:var(--accent)">248 913</b></p>'+
+     'authenticator registered to <b>'+esc(u.n)+'</b>.</p>'+
+     '<p class="lbl" style="margin:0 0 6px">Demo code — <b style="color:var(--accent)">'+
+     DEMOOTP.slice(0,3)+' '+DEMOOTP.slice(3)+'</b></p>'+
      '<div class="otp">'+[0,1,2,3,4,5].map(function(i){
        return '<input inputmode="numeric" maxlength="1" data-otp="'+i+'" aria-label="Digit '+(i+1)+'">';}).join('')+'</div>'+
      '<button class="gbtn" id="g-done">Verify and sign in</button>'+
@@ -5377,7 +5400,7 @@ function renderGate(){
   $$('[data-u]').forEach(function(b){ b.onclick=function(){ AUTHPICK=b.dataset.u;
     slog('INFO','auth','signin.persona_selected',{selected:AUTHPICK}); renderGate(); };});
   var go1=$('#g-go'); if(go1)go1.onclick=function(){
-    AUTHSTEP='idp';
+    AUTHSTEP='idp'; AUTHERR='';
     slog('SECURITY','auth','authorize.request',{idp:IDP.issuer,client_id:IDP.cid,
       flow:'authorization_code',pkce:'S256',scope:'openid profile aperture.origination',
       redirect_uri:'https://aperture.contoso-financial.com.au/auth/callback',subject:AUTHPICK});
@@ -5390,13 +5413,14 @@ function renderGate(){
     AUTHLOCK=false; AUTHFAIL=0; AUTHERR='';
     slog('SECURITY','auth','account.unlocked',{subject:AUTHPICK,reason:'demo_reset'});
     renderGate();};
-  $$('[data-otp]').forEach(function(inp,i){ inp.oninput=function(){
-    if(inp.value){ var nx=$('[data-otp="'+(i+1)+'"]'); if(nx)nx.focus(); }};});
-  var done=$('#g-done'); if(done)done.onclick=function(){
-    slog('SECURITY','auth','mfa.verified',{factor:'totp',subject:AUTHPICK,status:'success'});
-    slog('SECURITY','auth','token.exchange',{idp:IDP.issuer,grant:'authorization_code',
-      subject:AUTHPICK,status:'success'});
-    signIn(AUTHPICK); AUTHSTEP='done'; enterConsole();};
+  $$('[data-otp]').forEach(function(inp,i){
+    inp.oninput=function(){
+      inp.value=(inp.value||'').replace(/[^0-9]/g,'').slice(0,1);
+      if(inp.value){ var nx=$('[data-otp="'+(i+1)+'"]'); if(nx)nx.focus(); }};
+    inp.onkeydown=function(e){
+      if(e.key==='Enter'){ verifyOtp(); return; }
+      if(e.key==='Backspace'&&!inp.value){ var pv=$('[data-otp="'+(i-1)+'"]'); if(pv)pv.focus(); }};});
+  var done=$('#g-done'); if(done)done.onclick=function(){ verifyOtp(); };
 }
 
 /* Verify the demo credential. A wrong password is a logged security event and
@@ -5430,6 +5454,41 @@ function tryAuth(){
   }
   renderGate();
   var p=$('#g-pw'); if(p){ p.classList.add('bad'); p.focus(); }
+}
+
+/* Compare the entered second factor against the demo code. Empty, short or
+   wrong all fail, and each failure is logged as a failure — the UI claims to
+   verify a factor, so it has to actually verify one. Three failures lock the
+   account on the same counter as the password step, because an attacker who
+   has the password and is guessing codes is the case lockout exists for. */
+function verifyOtp(){
+  if(AUTHLOCK)return;
+  var digits=$$('[data-otp]').map(function(i){return (i.value||'').trim();}).join('');
+  if(digits.length!==6||!/^[0-9]{6}$/.test(digits)){
+    AUTHFAIL++;
+    AUTHERR=digits.length?'Enter all six digits.':'Enter the six-digit code to continue.';
+    slog('SECURITY','auth','mfa.failed',{action_result:'failure',factor:'totp',
+      reason:digits.length?'incomplete_code':'no_code_entered',
+      subject:AUTHPICK,idp:IDP.issuer,attempt:AUTHFAIL});
+  } else if(digits!==DEMOOTP){
+    AUTHFAIL++; AUTHERR='That code is not correct.';
+    slog('SECURITY','auth','mfa.failed',{action_result:'failure',factor:'totp',
+      reason:'bad_code',subject:AUTHPICK,idp:IDP.issuer,attempt:AUTHFAIL});
+  } else {
+    AUTHFAIL=0; AUTHERR='';
+    slog('SECURITY','auth','mfa.verified',{factor:'totp',subject:AUTHPICK,status:'success'});
+    slog('SECURITY','auth','token.exchange',{idp:IDP.issuer,grant:'authorization_code',
+      subject:AUTHPICK,status:'success'});
+    signIn(AUTHPICK); AUTHSTEP='done'; enterConsole(); return;
+  }
+  if(AUTHFAIL>=MAXTRY){
+    AUTHLOCK=true; AUTHSTEP='idp';
+    AUTHERR='Account locked after '+MAXTRY+' failed attempts.';
+    slog('SECURITY','auth','account.locked',{action_result:'failure',subject:AUTHPICK,
+      failed_attempts:AUTHFAIL,idp:IDP.issuer,at_step:'mfa'});
+  }
+  renderGate();
+  var i0=$('[data-otp="0"]'); if(i0){i0.focus();}
 }
 
 function enterConsole(){
@@ -5469,10 +5528,6 @@ function renderWho(){
     renderGate(); };
 }
 
-/* Text destined for innerHTML. Config and JSON below are generated here, not
-   user input, but escaping them is the habit that keeps it that way. */
-function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')
-  .replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 /* Generic panel over the drawer DOM, for content that is not a case artefact. */
 function openPanel(title,sub,html){
   $('#dw-t').textContent=title;
@@ -5515,7 +5570,7 @@ function renderLogs(){
    '<select id="lf-src"><option value="">All sources</option>'+
      srcs.map(function(x){return '<option'+(logFilter.source===x?' selected':'')+'>'+x+'</option>';}).join('')+'</select>'+
    '<input id="lf-q" placeholder="search · action, user, dest, case_ref…" value="'+
-     (logFilter.q||'').replace(/"/g,'&quot;')+'">'+
+     esc(logFilter.q||'')+'">'+
    '<button class="btn" id="lf-dl"'+(has('log:export')||has('log:read')?'':' disabled')+
      '>↓ Export JSONL</button>'+
    '<button class="btn" id="lf-hec">Splunk HEC sample</button>'+

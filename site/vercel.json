@@ -7,6 +7,70 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), screen-wake-lock=(), usb=(), xr-spatial-tracking=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; script-src 'sha256-VMixb4zwrbRCR3gi2B7U23wFEK4cxwGDnDwsBAM/yKI=' 'sha256-KQx2zLuOOSKE3NEnOng5KhzilmtebWqXvJeE/2Cpn+c=' 'sha256-bOllVoyBEPvnRptOOt5jiCndedylQ5gtd3gLw4vC5gs=' 'sha256-tfgIwZ5KeyD3WlNP12/NHBUvM/AJ5azWHfTMhN/0clM=' 'sha256-b2XeSn0JL2hQdCcFy/IIkFzot6nn1cN2qBpmcTPNoOM=' 'sha256-2y44o1tcFZ7fqQGaL/2ZSKm0yuZhzNZ8muReyQ3rS7o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; script-src 'sha256-VMixb4zwrbRCR3gi2B7U23wFEK4cxwGDnDwsBAM/yKI=' 'sha256-KQx2zLuOOSKE3NEnOng5KhzilmtebWqXvJeE/2Cpn+c=' 'sha256-bOllVoyBEPvnRptOOt5jiCndedylQ5gtd3gLw4vC5gs=' 'sha256-tfgIwZ5KeyD3WlNP12/NHBUvM/AJ5azWHfTMhN/0clM=' 'sha256-b2XeSn0JL2hQdCcFy/IIkFzot6nn1cN2qBpmcTPNoOM=' 'sha256-2y44o1tcFZ7fqQGaL/2ZSKm0yuZhzNZ8muReyQ3rS7o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/pack.html",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; script-src 'sha256-VMixb4zwrbRCR3gi2B7U23wFEK4cxwGDnDwsBAM/yKI=' 'sha256-KQx2zLuOOSKE3NEnOng5KhzilmtebWqXvJeE/2Cpn+c=' 'sha256-bOllVoyBEPvnRptOOt5jiCndedylQ5gtd3gLw4vC5gs=' 'sha256-tfgIwZ5KeyD3WlNP12/NHBUvM/AJ5azWHfTMhN/0clM=' 'sha256-b2XeSn0JL2hQdCcFy/IIkFzot6nn1cN2qBpmcTPNoOM=' 'sha256-2y44o1tcFZ7fqQGaL/2ZSKm0yuZhzNZ8muReyQ3rS7o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/pack",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; script-src 'sha256-VMixb4zwrbRCR3gi2B7U23wFEK4cxwGDnDwsBAM/yKI=' 'sha256-KQx2zLuOOSKE3NEnOng5KhzilmtebWqXvJeE/2Cpn+c=' 'sha256-bOllVoyBEPvnRptOOt5jiCndedylQ5gtd3gLw4vC5gs=' 'sha256-tfgIwZ5KeyD3WlNP12/NHBUvM/AJ5azWHfTMhN/0clM=' 'sha256-b2XeSn0JL2hQdCcFy/IIkFzot6nn1cN2qBpmcTPNoOM=' 'sha256-2y44o1tcFZ7fqQGaL/2ZSKm0yuZhzNZ8muReyQ3rS7o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"
         }
       ]
     },
