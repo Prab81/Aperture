@@ -4,5 +4,4 @@ site/.vercel/
 packs/*.mp4
 packs/*.m4a
 packs/voice-samples.mp3
-site/*.mp4
 *.log
