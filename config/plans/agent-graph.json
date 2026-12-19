@@ -1,0 +1,248 @@
+{
+  "agents": [
+    {
+      "id": "orch",
+      "name": "Orchestrator",
+      "gridColumn": 1,
+      "gridRow": 1,
+      "modelTier": "DET"
+    },
+    {
+      "id": "intake",
+      "name": "Intake",
+      "gridColumn": 1,
+      "gridRow": 2,
+      "modelTier": "FAST"
+    },
+    {
+      "id": "ident",
+      "name": "Identity & KYC",
+      "gridColumn": 2,
+      "gridRow": 1,
+      "modelTier": "FAST"
+    },
+    {
+      "id": "bureau",
+      "name": "Credit Bureau",
+      "gridColumn": 2,
+      "gridRow": 2,
+      "modelTier": "BAL"
+    },
+    {
+      "id": "docoll",
+      "name": "Document Collection",
+      "gridColumn": 2,
+      "gridRow": 3,
+      "modelTier": "FAST"
+    },
+    {
+      "id": "bank",
+      "name": "Banking & Expense",
+      "gridColumn": 2,
+      "gridRow": 4,
+      "modelTier": "BAL"
+    },
+    {
+      "id": "docint",
+      "name": "Document Intelligence",
+      "gridColumn": 3,
+      "gridRow": 3,
+      "modelTier": "FAST"
+    },
+    {
+      "id": "income",
+      "name": "Income Verification",
+      "gridColumn": 3,
+      "gridRow": 2,
+      "modelTier": "BAL"
+    },
+    {
+      "id": "fraud",
+      "name": "Fraud & Integrity",
+      "gridColumn": 4,
+      "gridRow": 1,
+      "modelTier": "DEEP"
+    },
+    {
+      "id": "serv",
+      "name": "Serviceability & Policy",
+      "gridColumn": 4,
+      "gridRow": 2,
+      "modelTier": "DET"
+    },
+    {
+      "id": "risk",
+      "name": "Risk Scoring",
+      "gridColumn": 4,
+      "gridRow": 3,
+      "modelTier": "DET"
+    },
+    {
+      "id": "memo",
+      "name": "Credit Memo",
+      "gridColumn": 5,
+      "gridRow": 2,
+      "modelTier": "DEEP"
+    },
+    {
+      "id": "human",
+      "name": "Assessor Decision",
+      "gridColumn": 5,
+      "gridRow": 3,
+      "modelTier": "HUMAN"
+    }
+  ],
+  "edges": [
+    [
+      "orch",
+      "intake"
+    ],
+    [
+      "intake",
+      "ident"
+    ],
+    [
+      "intake",
+      "bureau"
+    ],
+    [
+      "intake",
+      "docoll"
+    ],
+    [
+      "intake",
+      "bank"
+    ],
+    [
+      "docoll",
+      "docint"
+    ],
+    [
+      "docint",
+      "income"
+    ],
+    [
+      "bank",
+      "income"
+    ],
+    [
+      "ident",
+      "fraud"
+    ],
+    [
+      "bureau",
+      "fraud"
+    ],
+    [
+      "income",
+      "fraud"
+    ],
+    [
+      "bank",
+      "fraud"
+    ],
+    [
+      "income",
+      "serv"
+    ],
+    [
+      "bank",
+      "serv"
+    ],
+    [
+      "bureau",
+      "serv"
+    ],
+    [
+      "serv",
+      "risk"
+    ],
+    [
+      "fraud",
+      "risk"
+    ],
+    [
+      "risk",
+      "memo"
+    ],
+    [
+      "serv",
+      "memo"
+    ],
+    [
+      "fraud",
+      "memo"
+    ],
+    [
+      "memo",
+      "human"
+    ]
+  ],
+  "dependsOn": {
+    "orch": [],
+    "intake": [
+      "orch"
+    ],
+    "ident": [
+      "intake"
+    ],
+    "bureau": [
+      "intake"
+    ],
+    "docoll": [
+      "intake"
+    ],
+    "bank": [
+      "intake"
+    ],
+    "docint": [
+      "docoll"
+    ],
+    "income": [
+      "docint",
+      "bank"
+    ],
+    "fraud": [
+      "income",
+      "bureau",
+      "ident"
+    ],
+    "serv": [
+      "fraud"
+    ],
+    "risk": [
+      "serv"
+    ],
+    "memo": [
+      "risk"
+    ]
+  },
+  "order": [
+    "orch",
+    "intake",
+    "ident",
+    "bureau",
+    "docoll",
+    "bank",
+    "docint",
+    "income",
+    "fraud",
+    "serv",
+    "risk",
+    "memo"
+  ],
+  "collateralAgent": {
+    "id": "collat",
+    "name": "Collateral & Security",
+    "gridColumn": 3,
+    "gridRow": 1,
+    "modelTier": "BAL"
+  },
+  "phases": [
+    "Phase 1 · Intake",
+    "Phase 2 · Evidence acquisition",
+    "Phase 3 · Extraction",
+    "Phase 4–6 · Adjudication",
+    "Phase 7 · Decision"
+  ]
+}

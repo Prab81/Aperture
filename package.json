@@ -5,6 +5,8 @@
   "description": "Automated regression suite for the Aperture origination console mock",
   "scripts": {
     "test": "node tests/run.js",
+    "sync:config": "node tools/sync-config.js",
+    "build:site": "node tools/sync-config.js --check && node tools/build-site.js",
     "demo:record": "node tools/record-demo.js"
   },
   "devDependencies": {

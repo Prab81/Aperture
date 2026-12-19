@@ -1,0 +1,74 @@
+{
+  "portAuth": {
+    "bureau": {
+      "n": "Equifax AU",
+      "m": "oauth2_client_credentials",
+      "aud": "api.equifax.com.au",
+      "scope": "bureau.enquiry.write bureau.file.read",
+      "ttl": 900
+    },
+    "identity": {
+      "n": "DVS · Attorney-General",
+      "m": "mtls + saml_assertion",
+      "aud": "dvs.gov.au",
+      "scope": "dvs.verify",
+      "ttl": 1800
+    },
+    "aml": {
+      "n": "Dow Jones Risk & Compliance",
+      "m": "oauth2_client_credentials",
+      "aud": "api.dowjones.com",
+      "scope": "riskcenter.screen",
+      "ttl": 3600
+    },
+    "banking": {
+      "n": "CDR · Basiq",
+      "m": "oauth2_authorization_code",
+      "aud": "au-api.basiq.io",
+      "scope": "bank:accounts.basic:read bank:transactions:read",
+      "ttl": 600,
+      "consent": 1
+    },
+    "employer": {
+      "n": "ATO · STP",
+      "m": "mtls",
+      "aud": "api.ato.gov.au",
+      "scope": "stp.employment.read",
+      "ttl": 1800
+    },
+    "valuation": {
+      "n": "CoreLogic AU",
+      "m": "api_key + hmac_sha256",
+      "aud": "api.corelogic.asia",
+      "scope": "avm.read property.read",
+      "ttl": 0
+    },
+    "register": {
+      "n": "PPSR · AFSA",
+      "m": "mtls",
+      "aud": "api.ppsr.gov.au",
+      "scope": "ppsr.search",
+      "ttl": 1200
+    },
+    "nevdis": {
+      "n": "NEVDIS · Austroads",
+      "m": "mtls",
+      "aud": "nevdis.austroads.com.au",
+      "scope": "vehicle.status",
+      "ttl": 1200
+    }
+  },
+  "agentPorts": {
+    "ident": "identity",
+    "bureau": "bureau",
+    "bank": "banking",
+    "income": "employer",
+    "fraud": "aml",
+    "collat": "valuation",
+    "serv": null,
+    "risk": null,
+    "memo": null,
+    "docint": null,
+    "docoll": null
+  }
+}

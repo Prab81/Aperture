@@ -1,0 +1,329 @@
+{
+  "firstNames": [
+    "Alex",
+    "Priya",
+    "Tom",
+    "Zara",
+    "Ravi",
+    "Elena",
+    "Jack",
+    "Mei",
+    "Omar",
+    "Sophie",
+    "Kai",
+    "Rosa",
+    "Declan",
+    "Anika",
+    "Hugo",
+    "Leila",
+    "Finn",
+    "Yuki",
+    "Marco",
+    "Tara",
+    "Noah",
+    "Ines",
+    "Levi",
+    "Amara"
+  ],
+  "lastNames": [
+    "Whitfield",
+    "Nguyen",
+    "Barros",
+    "Kowalski",
+    "Adeyemi",
+    "Lindqvist",
+    "Fairbanks",
+    "Tanaka",
+    "Delgado",
+    "Osei",
+    "Ramirez",
+    "Blackwood",
+    "Haddad",
+    "Petrov",
+    "Ellison",
+    "Moreau",
+    "Sandoval",
+    "Kirby"
+  ],
+  "occupations": [
+    {
+      "occupation": "Registered nurse",
+      "incomeMinK": 86,
+      "incomeMaxK": 108
+    },
+    {
+      "occupation": "Software engineer",
+      "incomeMinK": 110,
+      "incomeMaxK": 165
+    },
+    {
+      "occupation": "Electrician",
+      "incomeMinK": 82,
+      "incomeMaxK": 124
+    },
+    {
+      "occupation": "Primary teacher",
+      "incomeMinK": 78,
+      "incomeMaxK": 98
+    },
+    {
+      "occupation": "Physiotherapist",
+      "incomeMinK": 88,
+      "incomeMaxK": 116
+    },
+    {
+      "occupation": "Warehouse supervisor",
+      "incomeMinK": 68,
+      "incomeMaxK": 88
+    },
+    {
+      "occupation": "Accountant",
+      "incomeMinK": 92,
+      "incomeMaxK": 132
+    },
+    {
+      "occupation": "Chef",
+      "incomeMinK": 62,
+      "incomeMaxK": 84
+    },
+    {
+      "occupation": "Paramedic",
+      "incomeMinK": 90,
+      "incomeMaxK": 112
+    },
+    {
+      "occupation": "Graphic designer",
+      "incomeMinK": 66,
+      "incomeMaxK": 92
+    },
+    {
+      "occupation": "Civil engineer",
+      "incomeMinK": 105,
+      "incomeMaxK": 150
+    },
+    {
+      "occupation": "Retail manager",
+      "incomeMinK": 70,
+      "incomeMaxK": 92
+    },
+    {
+      "occupation": "Dental hygienist",
+      "incomeMinK": 84,
+      "incomeMaxK": 102
+    },
+    {
+      "occupation": "Plumber",
+      "incomeMinK": 88,
+      "incomeMaxK": 132
+    }
+  ],
+  "purposes": {
+    "PL": [
+      "Debt consolidation",
+      "Home renovation",
+      "Medical expenses",
+      "Wedding",
+      "Education",
+      "Travel"
+    ],
+    "AUTO": [
+      "2022 Mazda CX-5 · dealer",
+      "2021 Hyundai Tucson · private sale",
+      "2023 Kia Sportage · dealer",
+      "2020 Subaru Outback · private sale",
+      "2023 Toyota Corolla · dealer"
+    ],
+    "HOME": [
+      "Owner-occupier purchase",
+      "Refinance",
+      "Refinance + cash out",
+      "Investment purchase"
+    ]
+  },
+  "channels": [
+    "Broker · Loanscape",
+    "Broker · AFG",
+    "Broker · Connective",
+    "Direct · Web",
+    "Direct · Mobile",
+    "Partner · HealthPay",
+    "Dealer · Metro Motors"
+  ],
+  "archetypes": [
+    {
+      "archetype": "clean",
+      "weight": 20
+    },
+    {
+      "archetype": "undisclosed",
+      "weight": 14
+    },
+    {
+      "archetype": "weak_income",
+      "weight": 14
+    },
+    {
+      "archetype": "poor_credit",
+      "weight": 14
+    },
+    {
+      "archetype": "conduct",
+      "weight": 11
+    },
+    {
+      "archetype": "hardship",
+      "weight": 10
+    },
+    {
+      "archetype": "fraud",
+      "weight": 9
+    },
+    {
+      "archetype": "knockout",
+      "weight": 8
+    }
+  ],
+  "employers": {
+    "Registered nurse": [
+      "%s Health District",
+      "St Cecilia Private Hospital",
+      "Northern Health"
+    ],
+    "Software engineer": [
+      "Kestrel Systems Pty Ltd",
+      "Bluewren Technology",
+      "Arclight Software"
+    ],
+    "Electrician": [
+      "Harbrook Electrical Pty Ltd",
+      "Voltway Services",
+      "Meridian Trades Group"
+    ],
+    "Primary teacher": [
+      "%s Department of Education",
+      "Sacred Heart College",
+      "Waratah Grammar"
+    ],
+    "Physiotherapist": [
+      "Movement Health Group",
+      "%s Health District",
+      "Peak Physio Pty Ltd"
+    ],
+    "Warehouse supervisor": [
+      "Calder Logistics Pty Ltd",
+      "Southbound Freight",
+      "Depot 9 Distribution"
+    ],
+    "Accountant": [
+      "Ainsworth Partners",
+      "Ledgerline Advisory",
+      "Pike & Marchetti"
+    ],
+    "Chef": [
+      "The Copper Vine",
+      "Marrick Hospitality Group",
+      "Saltbush Dining"
+    ],
+    "Paramedic": [
+      "%s Ambulance Service",
+      "MedTransit Australia"
+    ],
+    "Graphic designer": [
+      "Foundry Nine Studio",
+      "Loop & Ledger",
+      "Northlight Creative"
+    ],
+    "Civil engineer": [
+      "Trellis Infrastructure",
+      "Cardno Vale Engineering",
+      "Bastion Civil"
+    ],
+    "Retail manager": [
+      "Harborough Retail Group",
+      "Kirriemuir Stores",
+      "Vantage Retail"
+    ],
+    "Dental hygienist": [
+      "Bright Lane Dental",
+      "%s Dental Partners"
+    ],
+    "Plumber": [
+      "Rundle Plumbing Pty Ltd",
+      "Waterline Services",
+      "Fairhaven Trades"
+    ]
+  },
+  "banks": [
+    [
+      "Commonwealth Bank of Australia",
+      "062",
+      "Smart Access"
+    ],
+    [
+      "National Australia Bank",
+      "082",
+      "Classic Banking"
+    ],
+    [
+      "Westpac Banking Corporation",
+      "032",
+      "Choice"
+    ],
+    [
+      "Australia and New Zealand Banking Group",
+      "013",
+      "Access Advantage"
+    ],
+    [
+      "ING Bank (Australia)",
+      "923",
+      "Orange Everyday"
+    ],
+    [
+      "Bendigo Bank",
+      "633",
+      "Everyday Account"
+    ]
+  ],
+  "states": [
+    [
+      "NSW",
+      "Sydney",
+      "2000"
+    ],
+    [
+      "VIC",
+      "Melbourne",
+      "3000"
+    ],
+    [
+      "QLD",
+      "Brisbane",
+      "4000"
+    ],
+    [
+      "SA",
+      "Adelaide",
+      "5000"
+    ],
+    [
+      "WA",
+      "Perth",
+      "6000"
+    ]
+  ],
+  "streets": [
+    "Marsden St",
+    "Chapel St",
+    "Vulture St",
+    "Prospect Rd",
+    "Sydney Rd",
+    "Hawkesbury Rd",
+    "Tyrrell St",
+    "Elm St",
+    "Dover St",
+    "Rundle St",
+    "Glebe Point Rd",
+    "Beaufort St"
+  ]
+}

@@ -35,7 +35,15 @@ ${strip(fragment)}
 `;
 
 const copy = (from, to) => {
-  fs.copyFileSync(path.join(ROOT, from), path.join(SITE, to));
+  // Large media is kept out of Git (.gitignore). On a fresh clone the source
+  // is absent; keep whatever copy site/ already has rather than failing.
+  if (!fs.existsSync(path.join(ROOT, from))) {
+    const kept = fs.existsSync(path.join(SITE, to));
+    console.warn(`  ! ${from} not found — ${kept ? 'keeping the existing site/' + to : 'site/' + to + ' will be missing'}`);
+    if (!kept) return 'missing';
+  } else {
+    fs.copyFileSync(path.join(ROOT, from), path.join(SITE, to));
+  }
   return (fs.statSync(path.join(SITE, to)).size / 1024).toFixed(0) + ' KB';
 };
 

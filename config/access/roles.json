@@ -1,0 +1,66 @@
+{
+  "roles": {
+    "assessor": {
+      "n": "Credit Assessor",
+      "limit": 50000,
+      "scopes": [
+        "queue:read",
+        "case:process",
+        "doc:read",
+        "decision:recommend"
+      ]
+    },
+    "senior": {
+      "n": "Senior Credit Assessor",
+      "limit": 75000,
+      "scopes": [
+        "queue:read",
+        "case:process",
+        "doc:read",
+        "doc:reveal_pii",
+        "decision:recommend",
+        "decision:approve",
+        "finding:correct"
+      ]
+    },
+    "manager": {
+      "n": "Credit Risk Manager",
+      "limit": 2000000,
+      "scopes": [
+        "queue:read",
+        "case:process",
+        "doc:read",
+        "doc:reveal_pii",
+        "decision:recommend",
+        "decision:approve",
+        "decision:override",
+        "policy:read",
+        "policy:write",
+        "finding:correct",
+        "log:read"
+      ]
+    },
+    "ops": {
+      "n": "Lending Operations",
+      "limit": 0,
+      "scopes": [
+        "queue:read",
+        "portal:write",
+        "application:create",
+        "log:read"
+      ]
+    },
+    "compliance": {
+      "n": "Compliance & Risk",
+      "limit": 0,
+      "scopes": [
+        "queue:read",
+        "doc:read",
+        "audit:read",
+        "policy:read",
+        "log:read",
+        "log:export"
+      ]
+    }
+  }
+}

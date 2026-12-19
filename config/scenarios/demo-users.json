@@ -1,0 +1,61 @@
+{
+  "users": [
+    {
+      "id": "p.kaur",
+      "n": "Priya Kaur",
+      "role": "senior",
+      "books": [
+        "PL",
+        "AUTO"
+      ],
+      "av": "PK",
+      "dept": "Consumer Credit · Sydney"
+    },
+    {
+      "id": "d.osei",
+      "n": "Daniel Osei",
+      "role": "manager",
+      "books": [
+        "PL",
+        "AUTO",
+        "HOME",
+        "SME"
+      ],
+      "av": "DO",
+      "dept": "Credit Risk · Sydney"
+    },
+    {
+      "id": "a.lim",
+      "n": "Angela Lim",
+      "role": "ops",
+      "books": [
+        "PL",
+        "AUTO",
+        "HOME"
+      ],
+      "av": "AL",
+      "dept": "Lending Operations · Melbourne"
+    },
+    {
+      "id": "m.chen",
+      "n": "Marcus Chen",
+      "role": "compliance",
+      "books": [
+        "PL",
+        "AUTO",
+        "HOME",
+        "SME"
+      ],
+      "av": "MC",
+      "dept": "Compliance & Risk · Sydney"
+    }
+  ],
+  "identityProvider": {
+    "n": "Contoso Financial SSO",
+    "proto": "OpenID Connect 1.0",
+    "issuer": "https://sso.contoso-financial.com.au",
+    "flow": "authorization_code + PKCE",
+    "cid": "aperture-origination-prod",
+    "note": "IdP-agnostic. The same flow runs against Ping, Entra ID, Okta or ForgeRock — Aperture holds no passwords and no directory of its own."
+  }
+}

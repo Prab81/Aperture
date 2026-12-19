@@ -1,0 +1,2979 @@
+{
+  "cases": [
+    {
+      "ref": "AP-2026-04871",
+      "nm": "David Okonkwo",
+      "age": 41,
+      "occ": "Secondary teacher · 11 yrs",
+      "amt": 30000,
+      "term": 60,
+      "purp": "Debt consolidation",
+      "chan": "Broker · Loanscape",
+      "arr": 74,
+      "st": "READY",
+      "sla": [
+        6,
+        48
+      ],
+      "docn": "5 docs · 14 pg",
+      "bundle": "B1",
+      "ag": {
+        "intake": [
+          [
+            "a",
+            "Parsing application AP-2026-04871"
+          ],
+          [
+            "f",
+            "Application structurally valid",
+            "$30,000 · 60 months · Personal Loan Unsecured",
+            "schema:application@2.1"
+          ],
+          [
+            "a",
+            "Deriving evidence checklist — PAYG salaried"
+          ],
+          [
+            "f",
+            "7 evidence items required",
+            "All satisfied from the submitted bundle",
+            "product:PL-UNSEC-AU"
+          ],
+          [
+            "f",
+            "TMD consistent",
+            "Purpose and income band within target market",
+            "tmd:PL-UNSEC-AU@3"
+          ]
+        ],
+        "ident": [
+          [
+            "a",
+            "Submitting documents to DVS"
+          ],
+          [
+            "f",
+            "DVS match 3 / 3 fields",
+            "Name ✓ · DOB ✓ · Residential address ✓",
+            "dvs:resp.match_matrix"
+          ],
+          [
+            "a",
+            "Screening PEP / sanctions / adverse media"
+          ],
+          [
+            "f",
+            "No screening hits",
+            "0 candidates above 0.70 threshold",
+            "screening:resp.candidates"
+          ],
+          [
+            "f",
+            "KYC risk rating: LOW",
+            "Domestic PAYG · verified address · no adverse media",
+            "kyc:rating"
+          ]
+        ],
+        "bureau": [
+          [
+            "a",
+            "Recording permissible purpose — s21 Privacy Act"
+          ],
+          [
+            "a",
+            "Requesting comprehensive credit file — Equifax AU"
+          ],
+          [
+            "f",
+            "Credit score 704 · file age 14 yrs",
+            "Comprehensive file, 4 active accounts",
+            "bureau:score"
+          ],
+          [
+            "a",
+            "Parsing RHI 24-month grids across 4 accounts"
+          ],
+          [
+            "f",
+            "RHI clean — 0 late across 24 months",
+            "No delinquency, no hardship flags",
+            "bureau:rhi[0..3]"
+          ],
+          [
+            "a",
+            "Reconciling bureau liabilities against declared"
+          ],
+          [
+            "c",
+            "Undisclosed personal loan",
+            "$15,000 @ $420/mo opened 8 months ago — not declared",
+            "bureau:accounts[2]"
+          ],
+          [
+            "f",
+            "No defaults, judgments or bankruptcies",
+            "Adverse register clean",
+            "bureau:adverse[]"
+          ]
+        ],
+        "docoll": [
+          [
+            "a",
+            "Verifying bundle completeness against checklist"
+          ],
+          [
+            "f",
+            "All 7 evidence items satisfied",
+            "Received 24 Jul 14:22 via upload link",
+            "portal:batch_0042"
+          ]
+        ],
+        "bank": [
+          [
+            "a",
+            "Establishing CDR consent · CD-88214"
+          ],
+          [
+            "f",
+            "12 months retrieved · 2 accounts",
+            "1,847 transactions ingested",
+            "cdr:accounts[0..1]"
+          ],
+          [
+            "a",
+            "Categorising into expense taxonomy"
+          ],
+          [
+            "f",
+            "Living expenses $3,180 / mo",
+            "Derived from 90d categorised actuals",
+            "cdr:txn.categorised"
+          ],
+          [
+            "f",
+            "HEM $2,940 — assessed at higher: $3,180",
+            "Rule EXP-001 · ASIC RG 209.94",
+            "hem:2p_NSW_b4"
+          ],
+          [
+            "a",
+            "Detecting recurring commitments"
+          ],
+          [
+            "f",
+            "Recurring $420/mo debit — unmatched",
+            "Independently corroborates the bureau finding",
+            "cdr:txn.recurring[3]"
+          ],
+          [
+            "f",
+            "Conduct clean",
+            "0 dishonours · 0 gambling · 0 BNPL · 0 overdrawn days",
+            "cdr:conduct"
+          ]
+        ],
+        "docint": [
+          [
+            "a",
+            "Splitting merged scan — SCAN_20260724_0042.pdf, 14 pages"
+          ],
+          [
+            "f",
+            "5 documents detected in 1 file",
+            "2× payslip · bank statement · licence · NOA",
+            "docint:split"
+          ],
+          [
+            "a",
+            "Classifying and extracting per document type"
+          ],
+          [
+            "f",
+            "38 entities extracted · mean confidence 0.94",
+            "2 fields below threshold, flagged for review",
+            "docint:extract"
+          ],
+          [
+            "a",
+            "Redacting PII before any non-local inference"
+          ],
+          [
+            "f",
+            "9 PII fields masked",
+            "TFN, licence no., account numbers, DOB",
+            "docint:redaction"
+          ],
+          [
+            "f",
+            "Document integrity: PASS",
+            "Fonts consistent · YTD arithmetic foots · no alteration signals",
+            "docint:integrity"
+          ]
+        ],
+        "income": [
+          [
+            "a",
+            "Reconciling payslip YTD vs salary credits vs declared"
+          ],
+          [
+            "f",
+            "Variance 1.2% — within threshold",
+            "Payslip $91,000 · credits $90,940 · declared $91,000",
+            "income:reconciliation"
+          ],
+          [
+            "f",
+            "Base $91,000 · no variable component",
+            "No overtime or commission shading applicable",
+            "income:components"
+          ],
+          [
+            "f",
+            "Assessable monthly income $5,842 net",
+            "After PAYG withholding, verified",
+            "income:assessable"
+          ],
+          [
+            "f",
+            "Income stability: HIGH",
+            "Public sector · 11 years · regular fortnightly",
+            "income:stability"
+          ]
+        ],
+        "fraud": [
+          [
+            "a",
+            "Building cross-consistency matrix — 34 evidence items"
+          ],
+          [
+            "a",
+            "Cross-examining income vs banking vs bureau"
+          ],
+          [
+            "f",
+            "Undisclosed loan corroborated by 2 independent sources",
+            "Bureau record and CDR debit agree on amount and date",
+            "fraud:corroboration"
+          ],
+          [
+            "a",
+            "Adjudicating omission versus concealment"
+          ],
+          [
+            "f",
+            "Pattern consistent with omission — not fraud",
+            "No tamper signals, no velocity anomaly, identity clean",
+            "fraud:adjudication"
+          ],
+          [
+            "x",
+            "Materiality flag raised",
+            "Declared liabilities incomplete → condition precedent required",
+            "fraud:materiality"
+          ],
+          [
+            "f",
+            "Fraud score 0.08 — LOW",
+            "No dissent raised against peer findings",
+            "fraud:score"
+          ]
+        ],
+        "serv": [
+          [
+            "a",
+            "Policy pack pinned au_unsecured_pl@2.3.0"
+          ],
+          [
+            "a",
+            "Assessment rate 11.49% + 2.50% buffer = 13.99%"
+          ],
+          [
+            "f",
+            "Commitments recalculated on actual",
+            "Includes undisclosed $420/mo and card notional",
+            "serv:commitments"
+          ],
+          [
+            "f",
+            "NSR 1.31 — minimum 1.10 ✓",
+            "Net surplus ratio at assessment rate",
+            "rule:SRV-001"
+          ],
+          [
+            "f",
+            "UMI $1,124 / mo — minimum $400 ✓",
+            "Uncommitted monthly income",
+            "rule:SRV-002"
+          ],
+          [
+            "f",
+            "32 pass · 0 fail · 2 near-miss",
+            "Near-miss: BUR-004, CDT-002",
+            "policy:evaluation"
+          ]
+        ],
+        "risk": [
+          [
+            "a",
+            "Scoring against scorecard v4.1"
+          ],
+          [
+            "f",
+            "PD 2.9% · Risk grade B+",
+            "Attribution: tenure +, RHI +, undisclosed debt −",
+            "risk:scorecard@4.1"
+          ],
+          [
+            "f",
+            "Pricing tier 3 — 11.49% p.a.",
+            "Comparison rate 12.14%",
+            "ratecard:PL-UNSEC@7"
+          ]
+        ],
+        "memo": [
+          [
+            "a",
+            "Synthesising 47 findings from 10 agents"
+          ],
+          [
+            "f",
+            "Recommendation: APPROVE WITH CONDITIONS",
+            "Conditional on consolidation retiring the undisclosed facility",
+            "memo:recommendation"
+          ],
+          [
+            "f",
+            "Case confidence 0.87",
+            "Reduced from 0.94 by one open conflict",
+            "memo:confidence"
+          ],
+          [
+            "a",
+            "Generating written assessment — NCCP s132"
+          ],
+          [
+            "f",
+            "Statutory artefacts generated",
+            "Written assessment · credit guide · proposal disclosure",
+            "compliance:artefacts"
+          ]
+        ]
+      },
+      "out": {
+        "v": "APPROVE WITH CONDITIONS",
+        "k": "r-c",
+        "conf": 87,
+        "saved": 41,
+        "end": "APPROVAL",
+        "lede": "Serviceable on verified income once the undisclosed facility is included. Recommendation is conditional on the consolidation actually retiring that facility — without that condition the applicant carries both debts and the net position worsens.",
+        "serv": [
+          [
+            "Assessable income (net monthly)",
+            "$5,842"
+          ],
+          [
+            "Assessed living expenses",
+            "−$3,180"
+          ],
+          [
+            "Commitments — declared",
+            "−$312"
+          ],
+          [
+            "Commitments — undisclosed",
+            "−$420"
+          ],
+          [
+            "Credit card notional @ 3.8%",
+            "−$228"
+          ],
+          [
+            "Proposed repayment @ 13.99%",
+            "−$578"
+          ],
+          [
+            "Uncommitted monthly income",
+            "$1,124"
+          ]
+        ],
+        "ratios": [
+          [
+            "NSR",
+            "1.31",
+            "min 1.10",
+            1
+          ],
+          [
+            "UMI",
+            "$1,124",
+            "min $400",
+            1
+          ],
+          [
+            "DTI",
+            "3.8",
+            "max 6.0",
+            1
+          ],
+          [
+            "LTI",
+            "0.33",
+            "max 0.60",
+            1
+          ]
+        ],
+        "rules": [
+          [
+            "SRV-001",
+            "Net Surplus Ratio ≥ 1.10",
+            "1.31",
+            "ok",
+            "NCCP s131(2)(a)"
+          ],
+          [
+            "SRV-002",
+            "Uncommitted monthly income ≥ $400",
+            "$1,124",
+            "ok",
+            "NCCP s131(2)(a)"
+          ],
+          [
+            "EXP-001",
+            "Expenses = higher of declared and HEM",
+            "$3,180",
+            "ok",
+            "ASIC RG 209.94"
+          ],
+          [
+            "BUR-004",
+            "No unpaid default > $500 in 24 months",
+            "0 defaults",
+            "near",
+            "Credit policy"
+          ],
+          [
+            "CDT-002",
+            "≤ 5 credit enquiries in 6 months",
+            "4 enquiries",
+            "near",
+            "Credit policy"
+          ],
+          [
+            "CND-003",
+            "Gambling ≤ 5% of net income (90d)",
+            "0.0%",
+            "ok",
+            "ASIC RG 209"
+          ]
+        ],
+        "cflicts": [
+          [
+            "Undisclosed personal loan",
+            "Bureau shows $15,000 at $420/mo opened 8 months ago; the applicant declared only one card and one loan. Corroborated independently by a recurring CDR debit of the same amount on the same day of month.",
+            "high",
+            "Adjudicated as omission, not concealment — resolved into a condition precedent."
+          ]
+        ],
+        "str": [
+          "11 years continuous public-sector tenure — income stability rated HIGH",
+          "Repayment history clean across all four bureau accounts for 24 months",
+          "No dishonours, gambling, BNPL or overdrawn days across 12 months of data",
+          "Income reconciles within 1.2% across payslip, bank credits and declaration"
+        ],
+        "weak": [
+          "A $15,000 facility at $420/mo was not disclosed on the application",
+          "Two policy rules pass within the near-miss margin",
+          "Consolidation benefit depends on the undisclosed facility being retired"
+        ],
+        "mit": [
+          "Corroborated by two independent sources — no evidence of concealment",
+          "Serviceability tested and passed on total actual commitments",
+          "Condition precedent removes the double-servicing risk"
+        ],
+        "cond": [
+          "Direct payout of the undisclosed $15,000 facility from loan proceeds — funds not released to the applicant",
+          "Written confirmation of all outstanding liabilities prior to settlement",
+          "Payout figure obtained and verified within 5 business days of settlement"
+        ]
+      }
+    },
+    {
+      "ref": "AP-2026-04903",
+      "nm": "Sarah Mitchell",
+      "age": 34,
+      "occ": "Registered nurse · 6 yrs",
+      "amt": 25000,
+      "term": 60,
+      "purp": "Home renovation",
+      "chan": "Direct · Web",
+      "arr": 52,
+      "st": "READY",
+      "sla": [
+        4,
+        48
+      ],
+      "docn": "4 docs · 9 pg",
+      "bundle": "B2",
+      "ag": {
+        "intake": [
+          [
+            "a",
+            "Parsing application AP-2026-04903"
+          ],
+          [
+            "f",
+            "Application structurally valid",
+            "$25,000 · 60 months",
+            "schema:application@2.1"
+          ],
+          [
+            "f",
+            "5 evidence items required",
+            "PAYG salaried, single applicant",
+            "product:PL-UNSEC-AU"
+          ]
+        ],
+        "ident": [
+          [
+            "a",
+            "Submitting documents to DVS"
+          ],
+          [
+            "f",
+            "DVS match 3 / 3 fields",
+            "All identity data points verified",
+            "dvs:resp.match_matrix"
+          ],
+          [
+            "f",
+            "KYC risk rating: LOW",
+            "No screening hits",
+            "kyc:rating"
+          ]
+        ],
+        "bureau": [
+          [
+            "a",
+            "Requesting comprehensive credit file — Equifax AU"
+          ],
+          [
+            "f",
+            "Credit score 782 · file age 12 yrs",
+            "No adverse register entries",
+            "bureau:score"
+          ],
+          [
+            "f",
+            "RHI clean — 0 late across 24 months",
+            "3 accounts, all current",
+            "bureau:rhi[0..2]"
+          ],
+          [
+            "f",
+            "Declared liabilities reconcile exactly",
+            "1 card $8,000 limit — matches declaration",
+            "bureau:reconciliation"
+          ]
+        ],
+        "docoll": [
+          [
+            "a",
+            "Verifying bundle completeness"
+          ],
+          [
+            "f",
+            "All 5 items satisfied in 41 minutes",
+            "Fastest turnaround this week",
+            "portal:batch_0038"
+          ]
+        ],
+        "bank": [
+          [
+            "a",
+            "Establishing CDR consent · CD-88301"
+          ],
+          [
+            "f",
+            "12 months retrieved · 1 account",
+            "1,204 transactions ingested",
+            "cdr:accounts[0]"
+          ],
+          [
+            "f",
+            "Living expenses $2,610 / mo",
+            "Within 8% of HEM $2,480 — declaration realistic",
+            "cdr:txn.categorised"
+          ],
+          [
+            "f",
+            "Conduct clean",
+            "0 dishonours · 0 gambling · 0 BNPL",
+            "cdr:conduct"
+          ]
+        ],
+        "docint": [
+          [
+            "a",
+            "Classifying 4 separate uploads"
+          ],
+          [
+            "f",
+            "4 documents · mean classification 0.98",
+            "2× payslip · statement · licence",
+            "docint:classify"
+          ],
+          [
+            "f",
+            "24 entities extracted · mean confidence 0.96",
+            "0 fields below threshold",
+            "docint:extract"
+          ],
+          [
+            "f",
+            "Document integrity: PASS",
+            "No tamper signals across any artefact",
+            "docint:integrity"
+          ]
+        ],
+        "income": [
+          [
+            "a",
+            "Reconciling across three independent sources"
+          ],
+          [
+            "f",
+            "Variance 0.4% — within threshold",
+            "Payslip $98,400 · credits $98,010 · declared $98,400",
+            "income:reconciliation"
+          ],
+          [
+            "f",
+            "Assessable monthly income $6,290 net",
+            "6 years tenure, public hospital",
+            "income:assessable"
+          ],
+          [
+            "f",
+            "Income stability: HIGH",
+            "Regular fortnightly, no variable component",
+            "income:stability"
+          ]
+        ],
+        "fraud": [
+          [
+            "a",
+            "Cross-examining 26 evidence items"
+          ],
+          [
+            "f",
+            "No inconsistencies detected",
+            "Reporting a null result explicitly",
+            "fraud:matrix"
+          ],
+          [
+            "f",
+            "Fraud score 0.02 — LOW",
+            "No dissent raised",
+            "fraud:score"
+          ]
+        ],
+        "serv": [
+          [
+            "a",
+            "Assessment rate 9.99% + 2.50% buffer = 12.49%"
+          ],
+          [
+            "f",
+            "NSR 1.68 — minimum 1.10 ✓",
+            "Comfortable surplus",
+            "rule:SRV-001"
+          ],
+          [
+            "f",
+            "UMI $2,140 / mo — minimum $400 ✓",
+            "",
+            "rule:SRV-002"
+          ],
+          [
+            "f",
+            "34 pass · 0 fail · 0 near-miss",
+            "Clean policy sweep",
+            "policy:evaluation"
+          ]
+        ],
+        "risk": [
+          [
+            "a",
+            "Scoring against scorecard v4.1"
+          ],
+          [
+            "f",
+            "PD 1.1% · Risk grade A",
+            "Attribution: score +, tenure +, conduct +",
+            "risk:scorecard@4.1"
+          ],
+          [
+            "f",
+            "Pricing tier 1 — 9.99% p.a.",
+            "Comparison rate 10.51%",
+            "ratecard:PL-UNSEC@7"
+          ]
+        ],
+        "memo": [
+          [
+            "a",
+            "Synthesising 38 findings from 10 agents"
+          ],
+          [
+            "f",
+            "Recommendation: APPROVE",
+            "No conditions precedent required",
+            "memo:recommendation"
+          ],
+          [
+            "f",
+            "Case confidence 0.94",
+            "Meets every straight-through processing gate",
+            "memo:confidence"
+          ],
+          [
+            "f",
+            "Statutory artefacts generated",
+            "Written assessment · credit guide · proposal",
+            "compliance:artefacts"
+          ]
+        ]
+      },
+      "out": {
+        "v": "APPROVE",
+        "k": "r-a",
+        "conf": 94,
+        "saved": 38,
+        "end": "APPROVAL",
+        "lede": "Clean across every dimension. Income reconciles within 0.4%, the bureau file is unblemished, conduct is clean, and every policy rule passes outside the near-miss margin. Eligible for straight-through processing if delegation is enabled.",
+        "serv": [
+          [
+            "Assessable income (net monthly)",
+            "$6,290"
+          ],
+          [
+            "Assessed living expenses",
+            "−$2,610"
+          ],
+          [
+            "Credit card notional @ 3.8%",
+            "−$304"
+          ],
+          [
+            "Proposed repayment @ 12.49%",
+            "−$472"
+          ],
+          [
+            "Uncommitted monthly income",
+            "$2,140"
+          ]
+        ],
+        "ratios": [
+          [
+            "NSR",
+            "1.68",
+            "min 1.10",
+            1
+          ],
+          [
+            "UMI",
+            "$2,140",
+            "min $400",
+            1
+          ],
+          [
+            "DTI",
+            "1.9",
+            "max 6.0",
+            1
+          ],
+          [
+            "LTI",
+            "0.25",
+            "max 0.60",
+            1
+          ]
+        ],
+        "rules": [
+          [
+            "SRV-001",
+            "Net Surplus Ratio ≥ 1.10",
+            "1.68",
+            "ok",
+            "NCCP s131(2)(a)"
+          ],
+          [
+            "SRV-002",
+            "Uncommitted monthly income ≥ $400",
+            "$2,140",
+            "ok",
+            "NCCP s131(2)(a)"
+          ],
+          [
+            "EXP-001",
+            "Expenses = higher of declared and HEM",
+            "$2,610",
+            "ok",
+            "ASIC RG 209.94"
+          ],
+          [
+            "BUR-004",
+            "No unpaid default > $500 in 24 months",
+            "0 defaults",
+            "ok",
+            "Credit policy"
+          ],
+          [
+            "CDT-002",
+            "≤ 5 credit enquiries in 6 months",
+            "1 enquiry",
+            "ok",
+            "Credit policy"
+          ]
+        ],
+        "cflicts": [],
+        "str": [
+          "Credit score 782 with a 12-year file and no adverse entries",
+          "Declared liabilities reconcile exactly to the bureau record",
+          "Living expenses within 8% of HEM — the declaration is realistic",
+          "Both outstanding documents supplied within 41 minutes of request"
+        ],
+        "weak": [
+          "Single income household — no secondary earner buffer"
+        ],
+        "mit": [
+          "Public-sector employment with low retrenchment exposure",
+          "Uncommitted monthly income of $2,140 absorbs a 340bp rate movement"
+        ],
+        "cond": []
+      }
+    },
+    {
+      "ref": "AP-2026-04888",
+      "nm": "\"James Turner\"",
+      "age": 33,
+      "occ": "Freight operations · declared",
+      "amt": 35000,
+      "term": 60,
+      "purp": "Vehicle purchase",
+      "chan": "Broker · Unlisted",
+      "arr": 96,
+      "st": "READY",
+      "sla": [
+        9,
+        48
+      ],
+      "docn": "4 docs · 11 pg",
+      "bundle": "B3",
+      "ag": {
+        "intake": [
+          [
+            "a",
+            "Parsing application AP-2026-04888"
+          ],
+          [
+            "f",
+            "Application structurally valid",
+            "$35,000 · 60 months",
+            "schema:application@2.1"
+          ],
+          [
+            "f",
+            "7 evidence items required",
+            "",
+            "product:PL-UNSEC-AU"
+          ]
+        ],
+        "ident": [
+          [
+            "a",
+            "Submitting documents to DVS"
+          ],
+          [
+            "f",
+            "DVS match 3 / 3 fields",
+            "Documents individually valid",
+            "dvs:resp.match_matrix"
+          ],
+          [
+            "c",
+            "Residential address only 3 weeks old",
+            "Address change post-dates all supporting evidence",
+            "ident:address_recency"
+          ],
+          [
+            "f",
+            "KYC risk rating: MEDIUM",
+            "Address recency drives the elevation",
+            "kyc:rating"
+          ]
+        ],
+        "bureau": [
+          [
+            "a",
+            "Requesting comprehensive credit file — Equifax AU"
+          ],
+          [
+            "f",
+            "Credit score 668 · file age 4 yrs",
+            "Thin-to-moderate file",
+            "bureau:score"
+          ],
+          [
+            "c",
+            "2 credit enquiries in the last 10 days",
+            "Both personal loans, neither disclosed",
+            "bureau:enquiries"
+          ]
+        ],
+        "docoll": [
+          [
+            "a",
+            "Verifying bundle completeness"
+          ],
+          [
+            "f",
+            "4 artefacts received in 9 minutes",
+            "Unusually fast for this document set",
+            "portal:batch_0051"
+          ]
+        ],
+        "bank": [
+          [
+            "a",
+            "Establishing CDR consent · CD-88402"
+          ],
+          [
+            "c",
+            "Salary credits from a different employer",
+            "Credits from MERIDIAN LOGISTICS; payslip states Turnbull Freight",
+            "cdr:txn.salary"
+          ],
+          [
+            "f",
+            "Account age 11 weeks",
+            "Insufficient history for full conduct assessment",
+            "cdr:accounts[0]"
+          ]
+        ],
+        "docint": [
+          [
+            "a",
+            "Splitting merged scan — DOCS_SCAN.pdf, 11 pages"
+          ],
+          [
+            "f",
+            "4 documents detected in 1 file",
+            "2× payslip · statement · licence",
+            "docint:split"
+          ],
+          [
+            "a",
+            "Running document integrity checks"
+          ],
+          [
+            "c",
+            "Font metrics differ between payslip pages",
+            "Page 2 glyph widths inconsistent with page 1 of the same document",
+            "doc:PS-01 p2 [88,142,504,190]"
+          ],
+          [
+            "c",
+            "YTD arithmetic does not foot",
+            "Sum of period amounts short of stated YTD by $4,210",
+            "doc:PS-01 p1 [214,318,392,336]"
+          ],
+          [
+            "f",
+            "Document integrity: FAILED",
+            "2 alteration signals · producer metadata inconsistent",
+            "docint:integrity"
+          ]
+        ],
+        "income": [
+          [
+            "a",
+            "Attempting reconciliation across three sources"
+          ],
+          [
+            "c",
+            "Payslip cannot be reconciled to bank credits",
+            "Employer name mismatch · amounts differ by 18%",
+            "income:reconciliation"
+          ],
+          [
+            "f",
+            "Assessable income cannot be established",
+            "Tentative figure withheld pending adjudication",
+            "income:assessable"
+          ]
+        ],
+        "fraud": [
+          [
+            "a",
+            "Building cross-consistency matrix — 29 evidence items"
+          ],
+          [
+            "a",
+            "Correlating device fingerprint and application velocity"
+          ],
+          [
+            "c",
+            "2 applications, same device, 10 days",
+            "Different names, different declared employers",
+            "fraud:velocity"
+          ],
+          [
+            "x",
+            "DISSENT raised against Income Verification",
+            "Tentative income figure rejected — the source documents are not credible, so nothing derived from them can be relied on",
+            "fraud:dissent"
+          ],
+          [
+            "f",
+            "Fraud score 0.89 — HIGH",
+            "4 independent signal categories converge",
+            "fraud:score"
+          ]
+        ],
+        "serv": [
+          [
+            "a",
+            "Policy pack pinned au_unsecured_pl@2.3.0"
+          ],
+          [
+            "f",
+            "Serviceability cannot be assessed",
+            "Rule fails closed — no verified income available",
+            "rule:SRV-000"
+          ],
+          [
+            "f",
+            "31 pass · 3 fail · 0 near-miss",
+            "FRD-001, FRD-002, INC-004 failed",
+            "policy:evaluation"
+          ]
+        ],
+        "risk": [
+          [
+            "a",
+            "Attempting scorecard evaluation"
+          ],
+          [
+            "f",
+            "Risk grade: UNRATEABLE",
+            "Scorecard requires verified income",
+            "risk:scorecard@4.1"
+          ]
+        ],
+        "memo": [
+          [
+            "a",
+            "Synthesising 31 findings · 4 unresolved conflicts"
+          ],
+          [
+            "f",
+            "Case routed to FRAUD HOLD",
+            "Credit decision blocked — referred to financial crime",
+            "memo:routing"
+          ],
+          [
+            "f",
+            "Case confidence 0.91",
+            "High confidence in the hold, not in the applicant",
+            "memo:confidence"
+          ],
+          [
+            "a",
+            "Drafting applicant communication — RG 271"
+          ],
+          [
+            "f",
+            "Communication reviewed",
+            "Detection methodology not disclosed",
+            "compliance:adverse_action"
+          ]
+        ]
+      },
+      "out": {
+        "v": "FRAUD HOLD — REFER TO FINANCIAL CRIME",
+        "k": "r-f",
+        "conf": 91,
+        "saved": 52,
+        "end": "FRAUD",
+        "blocked": "This case is on <b>fraud hold</b>. It cannot be approved, declined or auto-declined from the credit queue. Clearing the hold requires financial-crime authority and a recorded rationale.",
+        "lede": "Four independent signal categories converge on document falsification and application farming. Assessable income could not be established because the underlying evidence is not credible. Decline is not the correct action here — the case routes to financial crime, and the credit decision is blocked until the hold is cleared.",
+        "serv": [
+          [
+            "Assessable income (net monthly)",
+            "Cannot be established"
+          ],
+          [
+            "Payslip YTD as presented",
+            "$74,200"
+          ],
+          [
+            "Bank salary credits (annualised)",
+            "$60,840"
+          ],
+          [
+            "Unexplained variance",
+            "18.0%"
+          ],
+          [
+            "Serviceability outcome",
+            "Fails closed"
+          ]
+        ],
+        "ratios": [
+          [
+            "NSR",
+            "—",
+            "min 1.10",
+            0
+          ],
+          [
+            "UMI",
+            "—",
+            "min $400",
+            0
+          ],
+          [
+            "Fraud score",
+            "0.89",
+            "max 0.40",
+            0
+          ],
+          [
+            "Risk grade",
+            "UNRATEABLE",
+            "—",
+            0
+          ]
+        ],
+        "rules": [
+          [
+            "FRD-001",
+            "No document tamper signals",
+            "2 signals",
+            "bad",
+            "Credit policy"
+          ],
+          [
+            "FRD-002",
+            "No multi-application device velocity",
+            "2 in 10 days",
+            "bad",
+            "Credit policy"
+          ],
+          [
+            "INC-004",
+            "Income reconciles within 10%",
+            "18.0% variance",
+            "bad",
+            "NCCP s130(1)(c)"
+          ],
+          [
+            "SRV-000",
+            "Verified income available for assessment",
+            "Unavailable",
+            "bad",
+            "NCCP s131"
+          ],
+          [
+            "IDV-001",
+            "Identity verified to 3 data points",
+            "3 / 3",
+            "ok",
+            "AML/CTF Act"
+          ]
+        ],
+        "cflicts": [
+          [
+            "Payslip integrity failure",
+            "Font metrics differ between pages of the same document, and the sum of period amounts does not foot to the stated YTD figure — a $4,210 gap.",
+            "critical",
+            "Unresolved — blocks decision"
+          ],
+          [
+            "Employer mismatch",
+            "Salary credits originate from MERIDIAN LOGISTICS; the payslip names Turnbull Freight. No corporate relationship found.",
+            "critical",
+            "Unresolved"
+          ],
+          [
+            "Application velocity",
+            "Two applications from the same device fingerprint within 10 days under different names and different declared employers.",
+            "critical",
+            "Unresolved"
+          ],
+          [
+            "DISSENT — Fraud &amp; Integrity vs Income Verification",
+            "Income Verification produced a tentative assessable figure. Fraud &amp; Integrity rejects it: the source documents are not credible, so no figure derived from them can be relied upon. Escalated rather than averaged.",
+            "critical",
+            "Escalated"
+          ]
+        ],
+        "str": [
+          "Identity documents individually verified against DVS to 3 of 3 data points"
+        ],
+        "weak": [
+          "Two independent document tamper signals on the primary income evidence",
+          "Payslip employer cannot be reconciled to the source of salary credits",
+          "Bank account only 11 weeks old — no meaningful conduct history",
+          "Two credit enquiries in the last 10 days, neither disclosed",
+          "Device fingerprint shared with a second application under a different name"
+        ],
+        "mit": [],
+        "cond": []
+      }
+    },
+    {
+      "ref": "AP-2026-04912",
+      "nm": "Emma Rodriguez",
+      "age": 29,
+      "occ": "Sales representative · 3 yrs",
+      "amt": 40000,
+      "term": 60,
+      "purp": "Debt consolidation",
+      "chan": "Broker · Loanscape",
+      "arr": 38,
+      "st": "READY",
+      "sla": [
+        3,
+        48
+      ],
+      "docn": "5 docs · 12 pg",
+      "bundle": "B4",
+      "ag": {
+        "intake": [
+          [
+            "a",
+            "Parsing application AP-2026-04912"
+          ],
+          [
+            "f",
+            "Application structurally valid",
+            "$40,000 · 60 months",
+            "schema:application@2.1"
+          ],
+          [
+            "f",
+            "8 evidence items required",
+            "Variable income — commission statements added",
+            "product:PL-UNSEC-AU"
+          ]
+        ],
+        "ident": [
+          [
+            "a",
+            "Submitting documents to DVS"
+          ],
+          [
+            "f",
+            "DVS match 3 / 3 fields",
+            "",
+            "dvs:resp.match_matrix"
+          ],
+          [
+            "f",
+            "KYC risk rating: LOW",
+            "No screening hits",
+            "kyc:rating"
+          ]
+        ],
+        "bureau": [
+          [
+            "a",
+            "Requesting comprehensive credit file"
+          ],
+          [
+            "f",
+            "Credit score 726 · file age 8 yrs",
+            "No adverse entries",
+            "bureau:score"
+          ],
+          [
+            "f",
+            "RHI clean across 24 months",
+            "2 accounts current",
+            "bureau:rhi[0..1]"
+          ]
+        ],
+        "docoll": [
+          [
+            "a",
+            "Verifying bundle completeness"
+          ],
+          [
+            "f",
+            "8 items satisfied",
+            "Commission statements included",
+            "portal:batch_0044"
+          ]
+        ],
+        "bank": [
+          [
+            "a",
+            "Establishing CDR consent · CD-88377"
+          ],
+          [
+            "f",
+            "12 months retrieved · 2 accounts",
+            "1,533 transactions",
+            "cdr:accounts[0..1]"
+          ],
+          [
+            "f",
+            "Living expenses $3,420 / mo",
+            "HEM $2,980 — assessed at higher",
+            "cdr:txn.categorised"
+          ],
+          [
+            "f",
+            "Conduct acceptable",
+            "1 dishonour 9 months ago · no gambling",
+            "cdr:conduct"
+          ]
+        ],
+        "docint": [
+          [
+            "a",
+            "Classifying 5 uploads"
+          ],
+          [
+            "f",
+            "5 documents · mean classification 0.96",
+            "2× payslip · statement · commission stmt · licence",
+            "docint:classify"
+          ],
+          [
+            "f",
+            "31 entities · mean confidence 0.89",
+            "3 commission fields below threshold",
+            "docint:extract"
+          ],
+          [
+            "f",
+            "Document integrity: PASS",
+            "No alteration signals",
+            "docint:integrity"
+          ]
+        ],
+        "income": [
+          [
+            "a",
+            "Separating base from variable income"
+          ],
+          [
+            "f",
+            "Base $62,000 · commission variable",
+            "Declared total $96,000",
+            "income:components"
+          ],
+          [
+            "a",
+            "Applying commission shading — policy 80%"
+          ],
+          [
+            "c",
+            "Declared income cannot be verified",
+            "Declared $96,000; verified assessable $71,400 — 25.6% variance",
+            "income:reconciliation"
+          ],
+          [
+            "f",
+            "Commission trending down",
+            "Q3 $9,200 · Q4 $7,100 · Q1 $5,400 — 41% decline over 3 quarters",
+            "income:trend"
+          ],
+          [
+            "f",
+            "Assessable monthly income $4,610 net",
+            "Base plus 80%-shaded 12-month commission average",
+            "income:assessable"
+          ]
+        ],
+        "fraud": [
+          [
+            "a",
+            "Cross-examining 30 evidence items"
+          ],
+          [
+            "f",
+            "No falsification indicators",
+            "Commission statements consistent with bank credits",
+            "fraud:matrix"
+          ],
+          [
+            "f",
+            "Fraud score 0.06 — LOW",
+            "Overstatement is optimism, not deception",
+            "fraud:score"
+          ]
+        ],
+        "serv": [
+          [
+            "a",
+            "Assessment rate 12.99% + 2.50% buffer = 15.49%"
+          ],
+          [
+            "f",
+            "NSR 0.97 at $40,000 — minimum 1.10 ✗",
+            "Fails on verified income",
+            "rule:SRV-001"
+          ],
+          [
+            "a",
+            "Testing reduced principal for serviceability"
+          ],
+          [
+            "f",
+            "NSR 1.14 at $26,000",
+            "Serviceable at a lower amount",
+            "serv:sensitivity"
+          ],
+          [
+            "f",
+            "32 pass · 1 fail · 1 near-miss",
+            "SRV-001 fails at the requested amount",
+            "policy:evaluation"
+          ]
+        ],
+        "risk": [
+          [
+            "f",
+            "PD 4.8% · Risk grade B−",
+            "Attribution: income volatility −, declining trend −",
+            "risk:scorecard@4.1"
+          ],
+          [
+            "f",
+            "Pricing tier 4 — 12.99% p.a.",
+            "Comparison rate 13.68%",
+            "ratecard:PL-UNSEC@7"
+          ]
+        ],
+        "memo": [
+          [
+            "a",
+            "Synthesising 36 findings · 1 open conflict"
+          ],
+          [
+            "f",
+            "Recommendation: REFER with counter-offer",
+            "Not serviceable at $40,000; serviceable at $26,000",
+            "memo:recommendation"
+          ],
+          [
+            "f",
+            "Case confidence 0.74",
+            "Below the automated-decision threshold",
+            "memo:confidence"
+          ],
+          [
+            "f",
+            "Statutory artefacts generated",
+            "Written assessment prepared",
+            "compliance:artefacts"
+          ]
+        ]
+      },
+      "out": {
+        "v": "REFER — COUNTER-OFFER $26,000",
+        "k": "r-r",
+        "conf": 74,
+        "saved": 44,
+        "end": "APPROVAL",
+        "lede": "Income verification is the issue. Declared income of $96,000 could not be verified — assessable income after commission shading is $71,400, a 25.6% variance, and the commission component has declined 41% across three quarters. Not serviceable at $40,000. Serviceable at $26,000, which is the recommended counter-offer.",
+        "serv": [
+          [
+            "Declared income (annual)",
+            "$96,000"
+          ],
+          [
+            "Verified base salary",
+            "$62,000"
+          ],
+          [
+            "Commission — 12-month average",
+            "$11,750"
+          ],
+          [
+            "Commission shaded @ 80%",
+            "$9,400"
+          ],
+          [
+            "Assessable income (net monthly)",
+            "$4,610"
+          ],
+          [
+            "Assessed living expenses",
+            "−$3,420"
+          ],
+          [
+            "Proposed repayment @ 15.49% on $40,000",
+            "−$986"
+          ]
+        ],
+        "ratios": [
+          [
+            "NSR @ $40k",
+            "0.97",
+            "min 1.10",
+            0
+          ],
+          [
+            "NSR @ $26k",
+            "1.14",
+            "min 1.10",
+            1
+          ],
+          [
+            "Income variance",
+            "25.6%",
+            "max 10%",
+            0
+          ],
+          [
+            "Commission trend",
+            "−41%",
+            "—",
+            0
+          ]
+        ],
+        "rules": [
+          [
+            "SRV-001",
+            "Net Surplus Ratio ≥ 1.10",
+            "0.97 at $40,000",
+            "bad",
+            "NCCP s131(2)(a)"
+          ],
+          [
+            "INC-002",
+            "Declared income verifiable within 10%",
+            "25.6% variance",
+            "bad",
+            "NCCP s130(1)(c)"
+          ],
+          [
+            "INC-007",
+            "Variable income shaded to policy",
+            "80% applied",
+            "ok",
+            "Credit policy"
+          ],
+          [
+            "EXP-001",
+            "Expenses = higher of declared and HEM",
+            "$3,420",
+            "ok",
+            "ASIC RG 209.94"
+          ],
+          [
+            "CND-001",
+            "No more than 2 dishonours in 12 months",
+            "1 dishonour",
+            "near",
+            "Credit policy"
+          ]
+        ],
+        "cflicts": [
+          [
+            "Declared income unverifiable",
+            "Applicant declared $96,000. Verified assessable income after policy shading is $71,400 — a 25.6% variance. The gap is entirely in the commission component, which is genuine but variable and declining.",
+            "high",
+            "Open — clarification requested from the applicant"
+          ]
+        ],
+        "str": [
+          "Base salary of $62,000 is fully verified and stable across 3 years",
+          "Clean bureau file, score 726, no adverse entries",
+          "Commission income is genuine and corroborated by bank credits"
+        ],
+        "weak": [
+          "Declared income overstated by 25.6% against verified assessable",
+          "Commission down 41% across three consecutive quarters",
+          "Requested amount not serviceable on verified income"
+        ],
+        "mit": [
+          "No falsification — the overstatement reflects optimism about commission, not deception",
+          "Serviceable at $26,000 with an NSR of 1.14"
+        ],
+        "cond": [
+          "Counter-offer at $26,000 over 60 months",
+          "Applicant to confirm acceptance of the reduced amount in writing",
+          "Re-test serviceability if commission declines a fourth consecutive quarter"
+        ]
+      }
+    },
+    {
+      "ref": "AP-2026-04925",
+      "nm": "Marcus Chen",
+      "age": 26,
+      "occ": "Rideshare & delivery · 18 mo",
+      "amt": 12000,
+      "term": 36,
+      "purp": "Education & equipment",
+      "chan": "Direct · Mobile",
+      "arr": 28,
+      "st": "READY",
+      "sla": [
+        2,
+        48
+      ],
+      "docn": "4 docs · 9 pg",
+      "bundle": "B5",
+      "ag": {
+        "intake": [
+          [
+            "a",
+            "Parsing application AP-2026-04925"
+          ],
+          [
+            "f",
+            "Application structurally valid",
+            "$12,000 · 36 months",
+            "schema:application@2.1"
+          ],
+          [
+            "f",
+            "6 evidence items required",
+            "Gig income — platform statements required",
+            "product:PL-UNSEC-AU"
+          ]
+        ],
+        "ident": [
+          [
+            "f",
+            "DVS match 3 / 3 fields",
+            "",
+            "dvs:resp.match_matrix"
+          ],
+          [
+            "f",
+            "KYC risk rating: LOW",
+            "",
+            "kyc:rating"
+          ]
+        ],
+        "bureau": [
+          [
+            "a",
+            "Requesting comprehensive credit file"
+          ],
+          [
+            "f",
+            "Credit score 541 — POOR band",
+            "Equifax Apply score. Band: 0–549 poor",
+            "bureau:score"
+          ],
+          [
+            "f",
+            "File age 22 months — THIN",
+            "Below the 36-month threshold for full scoring",
+            "bureau:file_age"
+          ],
+          [
+            "c",
+            "2 unpaid defaults on file",
+            "Telco $890 (14 mo) · utilities $610 (19 mo) — both unpaid",
+            "bureau:defaults"
+          ],
+          [
+            "f",
+            "RHI shows 4 late months of 24",
+            "Two accounts, sporadic 30-day arrears",
+            "bureau:rhi[0..1]"
+          ],
+          [
+            "c",
+            "5 credit enquiries in 6 months",
+            "Exceeds the policy ceiling of 5 — at the limit",
+            "bureau:enquiries"
+          ]
+        ],
+        "docoll": [
+          [
+            "f",
+            "All 6 items satisfied",
+            "Platform statements included",
+            "portal:batch_0049"
+          ]
+        ],
+        "bank": [
+          [
+            "a",
+            "Establishing CDR consent · CD-88410"
+          ],
+          [
+            "f",
+            "12 months retrieved · 1 account",
+            "892 transactions",
+            "cdr:accounts[0]"
+          ],
+          [
+            "f",
+            "Income $3,200–$5,800 / mo — high volatility",
+            "Coefficient of variation 0.28",
+            "cdr:txn.income"
+          ],
+          [
+            "f",
+            "Living expenses $2,240 / mo",
+            "HEM $2,180 — assessed at higher",
+            "cdr:txn.categorised"
+          ],
+          [
+            "f",
+            "Conduct: 3 overdrawn days",
+            "No gambling · 1 BNPL facility",
+            "cdr:conduct"
+          ]
+        ],
+        "docint": [
+          [
+            "a",
+            "Splitting merged scan — receipts_and_docs.pdf, 9 pages"
+          ],
+          [
+            "f",
+            "4 documents detected in 1 file",
+            "2× platform statement · bank statement · licence",
+            "docint:split"
+          ],
+          [
+            "f",
+            "19 entities · mean confidence 0.87",
+            "2 fields below threshold",
+            "docint:extract"
+          ],
+          [
+            "f",
+            "Document integrity: PASS",
+            "",
+            "docint:integrity"
+          ]
+        ],
+        "income": [
+          [
+            "a",
+            "Taking the variable-income path — 12-month averaging"
+          ],
+          [
+            "f",
+            "12-month average $4,180 gross",
+            "Not extrapolated from the most recent month",
+            "income:averaging"
+          ],
+          [
+            "f",
+            "Volatility HIGH — CoV 0.28",
+            "February trough $3,200",
+            "income:volatility"
+          ],
+          [
+            "f",
+            "Assessable monthly income $3,140 net",
+            "After volatility shading per policy",
+            "income:assessable"
+          ]
+        ],
+        "fraud": [
+          [
+            "a",
+            "Cross-examining 24 evidence items"
+          ],
+          [
+            "f",
+            "No inconsistencies detected",
+            "Platform statements match bank credits",
+            "fraud:matrix"
+          ],
+          [
+            "f",
+            "Fraud score 0.04 — LOW",
+            "",
+            "fraud:score"
+          ]
+        ],
+        "serv": [
+          [
+            "a",
+            "Assessment rate 16.99% + 2.50% buffer = 19.49%"
+          ],
+          [
+            "f",
+            "NSR 1.18 — minimum 1.10 ✓",
+            "Serviceable on averaged income",
+            "rule:SRV-001"
+          ],
+          [
+            "f",
+            "UMI $472 / mo — minimum $400 ✓",
+            "Thin margin",
+            "rule:SRV-002"
+          ],
+          [
+            "c",
+            "BUR-004 FAILED — unpaid defaults",
+            "2 unpaid defaults over $500 within 24 months",
+            "rule:BUR-004"
+          ],
+          [
+            "f",
+            "30 pass · 1 fail · 3 near-miss",
+            "",
+            "policy:evaluation"
+          ]
+        ],
+        "risk": [
+          [
+            "f",
+            "PD 11.4% · Risk grade D",
+            "Attribution: score −−, defaults −−, thin file −, volatility −",
+            "risk:scorecard@4.1"
+          ],
+          [
+            "f",
+            "Pricing tier 7 — 16.99% p.a.",
+            "Comparison rate 18.02%",
+            "ratecard:PL-UNSEC@7"
+          ]
+        ],
+        "memo": [
+          [
+            "a",
+            "Synthesising 33 findings · 3 open conflicts"
+          ],
+          [
+            "f",
+            "Recommendation: REFER",
+            "Serviceable but outside automated risk appetite",
+            "memo:recommendation"
+          ],
+          [
+            "f",
+            "Case confidence 0.61",
+            "Well below the automated-decision threshold",
+            "memo:confidence"
+          ],
+          [
+            "f",
+            "Statutory artefacts generated",
+            "",
+            "compliance:artefacts"
+          ]
+        ]
+      },
+      "out": {
+        "v": "REFER — SENIOR ASSESSOR",
+        "k": "r-r",
+        "conf": 61,
+        "saved": 36,
+        "end": "APPROVAL",
+        "lede": "Poor credit profile against acceptable serviceability. Score 541 sits in the poor band, the file is thin at 22 months, and there are two unpaid defaults totalling $1,500 within 24 months — a hard policy fail on BUR-004. Serviceable on averaged gig income, but confidence is 0.61 and this is outside automated risk appetite. Referred for senior judgement.",
+        "serv": [
+          [
+            "12-month average gross income",
+            "$4,180"
+          ],
+          [
+            "Volatility shading applied",
+            "−12%"
+          ],
+          [
+            "Assessable income (net monthly)",
+            "$3,140"
+          ],
+          [
+            "Assessed living expenses",
+            "−$2,240"
+          ],
+          [
+            "BNPL commitment",
+            "−$85"
+          ],
+          [
+            "Proposed repayment @ 19.49%",
+            "−$443"
+          ],
+          [
+            "Uncommitted monthly income",
+            "$472"
+          ]
+        ],
+        "ratios": [
+          [
+            "NSR",
+            "1.18",
+            "min 1.10",
+            1
+          ],
+          [
+            "UMI",
+            "$472",
+            "min $400",
+            1
+          ],
+          [
+            "Credit score",
+            "541",
+            "min 600",
+            0
+          ],
+          [
+            "Unpaid defaults",
+            "2",
+            "max 0",
+            0
+          ]
+        ],
+        "rules": [
+          [
+            "SRV-001",
+            "Net Surplus Ratio ≥ 1.10",
+            "1.18",
+            "ok",
+            "NCCP s131(2)(a)"
+          ],
+          [
+            "SRV-002",
+            "Uncommitted monthly income ≥ $400",
+            "$472",
+            "near",
+            "NCCP s131(2)(a)"
+          ],
+          [
+            "BUR-004",
+            "No unpaid default > $500 in 24 months",
+            "2 defaults, $1,500",
+            "bad",
+            "Credit policy"
+          ],
+          [
+            "BUR-009",
+            "Credit score ≥ 600",
+            "541",
+            "bad",
+            "Credit policy"
+          ],
+          [
+            "CDT-002",
+            "≤ 5 credit enquiries in 6 months",
+            "5 enquiries",
+            "near",
+            "Credit policy"
+          ],
+          [
+            "INC-011",
+            "Minimum 24 months trading history",
+            "18 months",
+            "near",
+            "Credit policy"
+          ]
+        ],
+        "cflicts": [
+          [
+            "Two unpaid defaults",
+            "Telco default $890 lodged 14 months ago and a utilities default $610 lodged 19 months ago, both still unpaid. Hard fail on BUR-004.",
+            "critical",
+            "Open — policy exception required to proceed"
+          ],
+          [
+            "Enquiry velocity at ceiling",
+            "5 credit enquiries in 6 months, exactly at the policy limit. May indicate credit-seeking distress.",
+            "medium",
+            "Open"
+          ]
+        ],
+        "str": [
+          "Serviceable on conservatively averaged income with an NSR of 1.18",
+          "Platform income corroborated independently by bank credits",
+          "No gambling, no dishonours, only 3 overdrawn days across 12 months"
+        ],
+        "weak": [
+          "Credit score 541 sits in the poor band, below the 600 policy floor",
+          "Two unpaid defaults totalling $1,500 within 24 months",
+          "Thin file — 22 months, below the 36-month full-scoring threshold",
+          "High income volatility with a coefficient of variation of 0.28",
+          "Credit enquiries exactly at the policy ceiling"
+        ],
+        "mit": [
+          "Both defaults are non-financial (telco and utilities), not credit defaults",
+          "No arrears on any credit account in the last 12 months",
+          "Uncommitted monthly income of $472 clears the floor even at the volatility trough"
+        ],
+        "cond": [
+          "Senior assessor judgement required — automated approval not available",
+          "Policy exception on BUR-004 must be recorded with justification if approved",
+          "Consider requiring both defaults be settled from proceeds as a condition"
+        ]
+      }
+    },
+    {
+      "ref": "AP-2026-04920",
+      "nm": "Chloe Baker",
+      "age": 31,
+      "occ": "Marketing manager · 4 yrs",
+      "amt": 28000,
+      "term": 60,
+      "purp": "Travel & lifestyle",
+      "chan": "Direct · Web",
+      "arr": 61,
+      "st": "READY",
+      "sla": [
+        5,
+        48
+      ],
+      "docn": "4 docs · 10 pg",
+      "bundle": "B6",
+      "ag": {
+        "intake": [
+          [
+            "f",
+            "Application structurally valid",
+            "$28,000 · 60 months",
+            "schema:application@2.1"
+          ],
+          [
+            "f",
+            "5 evidence items required",
+            "",
+            "product:PL-UNSEC-AU"
+          ]
+        ],
+        "ident": [
+          [
+            "f",
+            "DVS match 3 / 3 fields",
+            "",
+            "dvs:resp.match_matrix"
+          ],
+          [
+            "f",
+            "KYC risk rating: LOW",
+            "",
+            "kyc:rating"
+          ]
+        ],
+        "bureau": [
+          [
+            "a",
+            "Requesting comprehensive credit file"
+          ],
+          [
+            "f",
+            "Credit score 731 · file age 9 yrs",
+            "Strong file, no adverse entries",
+            "bureau:score"
+          ],
+          [
+            "f",
+            "RHI clean across 24 months",
+            "",
+            "bureau:rhi[0..2]"
+          ]
+        ],
+        "docoll": [
+          [
+            "f",
+            "All 5 items satisfied",
+            "",
+            "portal:batch_0046"
+          ]
+        ],
+        "bank": [
+          [
+            "a",
+            "Establishing CDR consent · CD-88395"
+          ],
+          [
+            "f",
+            "12 months retrieved · 3 accounts",
+            "2,104 transactions",
+            "cdr:accounts[0..2]"
+          ],
+          [
+            "a",
+            "Categorising and comparing against declaration"
+          ],
+          [
+            "c",
+            "Declared expenses understated by 183%",
+            "Declared $2,100/mo; actual $5,940/mo",
+            "cdr:txn.categorised"
+          ],
+          [
+            "c",
+            "Gambling 11.2% of net income over 90 days",
+            "Policy ceiling is 5.0% — rule CND-003",
+            "cdr:conduct.gambling"
+          ],
+          [
+            "f",
+            "3 dishonours in 6 months",
+            "",
+            "cdr:conduct.dishonours"
+          ],
+          [
+            "f",
+            "4 active BNPL facilities · 22 overdrawn days",
+            "Stacking pattern across providers",
+            "cdr:conduct.bnpl"
+          ]
+        ],
+        "docint": [
+          [
+            "f",
+            "4 documents · mean classification 0.97",
+            "",
+            "docint:classify"
+          ],
+          [
+            "f",
+            "22 entities · mean confidence 0.95",
+            "",
+            "docint:extract"
+          ],
+          [
+            "f",
+            "Document integrity: PASS",
+            "",
+            "docint:integrity"
+          ]
+        ],
+        "income": [
+          [
+            "f",
+            "Variance 0.9% — within threshold",
+            "Declared $105,000 · verified $104,050",
+            "income:reconciliation"
+          ],
+          [
+            "f",
+            "Assessable monthly income $6,610 net",
+            "Income is not the problem here",
+            "income:assessable"
+          ]
+        ],
+        "fraud": [
+          [
+            "a",
+            "Cross-examining 27 evidence items"
+          ],
+          [
+            "f",
+            "No falsification indicators",
+            "Expense understatement is not document fraud",
+            "fraud:matrix"
+          ],
+          [
+            "f",
+            "Fraud score 0.09 — LOW",
+            "",
+            "fraud:score"
+          ]
+        ],
+        "serv": [
+          [
+            "a",
+            "Assessment rate 10.99% + 2.50% buffer = 13.49%"
+          ],
+          [
+            "f",
+            "Assessed expenses $5,940 — actual, not declared",
+            "Rule EXP-001 · higher-of applies",
+            "rule:EXP-001"
+          ],
+          [
+            "f",
+            "NSR 0.94 — minimum 1.10 ✗",
+            "Fails on actual expenses",
+            "rule:SRV-001"
+          ],
+          [
+            "c",
+            "CND-003 FAILED — gambling ratio",
+            "11.2% against a 5.0% ceiling",
+            "rule:CND-003"
+          ],
+          [
+            "f",
+            "30 pass · 2 fail · 1 near-miss",
+            "",
+            "policy:evaluation"
+          ]
+        ],
+        "risk": [
+          [
+            "f",
+            "PD 6.2% · Risk grade C",
+            "Attribution: score +, conduct −−, surplus −−",
+            "risk:scorecard@4.1"
+          ],
+          [
+            "f",
+            "Pricing tier 5 — 10.99% p.a.",
+            "Immaterial — not serviceable",
+            "ratecard:PL-UNSEC@7"
+          ]
+        ],
+        "memo": [
+          [
+            "a",
+            "Synthesising 34 findings · 2 open conflicts"
+          ],
+          [
+            "f",
+            "Recommendation: DECLINE",
+            "Not unsuitable cannot be established under NCCP s131",
+            "memo:recommendation"
+          ],
+          [
+            "f",
+            "Case confidence 0.88",
+            "High confidence in the decline",
+            "memo:confidence"
+          ],
+          [
+            "a",
+            "Drafting adverse action reasons — RG 271"
+          ],
+          [
+            "f",
+            "Adverse action wording reviewed",
+            "Gambling disclosure handled with care",
+            "compliance:adverse_action"
+          ]
+        ]
+      },
+      "out": {
+        "v": "DECLINE",
+        "k": "r-d",
+        "conf": 88,
+        "saved": 39,
+        "end": "APPROVAL",
+        "lede": "Strong on paper, adverse in practice. Credit score 731 and clean repayment history, but declared expenses understate actual spending by 183%, gambling runs at 11.2% of net income against a 5.0% policy ceiling, and there are three dishonours and four stacked BNPL facilities. On actual expenses the NSR is 0.94. Not unsuitable cannot be established.",
+        "serv": [
+          [
+            "Assessable income (net monthly)",
+            "$6,610"
+          ],
+          [
+            "Declared living expenses",
+            "$2,100"
+          ],
+          [
+            "Actual living expenses",
+            "$5,940"
+          ],
+          [
+            "Assessed — higher of the two",
+            "−$5,940"
+          ],
+          [
+            "BNPL commitments (4 facilities)",
+            "−$340"
+          ],
+          [
+            "Proposed repayment @ 13.49%",
+            "−$641"
+          ],
+          [
+            "Uncommitted monthly income",
+            "$779"
+          ]
+        ],
+        "ratios": [
+          [
+            "NSR",
+            "0.94",
+            "min 1.10",
+            0
+          ],
+          [
+            "Gambling ratio",
+            "11.2%",
+            "max 5.0%",
+            0
+          ],
+          [
+            "Dishonours (6mo)",
+            "3",
+            "max 2",
+            0
+          ],
+          [
+            "Credit score",
+            "731",
+            "min 600",
+            1
+          ]
+        ],
+        "rules": [
+          [
+            "EXP-001",
+            "Expenses = higher of declared and HEM",
+            "$5,940 actual",
+            "ok",
+            "ASIC RG 209.94"
+          ],
+          [
+            "SRV-001",
+            "Net Surplus Ratio ≥ 1.10",
+            "0.94",
+            "bad",
+            "NCCP s131(2)(a)"
+          ],
+          [
+            "CND-003",
+            "Gambling ≤ 5% of net income (90d)",
+            "11.2%",
+            "bad",
+            "ASIC RG 209"
+          ],
+          [
+            "CND-001",
+            "No more than 2 dishonours in 12 months",
+            "3 dishonours",
+            "bad",
+            "Credit policy"
+          ],
+          [
+            "BUR-009",
+            "Credit score ≥ 600",
+            "731",
+            "ok",
+            "Credit policy"
+          ]
+        ],
+        "cflicts": [
+          [
+            "Expenses understated by 183%",
+            "Declared living expenses of $2,100/mo against actual categorised spending of $5,940/mo. The higher-of rule applies and the application does not service on actual figures.",
+            "critical",
+            "Determinative"
+          ],
+          [
+            "Gambling velocity",
+            "Gambling transactions average 11.2% of net income over 90 days against a 5.0% policy ceiling. Rule CND-003 fires at DECLINE severity.",
+            "critical",
+            "Determinative"
+          ]
+        ],
+        "str": [
+          "Credit score 731 with a 9-year file and clean 24-month repayment history",
+          "Income fully verified — declaration accurate within 0.9%",
+          "Stable employment, 4 years in current role"
+        ],
+        "weak": [
+          "Declared expenses understate actual spending by 183%",
+          "Gambling at 11.2% of net income — more than double the policy ceiling",
+          "Three dishonours in six months",
+          "Four active BNPL facilities with 22 overdrawn days",
+          "NSR of 0.94 on actual expenses — does not service"
+        ],
+        "mit": [],
+        "cond": []
+      }
+    },
+    {
+      "ref": "AP-2026-04931",
+      "nm": "Aisha Patel",
+      "age": 45,
+      "occ": "Administrator · 7 yrs",
+      "amt": 18000,
+      "term": 48,
+      "purp": "Medical expenses",
+      "chan": "Partner · HealthPay",
+      "arr": 44,
+      "st": "READY",
+      "sla": [
+        4,
+        48
+      ],
+      "docn": "4 docs · 8 pg",
+      "bundle": "B7",
+      "ag": {
+        "intake": [
+          [
+            "f",
+            "Application structurally valid",
+            "$18,000 · 48 months",
+            "schema:application@2.1"
+          ],
+          [
+            "f",
+            "5 evidence items required",
+            "",
+            "product:PL-UNSEC-AU"
+          ]
+        ],
+        "ident": [
+          [
+            "f",
+            "DVS match 3 / 3 fields",
+            "",
+            "dvs:resp.match_matrix"
+          ],
+          [
+            "f",
+            "KYC risk rating: LOW",
+            "",
+            "kyc:rating"
+          ]
+        ],
+        "bureau": [
+          [
+            "a",
+            "Requesting comprehensive credit file"
+          ],
+          [
+            "f",
+            "Credit score 648 · file age 16 yrs",
+            "Score depressed by a historic hardship period",
+            "bureau:score"
+          ],
+          [
+            "a",
+            "Parsing Financial Hardship Information"
+          ],
+          [
+            "f",
+            "FHI: 6-month arrangement, ended 14 months ago",
+            "Payment arrangement honoured in full — this is NOT delinquency",
+            "bureau:fhi"
+          ],
+          [
+            "f",
+            "14 consecutive on-time months since",
+            "Full recovery evidenced",
+            "bureau:rhi.recovery"
+          ],
+          [
+            "f",
+            "No defaults or judgments",
+            "Hardship did not escalate",
+            "bureau:adverse[]"
+          ]
+        ],
+        "docoll": [
+          [
+            "f",
+            "All 5 items satisfied",
+            "",
+            "portal:batch_0047"
+          ]
+        ],
+        "bank": [
+          [
+            "f",
+            "12 months retrieved · 1 account",
+            "1,088 transactions",
+            "cdr:accounts[0]"
+          ],
+          [
+            "f",
+            "Living expenses $2,410 / mo",
+            "HEM $2,360 — closely aligned",
+            "cdr:txn.categorised"
+          ],
+          [
+            "f",
+            "Conduct clean for 14 months",
+            "No dishonours since the hardship period ended",
+            "cdr:conduct"
+          ]
+        ],
+        "docint": [
+          [
+            "f",
+            "4 documents · mean classification 0.98",
+            "",
+            "docint:classify"
+          ],
+          [
+            "f",
+            "21 entities · mean confidence 0.94",
+            "",
+            "docint:extract"
+          ],
+          [
+            "f",
+            "Document integrity: PASS",
+            "",
+            "docint:integrity"
+          ]
+        ],
+        "income": [
+          [
+            "f",
+            "Variance 0.6% — within threshold",
+            "Declared $74,000 · verified $73,560",
+            "income:reconciliation"
+          ],
+          [
+            "f",
+            "Assessable monthly income $4,760 net",
+            "7 years tenure",
+            "income:assessable"
+          ],
+          [
+            "f",
+            "Income stability: HIGH",
+            "",
+            "income:stability"
+          ]
+        ],
+        "fraud": [
+          [
+            "f",
+            "No inconsistencies detected",
+            "",
+            "fraud:matrix"
+          ],
+          [
+            "f",
+            "Fraud score 0.03 — LOW",
+            "",
+            "fraud:score"
+          ]
+        ],
+        "serv": [
+          [
+            "a",
+            "Assessment rate 13.49% + 2.50% buffer = 15.99%"
+          ],
+          [
+            "a",
+            "Confirming FHI is excluded from delinquency rules"
+          ],
+          [
+            "f",
+            "No delinquency rule fires on hardship data",
+            "FHI is a payment arrangement honoured, not a missed payment",
+            "rule:BUR-007"
+          ],
+          [
+            "f",
+            "NSR 1.42 — minimum 1.10 ✓",
+            "",
+            "rule:SRV-001"
+          ],
+          [
+            "f",
+            "33 pass · 0 fail · 1 near-miss",
+            "Near-miss: BUR-009 score margin",
+            "policy:evaluation"
+          ]
+        ],
+        "risk": [
+          [
+            "f",
+            "PD 3.6% · Risk grade B",
+            "Attribution: recovery +, tenure +, historic hardship −",
+            "risk:scorecard@4.1"
+          ],
+          [
+            "f",
+            "Pricing tier 4 — 13.49% p.a.",
+            "Comparison rate 14.21%",
+            "ratecard:PL-UNSEC@7"
+          ]
+        ],
+        "memo": [
+          [
+            "a",
+            "Synthesising 35 findings"
+          ],
+          [
+            "f",
+            "Recommendation: APPROVE WITH CONDITIONS",
+            "Recovery evidenced; confirm the hardship circumstance has resolved",
+            "memo:recommendation"
+          ],
+          [
+            "f",
+            "Case confidence 0.82",
+            "",
+            "memo:confidence"
+          ],
+          [
+            "f",
+            "Statutory artefacts generated",
+            "",
+            "compliance:artefacts"
+          ]
+        ]
+      },
+      "out": {
+        "v": "APPROVE WITH CONDITIONS",
+        "k": "r-c",
+        "conf": 82,
+        "saved": 35,
+        "end": "APPROVAL",
+        "lede": "A hardship arrangement is not a missed payment. The 6-month arrangement that ended 14 months ago was honoured in full, and there have been 14 consecutive on-time months since. The score of 648 reflects a historic event that the file shows has resolved. Serviceable with an NSR of 1.42.",
+        "serv": [
+          [
+            "Assessable income (net monthly)",
+            "$4,760"
+          ],
+          [
+            "Assessed living expenses",
+            "−$2,410"
+          ],
+          [
+            "Existing commitments",
+            "−$180"
+          ],
+          [
+            "Proposed repayment @ 15.99%",
+            "−$512"
+          ],
+          [
+            "Uncommitted monthly income",
+            "$1,658"
+          ]
+        ],
+        "ratios": [
+          [
+            "NSR",
+            "1.42",
+            "min 1.10",
+            1
+          ],
+          [
+            "UMI",
+            "$1,658",
+            "min $400",
+            1
+          ],
+          [
+            "DTI",
+            "2.6",
+            "max 6.0",
+            1
+          ],
+          [
+            "Credit score",
+            "648",
+            "min 600",
+            1
+          ]
+        ],
+        "rules": [
+          [
+            "SRV-001",
+            "Net Surplus Ratio ≥ 1.10",
+            "1.42",
+            "ok",
+            "NCCP s131(2)(a)"
+          ],
+          [
+            "BUR-007",
+            "FHI excluded from delinquency assessment",
+            "Applied",
+            "ok",
+            "Privacy Act Pt IIIA / CR Code"
+          ],
+          [
+            "BUR-004",
+            "No unpaid default > $500 in 24 months",
+            "0 defaults",
+            "ok",
+            "Credit policy"
+          ],
+          [
+            "BUR-009",
+            "Credit score ≥ 600",
+            "648",
+            "near",
+            "Credit policy"
+          ],
+          [
+            "EXP-001",
+            "Expenses = higher of declared and HEM",
+            "$2,410",
+            "ok",
+            "ASIC RG 209.94"
+          ]
+        ],
+        "cflicts": [],
+        "str": [
+          "Hardship arrangement honoured in full and closed 14 months ago",
+          "14 consecutive on-time months across all accounts since recovery",
+          "No defaults or judgments — the hardship never escalated",
+          "16-year credit file with 7 years continuous employment",
+          "Living expenses align closely with the HEM benchmark"
+        ],
+        "weak": [
+          "Credit score 648 passes the 600 floor only within the near-miss margin",
+          "The circumstance that caused the original hardship has not been formally confirmed as resolved"
+        ],
+        "mit": [
+          "The score depression is a lagging artefact of a resolved event, not current risk",
+          "Uncommitted monthly income of $1,658 gives substantial headroom",
+          "Correct FHI handling avoids penalising an applicant the CR Code protections exist to protect"
+        ],
+        "cond": [
+          "Written confirmation that the circumstance giving rise to the 2025 hardship has resolved",
+          "Loan proceeds applied to the stated medical purpose"
+        ]
+      }
+    },
+    {
+      "ref": "AP-2026-04941",
+      "nm": "Nathan Cole",
+      "age": 38,
+      "occ": "Contractor · self-employed",
+      "amt": 50000,
+      "term": 60,
+      "purp": "Business working capital",
+      "chan": "Broker · Unlisted",
+      "arr": 18,
+      "st": "AUTO",
+      "sla": [
+        1,
+        48
+      ],
+      "docn": "3 docs · 6 pg",
+      "bundle": null,
+      "auto": true,
+      "ag": {
+        "intake": [
+          [
+            "a",
+            "Parsing application AP-2026-04941"
+          ],
+          [
+            "a",
+            "Running hard policy knockout checks before agent dispatch"
+          ],
+          [
+            "f",
+            "Amount $50,000 within product bounds",
+            "Max $75,000",
+            "product:PL-UNSEC-AU"
+          ],
+          [
+            "a",
+            "Querying bankruptcy register — AFSA"
+          ],
+          [
+            "c",
+            "Undischarged bankruptcy on record",
+            "Bankruptcy commenced 2025-03-11, not discharged. Rule KO-002.",
+            "afsa:npii.record"
+          ],
+          [
+            "f",
+            "Purpose ineligible for this product",
+            "Business working capital is out of scope for a consumer personal loan. Rule KO-005.",
+            "product:purpose_matrix"
+          ],
+          [
+            "x",
+            "AUTO-DECLINE — 2 hard knockouts",
+            "Case terminated at intake. No downstream agents dispatched.",
+            "policy:knockout"
+          ],
+          [
+            "f",
+            "Adverse action reasons generated",
+            "RG 271 compliant, plain language, correction rights stated",
+            "compliance:adverse_action"
+          ]
+        ]
+      },
+      "out": {
+        "v": "AUTO-DECLINED AT INTAKE",
+        "k": "r-d",
+        "conf": 99,
+        "saved": 47,
+        "end": "AUTO",
+        "blocked": "This case was <b>auto-declined at intake</b> on a hard policy knockout. No downstream agents were dispatched and no officer time was consumed. It remains fully auditable and is sampled for post-decision review, but it never enters the credit officer’s action queue.",
+        "lede": "Two independent hard knockouts, both evaluated before any agent was dispatched: an undischarged bankruptcy on the AFSA register, and a stated purpose (business working capital) that is out of scope for a consumer personal loan. Terminated at intake in 4.1 seconds at a cost of one external call.",
+        "serv": [
+          [
+            "Agents dispatched",
+            "1 of 13"
+          ],
+          [
+            "External calls made",
+            "1"
+          ],
+          [
+            "Processing time",
+            "4.1 seconds"
+          ],
+          [
+            "Inference cost",
+            "$0.004"
+          ],
+          [
+            "Officer time consumed",
+            "0 minutes"
+          ],
+          [
+            "Officer time saved",
+            "47 minutes"
+          ]
+        ],
+        "ratios": [
+          [
+            "Knockouts",
+            "2",
+            "max 0",
+            0
+          ],
+          [
+            "Bankruptcy",
+            "Undischarged",
+            "discharged",
+            0
+          ],
+          [
+            "Purpose",
+            "Business",
+            "consumer",
+            0
+          ],
+          [
+            "Agents run",
+            "1/13",
+            "—",
+            1
+          ]
+        ],
+        "rules": [
+          [
+            "KO-002",
+            "No undischarged bankruptcy",
+            "Undischarged since 2025-03-11",
+            "bad",
+            "Credit policy · hard knockout"
+          ],
+          [
+            "KO-005",
+            "Purpose within product scope",
+            "Business working capital",
+            "bad",
+            "DDO / TMD · hard knockout"
+          ],
+          [
+            "KO-001",
+            "Amount within product bounds",
+            "$50,000 of $75,000 max",
+            "ok",
+            "Credit policy"
+          ],
+          [
+            "KO-003",
+            "Applicant aged 18 or over",
+            "38",
+            "ok",
+            "Credit policy"
+          ],
+          [
+            "KO-004",
+            "Australian residency",
+            "Verified",
+            "ok",
+            "Credit policy"
+          ]
+        ],
+        "cflicts": [],
+        "str": [],
+        "weak": [
+          "Undischarged bankruptcy commenced 11 March 2025 — hard knockout KO-002",
+          "Stated purpose is business working capital, out of scope for a consumer personal loan — hard knockout KO-005"
+        ],
+        "mit": [],
+        "cond": []
+      }
+    },
+    {
+      "ref": "AP-2026-04934",
+      "nm": "Tony Marinos",
+      "age": 52,
+      "occ": "Café owner · 7 yrs trading",
+      "amt": 35000,
+      "term": 60,
+      "purp": "Equipment purchase",
+      "chan": "Broker · Loanscape",
+      "arr": 1140,
+      "st": "AWAITING",
+      "sla": [
+        19,
+        48
+      ],
+      "docn": "2 outstanding",
+      "bundle": null,
+      "outstanding": [
+        "Two most recent years of individual tax returns",
+        "Current-year BAS (Jan–Mar)"
+      ],
+      "chase": "First request 24 Jul 09:12 · reminder due in 5h"
+    },
+    {
+      "ref": "AP-2026-04937",
+      "nm": "Ryan Wu",
+      "age": 38,
+      "occ": "Tradesperson · self-employed",
+      "amt": 22000,
+      "term": 48,
+      "purp": "Vehicle purchase",
+      "chan": "Direct · Mobile",
+      "arr": 3180,
+      "st": "AWAITING",
+      "sla": [
+        53,
+        48
+      ],
+      "docn": "3 re-requested",
+      "bundle": null,
+      "outstanding": [
+        "Payslip — resubmit, previous upload cut off at the right margin",
+        "Bank statement — resubmit, image too blurred for reliable extraction",
+        "Photo ID — resubmit, glare obscures the licence number"
+      ],
+      "chase": "SLA BREACHED 5h ago · escalated to assessor · quality re-request issued 25 Jul 06:40"
+    },
+    {
+      "ref": "AP-2026-04944",
+      "nm": "Priya Sharma",
+      "age": 30,
+      "occ": "Pharmacist · 5 yrs",
+      "amt": 16000,
+      "term": 36,
+      "purp": "Home improvement",
+      "chan": "Direct · Web",
+      "arr": 6,
+      "st": "NEW",
+      "sla": [
+        0,
+        48
+      ],
+      "docn": "checklist pending",
+      "bundle": null,
+      "becomes": {
+        "at": 22,
+        "st": "AWAITING",
+        "docn": "5 outstanding",
+        "outstanding": [
+          "Two most recent payslips",
+          "90 days of bank statements",
+          "Photo identification"
+        ],
+        "chase": "Upload link issued 25 Jul · awaiting first open"
+      }
+    }
+  ]
+}

@@ -4,6 +4,21 @@ All notable changes to this project. Newest first.
 
 ---
 
+## [Unreleased] - config/ as the source of truth
+
+First step of separating the demonstrator into the services described in ARCHITECTURE.md section 10. No behaviour change.
+
+### Changed
+- **Data moved out of the console into `config/`** - the agent plan, product catalogue and status model, the credit policy pack, roles, port authentication and the scenarios (scripted cases, secured cases, document bundles, simulator pools). 34 constants, about 95 KB of scenario data. The policy pack and agent list use full field names in place of positional arrays.
+- The console stays one self-contained file. `npm run sync:config` writes each value into a marked `/* @config:NAME */` block; `tools/config-map.js` lists every mapping. Every value was checked identical before and after the move.
+- `npm run build:site` refuses to build if the console has drifted from `config/`.
+- `tools/build-site.js` no longer crashes on a fresh clone when the git-ignored demo video is absent; it keeps the existing `site/demo.mp4` and warns.
+
+### Added
+- **Suite 14 · config source of truth** (10 tests) - the console matches `config/`; the running page holds the config values; every agent dependency runs earlier in the plan; the assessor decision is the single human step; rule ids are unique; severities, categories, statuses, agents and products referenced by scenarios all exist. 197 tests, all passing.
+
+---
+
 ## [0.9.0] - 2026-09-27 - Assessment remediation
 
 Closes the three findings of the external assessment of 27 September 2026, plus two more of the same class found while fixing them.

@@ -1,0 +1,359 @@
+{
+  "severities": [
+    "KNOCKOUT",
+    "DECLINE",
+    "REFER",
+    "HARD",
+    "WARN"
+  ],
+  "rules": [
+    {
+      "category": "Hard knockout — evaluated at intake, before any agent is dispatched",
+      "rules": [
+        {
+          "id": "KO-001",
+          "name": "Loan amount within product bounds",
+          "expression": "amount >= 5000 and amount <= 75000",
+          "severity": "KNOCKOUT",
+          "source": "Credit policy",
+          "active": true
+        },
+        {
+          "id": "KO-002",
+          "name": "No undischarged bankruptcy or Part IX/X arrangement",
+          "expression": "afsa.status != \"UNDISCHARGED\"",
+          "severity": "KNOCKOUT",
+          "source": "Bankruptcy Act 1966",
+          "active": true
+        },
+        {
+          "id": "KO-003",
+          "name": "Applicant aged 18 or over at settlement",
+          "expression": "applicant.age >= 18",
+          "severity": "KNOCKOUT",
+          "source": "National Credit Code",
+          "active": true
+        },
+        {
+          "id": "KO-004",
+          "name": "Australian citizen, PR, or eligible visa",
+          "expression": "residency in ALLOWED_RESIDENCY",
+          "severity": "KNOCKOUT",
+          "source": "Credit policy",
+          "active": true
+        },
+        {
+          "id": "KO-005",
+          "name": "Stated purpose within product scope",
+          "expression": "purpose in TMD.permitted_purposes",
+          "severity": "KNOCKOUT",
+          "source": "Corporations Act Pt 7.8A · DDO",
+          "active": true
+        },
+        {
+          "id": "KO-006",
+          "name": "Identity verified to at least 2 data points",
+          "expression": "dvs.matched_points >= 2",
+          "severity": "KNOCKOUT",
+          "source": "AML/CTF Act 2006",
+          "active": true
+        }
+      ]
+    },
+    {
+      "category": "Serviceability",
+      "rules": [
+        {
+          "id": "SRV-000",
+          "name": "Verified income available for assessment",
+          "expression": "income.assessable != null",
+          "severity": "DECLINE",
+          "source": "NCCP s131",
+          "active": true
+        },
+        {
+          "id": "SRV-001",
+          "name": "Net Surplus Ratio at or above minimum",
+          "expression": "nsr >= params.min_nsr",
+          "severity": "DECLINE",
+          "source": "NCCP s131(2)(a)",
+          "active": true
+        },
+        {
+          "id": "SRV-002",
+          "name": "Uncommitted monthly income at or above floor",
+          "expression": "umi >= params.min_umi_monthly",
+          "severity": "DECLINE",
+          "source": "NCCP s131(2)(a)",
+          "active": true
+        },
+        {
+          "id": "SRV-003",
+          "name": "Debt-to-income within ceiling",
+          "expression": "dti <= params.max_dti",
+          "severity": "REFER",
+          "source": "Credit policy",
+          "active": true
+        },
+        {
+          "id": "SRV-004",
+          "name": "Assessment rate includes the policy buffer",
+          "expression": "assessment_rate == contracted_rate + params.buffer",
+          "severity": "HARD",
+          "source": "APG 223 principles",
+          "active": true
+        },
+        {
+          "id": "SRV-005",
+          "name": "Loan-to-income within ceiling",
+          "expression": "lti <= params.max_lti",
+          "severity": "REFER",
+          "source": "Credit policy",
+          "active": true
+        }
+      ]
+    },
+    {
+      "category": "Income",
+      "rules": [
+        {
+          "id": "INC-002",
+          "name": "Declared income verifiable within tolerance",
+          "expression": "abs(declared - verified) / declared <= 0.10",
+          "severity": "DECLINE",
+          "source": "NCCP s130(1)(c)",
+          "active": true
+        },
+        {
+          "id": "INC-004",
+          "name": "Payslip reconciles to bank salary credits",
+          "expression": "income.reconciliation_variance <= 0.10",
+          "severity": "DECLINE",
+          "source": "NCCP s130(1)(c)",
+          "active": true
+        },
+        {
+          "id": "INC-007",
+          "name": "Variable income shaded to policy percentage",
+          "expression": "overtime*0.80 and commission*0.80 applied",
+          "severity": "HARD",
+          "source": "Credit policy",
+          "active": true
+        },
+        {
+          "id": "INC-009",
+          "name": "Minimum employment tenure in current role",
+          "expression": "employment.months >= 6",
+          "severity": "REFER",
+          "source": "Credit policy",
+          "active": true
+        },
+        {
+          "id": "INC-011",
+          "name": "Minimum trading history for self-employed or gig",
+          "expression": "trading.months >= 24",
+          "severity": "REFER",
+          "source": "Credit policy",
+          "active": true
+        }
+      ]
+    },
+    {
+      "category": "Expenses and conduct",
+      "rules": [
+        {
+          "id": "EXP-001",
+          "name": "Assessed expenses are the higher of declared, actual and HEM",
+          "expression": "assessed == max(declared, actual, hem)",
+          "severity": "HARD",
+          "source": "ASIC RG 209.94",
+          "active": true
+        },
+        {
+          "id": "CND-001",
+          "name": "Dishonours within tolerance",
+          "expression": "count(dishonours, months <= 12) <= 2",
+          "severity": "REFER",
+          "source": "Credit policy",
+          "active": true
+        },
+        {
+          "id": "CND-003",
+          "name": "Gambling within share of net income",
+          "expression": "gambling_ratio_90d <= 0.05",
+          "severity": "REFER",
+          "source": "ASIC RG 209",
+          "active": true
+        },
+        {
+          "id": "CND-004",
+          "name": "Buy-now-pay-later facilities within ceiling",
+          "expression": "count(bnpl_active) <= 3",
+          "severity": "REFER",
+          "source": "Credit policy",
+          "active": true
+        },
+        {
+          "id": "CND-005",
+          "name": "Overdrawn days within tolerance",
+          "expression": "overdrawn_days_12m <= 14",
+          "severity": "WARN",
+          "source": "Credit policy",
+          "active": true
+        }
+      ]
+    },
+    {
+      "category": "Credit bureau",
+      "rules": [
+        {
+          "id": "BUR-004",
+          "name": "No unpaid default above threshold in 24 months",
+          "expression": "count(defaults, amount>500 and age<=24 and unpaid) == 0",
+          "severity": "REFER",
+          "source": "Credit policy",
+          "active": true
+        },
+        {
+          "id": "BUR-007",
+          "name": "Financial Hardship Information excluded from delinquency assessment",
+          "expression": "fhi not treated as rhi_late",
+          "severity": "HARD",
+          "source": "Privacy Act Pt IIIA · CR Code",
+          "active": true
+        },
+        {
+          "id": "BUR-009",
+          "name": "Credit score at or above floor",
+          "expression": "bureau.score >= params.min_score",
+          "severity": "REFER",
+          "source": "Credit policy",
+          "active": true
+        },
+        {
+          "id": "CDT-002",
+          "name": "Credit enquiries within ceiling",
+          "expression": "count(enquiries, months <= 6) <= 5",
+          "severity": "REFER",
+          "source": "Credit policy",
+          "active": true
+        },
+        {
+          "id": "CDT-005",
+          "name": "Credit card limits converted to notional repayment",
+          "expression": "card_limit * 0.038 applied monthly",
+          "severity": "HARD",
+          "source": "Credit policy",
+          "active": true
+        },
+        {
+          "id": "BUR-012",
+          "name": "No court judgment in the last 60 months",
+          "expression": "count(judgments, months <= 60) == 0",
+          "severity": "REFER",
+          "source": "Credit policy",
+          "active": false
+        }
+      ]
+    },
+    {
+      "category": "Identity and fraud",
+      "rules": [
+        {
+          "id": "IDV-001",
+          "name": "Identity verified to three data points",
+          "expression": "dvs.matched_points == 3",
+          "severity": "REFER",
+          "source": "AML/CTF Act 2006",
+          "active": true
+        },
+        {
+          "id": "FRD-001",
+          "name": "No document tamper signals",
+          "expression": "docint.tamper_signals == 0",
+          "severity": "DECLINE",
+          "source": "Credit policy",
+          "active": true
+        },
+        {
+          "id": "FRD-002",
+          "name": "No multi-application device velocity",
+          "expression": "count(apps, same_device and days <= 30) <= 1",
+          "severity": "DECLINE",
+          "source": "Credit policy",
+          "active": true
+        },
+        {
+          "id": "FRD-003",
+          "name": "Employer verifiable on the ABR",
+          "expression": "abr.lookup(employer).status == \"ACTIVE\"",
+          "severity": "REFER",
+          "source": "Credit policy",
+          "active": true
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "GAM-001",
+      "name": "Gambling ceiling tightened to 3% of net income",
+      "expression": "gambling_ratio_90d <= 0.03",
+      "severity": "REFER",
+      "citation": "Retail Credit Policy v9.2 · §4.3.1 \"Conduct indicators\", p.28",
+      "confidence": 0.94,
+      "reviewNote": "Conflicts with active CND-003 (5%) — activating this will supersede it",
+      "category": "Expenses and conduct"
+    },
+    {
+      "id": "BNPL-002",
+      "name": "BNPL commitments included at 4% of limit, not actual repayment",
+      "expression": "bnpl_limit * 0.04 applied monthly",
+      "severity": "HARD",
+      "citation": "Retail Credit Policy v9.2 · §5.1.4 \"Notional repayments\", p.34",
+      "confidence": 0.91,
+      "reviewNote": "New rule — no conflict",
+      "category": "Expenses and conduct"
+    },
+    {
+      "id": "INC-014",
+      "name": "Casual employment requires 12 months with the same employer",
+      "expression": "casual and employer_months >= 12",
+      "severity": "REFER",
+      "citation": "Retail Credit Policy v9.2 · §3.2.7 \"Casual and non-permanent income\", p.19",
+      "confidence": 0.88,
+      "reviewNote": "New rule — no conflict",
+      "category": "Income"
+    },
+    {
+      "id": "SRV-007",
+      "name": "Minimum NSR raised to 1.15 for loans above $40,000",
+      "expression": "amount > 40000 implies nsr >= 1.15",
+      "severity": "DECLINE",
+      "citation": "Retail Credit Policy v9.2 · §6.2 \"Serviceability by band\", p.41",
+      "confidence": 0.86,
+      "reviewNote": "Extends SRV-001 with an amount-banded threshold",
+      "category": "Serviceability"
+    },
+    {
+      "id": "BUR-015",
+      "name": "Telco and utility defaults weighted separately from credit defaults",
+      "expression": "default.class in (\"TELCO\",\"UTILITY\") scored at 0.4 weight",
+      "severity": "REFER",
+      "citation": "Retail Credit Policy v9.2 · §7.4 \"Default classification\", p.47",
+      "confidence": 0.79,
+      "reviewNote": "Would materially change outcomes for thin-file applicants",
+      "category": "Credit bureau"
+    },
+    {
+      "id": "EXP-004",
+      "name": "Dependants add $420/mo each to the HEM floor",
+      "expression": "hem_floor += dependants * 420",
+      "severity": "HARD",
+      "citation": "Retail Credit Policy v9.2 · §5.2 \"Household composition\", p.36",
+      "confidence": 0.71,
+      "reviewNote": "Below the 0.75 review threshold — verify the figure against the source clause",
+      "category": "Expenses and conduct"
+    }
+  ]
+}

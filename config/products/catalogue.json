@@ -1,0 +1,182 @@
+{
+  "products": {
+    "PL": {
+      "n": "Personal Loan",
+      "sub": "Unsecured",
+      "pack": "au_unsecured_pl@2.3.0",
+      "plan": "unsecured_personal_loan@1.0.0",
+      "secured": 0,
+      "live": 1,
+      "rng": "$5,000 – $75,000",
+      "term": "12 – 84 months",
+      "note": "The reference flow. Identity, documents, income, expenses, bureau, fraud, serviceability."
+    },
+    "AUTO": {
+      "n": "Vehicle Loan",
+      "sub": "Secured",
+      "pack": "au_auto_secured@1.4.0",
+      "plan": "secured_auto_loan@1.0.0",
+      "secured": 1,
+      "live": 1,
+      "rng": "$10,000 – $150,000",
+      "term": "24 – 84 months",
+      "note": "Adds collateral: valuation, PPSR encumbrance search, NEVDIS write-off and theft status, LVR."
+    },
+    "HOME": {
+      "n": "Home Loan",
+      "sub": "Secured · residential",
+      "pack": "au_resi_mortgage@3.1.0",
+      "plan": "resi_mortgage@1.0.0",
+      "secured": 1,
+      "live": 1,
+      "rng": "$100,000 – $2,000,000",
+      "term": "10 – 30 years",
+      "note": "Adds property valuation, title search, deposit sourcing, LMI and multi-applicant handling."
+    },
+    "SME": {
+      "n": "Business Loan",
+      "sub": "Secured & unsecured",
+      "pack": "au_sme@0.9.0-draft",
+      "plan": "sme_lending@0.9.0",
+      "secured": 1,
+      "live": 0,
+      "rng": "$20,000 – $500,000",
+      "term": "12 – 60 months",
+      "note": "Entity verification, financial statement spreading, director guarantees. Policy pack in development."
+    }
+  },
+  "offerings": {
+    "PL": {
+      "sku": "APX-PL",
+      "n": "Personal Loans",
+      "list": 180000,
+      "holds": "Unsecured personal lending. Extends to cards and overdrafts on the same pack.",
+      "adds": "12 agents · au_unsecured_pl · bureau, identity, AML, banking, employer ports"
+    },
+    "AUTO": {
+      "sku": "APX-VL",
+      "n": "Vehicle Loans",
+      "list": 165000,
+      "holds": "Motor vehicle, marine and equipment finance against the asset.",
+      "adds": "+ Collateral & Security agent · Redbook valuation, PPSR, NEVDIS ports"
+    },
+    "HOME": {
+      "sku": "APX-HL",
+      "n": "Home Loans",
+      "list": 240000,
+      "holds": "Owner-occupier and investment residential mortgages.",
+      "adds": "+ Collateral & Security agent · CoreLogic AVM, land titles, LMI referral"
+    },
+    "SME": {
+      "sku": "APX-BL",
+      "n": "Business Loans",
+      "list": 195000,
+      "holds": "Secured and unsecured commercial lending to operating entities.",
+      "adds": "+ entity verification, financial statement spreading, director guarantees"
+    }
+  },
+  "bundleTiers": [
+    {
+      "n": 2,
+      "disc": 0.12
+    },
+    {
+      "n": 3,
+      "disc": 0.18
+    },
+    {
+      "n": 4,
+      "disc": 0.25
+    }
+  ],
+  "bundleLabels": [
+    {
+      "lines": [
+        "PL",
+        "AUTO",
+        "HOME",
+        "SME"
+      ],
+      "n": "Full Origination Suite"
+    },
+    {
+      "lines": [
+        "PL",
+        "AUTO",
+        "HOME"
+      ],
+      "n": "Consumer Portfolio"
+    },
+    {
+      "lines": [
+        "AUTO",
+        "HOME"
+      ],
+      "n": "Secured Portfolio"
+    },
+    {
+      "lines": [
+        "PL",
+        "AUTO"
+      ],
+      "n": "Retail Starter"
+    }
+  ],
+  "statuses": {
+    "NEW": {
+      "k": "s-new",
+      "l": "New",
+      "act": null
+    },
+    "AWAITING": {
+      "k": "s-await",
+      "l": "Awaiting docs",
+      "act": "Chase"
+    },
+    "READY": {
+      "k": "s-ready",
+      "l": "Docs received",
+      "act": "Process"
+    },
+    "PROCESSING": {
+      "k": "s-proc",
+      "l": "Processing",
+      "act": "Watch"
+    },
+    "APPROVAL": {
+      "k": "s-appr",
+      "l": "Ready for approval",
+      "act": "Decide"
+    },
+    "FRAUD": {
+      "k": "s-fraud",
+      "l": "Fraud hold",
+      "act": "Review"
+    },
+    "AUTO": {
+      "k": "s-auto",
+      "l": "Auto-declined",
+      "act": "Review"
+    },
+    "APPROVED": {
+      "k": "s-done",
+      "l": "Approved",
+      "act": "Open"
+    },
+    "DECLINED": {
+      "k": "s-decl",
+      "l": "Declined",
+      "act": "Open"
+    }
+  },
+  "obligations": [
+    "s130 inquiries",
+    "s130 verification",
+    "s131 not unsuitable",
+    "CR Code purpose",
+    "AML/CTF KYC",
+    "CDR consent",
+    "DDO / TMD",
+    "s132 assessment"
+  ]
+}

@@ -1,0 +1,1990 @@
+{
+  "cases": [
+    {
+      "pr": "AUTO",
+      "ref": "AP-2026-05012",
+      "nm": "Jordan Ellis",
+      "age": 35,
+      "occ": "Site supervisor · 5 yrs",
+      "amt": 42000,
+      "term": 60,
+      "purp": "2023 Toyota RAV4 Cruiser · dealer",
+      "chan": "Dealer · Metro Motors",
+      "arr": 41,
+      "st": "READY",
+      "sla": [
+        3,
+        48
+      ],
+      "docn": "6 docs · 13 pg",
+      "bundle": "B2",
+      "ag": {
+        "intake": [
+          [
+            "f",
+            "Application valid · secured vehicle finance",
+            "$42,000 · 60 months",
+            "schema:application@2.1"
+          ],
+          [
+            "f",
+            "9 evidence items required",
+            "Adds dealer invoice, insurance certificate, VIN",
+            "product:AUTO-SEC-AU"
+          ]
+        ],
+        "ident": [
+          [
+            "f",
+            "DVS match 3 / 3 fields",
+            "",
+            "dvs:resp.match_matrix"
+          ],
+          [
+            "f",
+            "KYC risk rating: LOW",
+            "",
+            "kyc:rating"
+          ]
+        ],
+        "bureau": [
+          [
+            "f",
+            "Credit score 748 · file age 11 yrs",
+            "No adverse entries",
+            "bureau:score"
+          ],
+          [
+            "f",
+            "RHI clean across 24 months",
+            "",
+            "bureau:rhi[0..2]"
+          ]
+        ],
+        "docoll": [
+          [
+            "f",
+            "All 9 items satisfied",
+            "Dealer invoice and comprehensive insurance included",
+            "portal:batch_0061"
+          ]
+        ],
+        "bank": [
+          [
+            "f",
+            "12 months retrieved · 2 accounts",
+            "",
+            "cdr:accounts[0..1]"
+          ],
+          [
+            "f",
+            "Living expenses $3,040 / mo",
+            "HEM $2,860 — assessed at higher",
+            "cdr:txn.categorised"
+          ],
+          [
+            "f",
+            "Conduct clean",
+            "",
+            "cdr:conduct"
+          ]
+        ],
+        "collat": [
+          [
+            "a",
+            "Identifying asset — VIN JTMB1RFV80D084412"
+          ],
+          [
+            "f",
+            "2023 Toyota RAV4 Cruiser AWD · 41,200 km",
+            "Matched to dealer invoice",
+            "nevdis:vehicle"
+          ],
+          [
+            "a",
+            "Requesting valuation — Redbook trade and retail"
+          ],
+          [
+            "f",
+            "Valuation $53,800 retail · $48,200 trade",
+            "Confidence band ±4.2%",
+            "valuation:redbook"
+          ],
+          [
+            "a",
+            "Searching PPSR for registered security interests"
+          ],
+          [
+            "f",
+            "PPSR clear — 0 registered interests",
+            "Search certificate 2026-07-25-8841203",
+            "ppsr:search"
+          ],
+          [
+            "a",
+            "Checking NEVDIS write-off and theft status"
+          ],
+          [
+            "f",
+            "NEVDIS clear",
+            "Not recorded as written off, stolen or repairable",
+            "nevdis:status"
+          ],
+          [
+            "f",
+            "LVR 78.1% — maximum 100% ✓",
+            "$42,000 against $53,800 retail",
+            "rule:LVR-001"
+          ],
+          [
+            "f",
+            "Comprehensive insurance verified",
+            "Policy current, financier noted as interested party",
+            "insurer:verify"
+          ]
+        ],
+        "docint": [
+          [
+            "f",
+            "6 documents · mean classification 0.97",
+            "Incl. dealer invoice and insurance certificate",
+            "docint:classify"
+          ],
+          [
+            "f",
+            "29 entities · mean confidence 0.95",
+            "",
+            "docint:extract"
+          ],
+          [
+            "f",
+            "Document integrity: PASS",
+            "",
+            "docint:integrity"
+          ]
+        ],
+        "income": [
+          [
+            "f",
+            "Variance 0.7% — within threshold",
+            "Declared $112,000 · verified $111,220",
+            "income:reconciliation"
+          ],
+          [
+            "f",
+            "Assessable monthly income $6,940 net",
+            "",
+            "income:assessable"
+          ]
+        ],
+        "fraud": [
+          [
+            "f",
+            "No inconsistencies detected",
+            "Asset, invoice and applicant all corroborate",
+            "fraud:matrix"
+          ],
+          [
+            "f",
+            "Fraud score 0.03 — LOW",
+            "",
+            "fraud:score"
+          ]
+        ],
+        "serv": [
+          [
+            "a",
+            "Policy pack pinned au_auto_secured@1.4.0"
+          ],
+          [
+            "a",
+            "Assessment rate 8.49% + 2.50% buffer = 10.99%"
+          ],
+          [
+            "f",
+            "NSR 1.54 — minimum 1.10 ✓",
+            "",
+            "rule:SRV-001"
+          ],
+          [
+            "f",
+            "LVR 78.1% within secured policy ✓",
+            "",
+            "rule:LVR-001"
+          ],
+          [
+            "f",
+            "38 pass · 0 fail · 0 near-miss",
+            "Secured pack includes 4 collateral rules",
+            "policy:evaluation"
+          ]
+        ],
+        "risk": [
+          [
+            "f",
+            "PD 1.4% · Risk grade A−",
+            "Secured by a clear-title asset at 78% LVR",
+            "risk:scorecard@4.1"
+          ],
+          [
+            "f",
+            "Pricing tier 2 — 8.49% p.a.",
+            "Comparison rate 9.02%",
+            "ratecard:AUTO-SEC@4"
+          ]
+        ],
+        "memo": [
+          [
+            "f",
+            "Recommendation: APPROVE",
+            "Asset clear, LVR comfortable, serviceability strong",
+            "memo:recommendation"
+          ],
+          [
+            "f",
+            "Case confidence 0.93",
+            "",
+            "memo:confidence"
+          ],
+          [
+            "f",
+            "Statutory artefacts generated",
+            "",
+            "compliance:artefacts"
+          ]
+        ]
+      },
+      "out": {
+        "v": "APPROVE",
+        "k": "r-a",
+        "conf": 93,
+        "saved": 46,
+        "end": "APPROVAL",
+        "lede": "Clear-title asset at 78% LVR with strong serviceability. PPSR shows no registered security interests, NEVDIS is clear, and the Redbook valuation supports the advance with headroom. No conditions beyond standard security registration.",
+        "serv": [
+          [
+            "Assessable income (net monthly)",
+            "$6,940"
+          ],
+          [
+            "Assessed living expenses",
+            "−$3,040"
+          ],
+          [
+            "Existing commitments",
+            "−$285"
+          ],
+          [
+            "Proposed repayment @ 10.99%",
+            "−$913"
+          ],
+          [
+            "Uncommitted monthly income",
+            "$2,702"
+          ],
+          [
+            "Asset value (retail)",
+            "$53,800"
+          ],
+          [
+            "Advance",
+            "$42,000"
+          ]
+        ],
+        "ratios": [
+          [
+            "NSR",
+            "1.54",
+            "min 1.10",
+            1
+          ],
+          [
+            "LVR",
+            "78.1%",
+            "max 100%",
+            1
+          ],
+          [
+            "UMI",
+            "$2,702",
+            "min $400",
+            1
+          ],
+          [
+            "DTI",
+            "2.4",
+            "max 6.0",
+            1
+          ]
+        ],
+        "rules": [
+          [
+            "SRV-001",
+            "Net Surplus Ratio ≥ 1.10",
+            "1.54",
+            "ok",
+            "NCCP s131(2)(a)"
+          ],
+          [
+            "LVR-001",
+            "LVR within product ceiling",
+            "78.1%",
+            "ok",
+            "Credit policy · secured"
+          ],
+          [
+            "SEC-002",
+            "PPSR search clear of prior interests",
+            "0 interests",
+            "ok",
+            "PPS Act 2009"
+          ],
+          [
+            "SEC-003",
+            "NEVDIS write-off and theft status clear",
+            "Clear",
+            "ok",
+            "Credit policy · secured"
+          ],
+          [
+            "SEC-005",
+            "Comprehensive insurance with financier noted",
+            "Verified",
+            "ok",
+            "Credit policy · secured"
+          ],
+          [
+            "BUR-004",
+            "No unpaid default > $500 in 24 months",
+            "0 defaults",
+            "ok",
+            "Credit policy"
+          ]
+        ],
+        "cflicts": [],
+        "str": [
+          "Clear PPSR search — no prior registered security interests",
+          "NEVDIS clear: not written off, stolen or repairable",
+          "LVR of 78.1% leaves substantial equity headroom against the retail valuation",
+          "Comprehensive insurance current with the financier noted as interested party"
+        ],
+        "weak": [
+          "Dealer-originated application — introducer quality monitored separately"
+        ],
+        "mit": [
+          "Asset is a current-model mainstream vehicle with a deep resale market",
+          "Valuation confidence band is tight at ±4.2%"
+        ],
+        "cond": [
+          "Register the security interest on the PPSR prior to disbursement",
+          "Funds disbursed directly to the dealer, not the applicant"
+        ]
+      }
+    },
+    {
+      "pr": "AUTO",
+      "ref": "AP-2026-05018",
+      "nm": "Nadia Farouk",
+      "age": 44,
+      "occ": "Pharmacy owner · 9 yrs",
+      "amt": 58000,
+      "term": 60,
+      "purp": "2021 BMW X3 xDrive30i · private sale",
+      "chan": "Broker · Loanscape",
+      "arr": 88,
+      "st": "READY",
+      "sla": [
+        7,
+        48
+      ],
+      "docn": "7 docs · 15 pg",
+      "bundle": "B7",
+      "ag": {
+        "intake": [
+          [
+            "f",
+            "Application valid · secured vehicle finance",
+            "$58,000 · 60 months",
+            "schema:application@2.1"
+          ],
+          [
+            "f",
+            "10 evidence items required",
+            "Private sale — adds seller verification",
+            "product:AUTO-SEC-AU"
+          ]
+        ],
+        "ident": [
+          [
+            "f",
+            "DVS match 3 / 3 fields",
+            "",
+            "dvs:resp.match_matrix"
+          ],
+          [
+            "f",
+            "KYC risk rating: LOW",
+            "",
+            "kyc:rating"
+          ]
+        ],
+        "bureau": [
+          [
+            "f",
+            "Credit score 712 · file age 15 yrs",
+            "",
+            "bureau:score"
+          ],
+          [
+            "f",
+            "RHI clean across 24 months",
+            "",
+            "bureau:rhi[0..3]"
+          ]
+        ],
+        "docoll": [
+          [
+            "f",
+            "All 10 items satisfied",
+            "",
+            "portal:batch_0064"
+          ]
+        ],
+        "bank": [
+          [
+            "f",
+            "12 months retrieved · 3 accounts",
+            "Business and personal separated",
+            "cdr:accounts[0..2]"
+          ],
+          [
+            "f",
+            "Living expenses $4,120 / mo",
+            "",
+            "cdr:txn.categorised"
+          ],
+          [
+            "f",
+            "Conduct clean",
+            "",
+            "cdr:conduct"
+          ]
+        ],
+        "collat": [
+          [
+            "a",
+            "Identifying asset — VIN WBA5R7C08M7J12045"
+          ],
+          [
+            "f",
+            "2021 BMW X3 xDrive30i · 62,800 km",
+            "Matched to private sale contract",
+            "nevdis:vehicle"
+          ],
+          [
+            "f",
+            "Valuation $54,100 retail · $47,900 trade",
+            "Confidence band ±6.8% — European marque, thinner market",
+            "valuation:redbook"
+          ],
+          [
+            "a",
+            "Searching PPSR for registered security interests"
+          ],
+          [
+            "c",
+            "PPSR: registered security interest found",
+            "Macquarie Leasing, registered 2021-08-14, still current",
+            "ppsr:search"
+          ],
+          [
+            "a",
+            "Requesting payout figure from the secured party"
+          ],
+          [
+            "f",
+            "Payout figure $18,240 — valid to 08 Aug 2026",
+            "Obtained from Macquarie Leasing",
+            "ppsr:payout"
+          ],
+          [
+            "f",
+            "NEVDIS clear",
+            "Not written off, stolen or repairable",
+            "nevdis:status"
+          ],
+          [
+            "c",
+            "LVR 107.2% — maximum 100% ✗",
+            "$58,000 against $54,100 retail valuation",
+            "rule:LVR-001"
+          ],
+          [
+            "f",
+            "Net advance after payout $39,760",
+            "LVR on net advance 73.5%",
+            "collat:net_position"
+          ]
+        ],
+        "docint": [
+          [
+            "f",
+            "7 documents · mean classification 0.96",
+            "",
+            "docint:classify"
+          ],
+          [
+            "f",
+            "34 entities · mean confidence 0.93",
+            "",
+            "docint:extract"
+          ],
+          [
+            "f",
+            "Document integrity: PASS",
+            "",
+            "docint:integrity"
+          ]
+        ],
+        "income": [
+          [
+            "f",
+            "Self-employed — 2-year averaging applied",
+            "Net profit $128,000 and $141,000",
+            "income:averaging"
+          ],
+          [
+            "f",
+            "Assessable monthly income $7,480 net",
+            "After add-backs and one-off exclusions",
+            "income:assessable"
+          ]
+        ],
+        "fraud": [
+          [
+            "f",
+            "Private sale verified",
+            "Seller identity confirmed, matches PPSR registered owner",
+            "fraud:matrix"
+          ],
+          [
+            "f",
+            "Fraud score 0.07 — LOW",
+            "",
+            "fraud:score"
+          ]
+        ],
+        "serv": [
+          [
+            "a",
+            "Policy pack pinned au_auto_secured@1.4.0"
+          ],
+          [
+            "f",
+            "NSR 1.38 — minimum 1.10 ✓",
+            "Serviceability is not the issue",
+            "rule:SRV-001"
+          ],
+          [
+            "c",
+            "LVR-001 FAILED at requested amount",
+            "107.2% against a 100% ceiling",
+            "rule:LVR-001"
+          ],
+          [
+            "f",
+            "Serviceable and compliant at $54,100",
+            "Reduce advance to the retail valuation",
+            "serv:sensitivity"
+          ],
+          [
+            "f",
+            "36 pass · 1 fail · 1 near-miss",
+            "",
+            "policy:evaluation"
+          ]
+        ],
+        "risk": [
+          [
+            "f",
+            "PD 2.2% · Risk grade B+",
+            "Secured, but valuation is thin against the advance",
+            "risk:scorecard@4.1"
+          ],
+          [
+            "f",
+            "Pricing tier 3 — 9.29% p.a.",
+            "Comparison rate 9.88%",
+            "ratecard:AUTO-SEC@4"
+          ]
+        ],
+        "memo": [
+          [
+            "f",
+            "Recommendation: REFER with restructure",
+            "Reduce advance to $54,100 and clear the existing interest",
+            "memo:recommendation"
+          ],
+          [
+            "f",
+            "Case confidence 0.79",
+            "",
+            "memo:confidence"
+          ],
+          [
+            "f",
+            "Statutory artefacts generated",
+            "",
+            "compliance:artefacts"
+          ]
+        ]
+      },
+      "out": {
+        "v": "REFER — RESTRUCTURE TO $54,100",
+        "k": "r-r",
+        "conf": 79,
+        "saved": 49,
+        "end": "APPROVAL",
+        "lede": "Serviceability is comfortable; the collateral is the problem. The vehicle carries a current Macquarie Leasing security interest requiring an $18,240 payout, and the requested $58,000 exceeds the $54,100 retail valuation — an LVR of 107.2% against a 100% ceiling. Restructure to $54,100 with the existing interest discharged at settlement.",
+        "serv": [
+          [
+            "Assessable income (net monthly)",
+            "$7,480"
+          ],
+          [
+            "Assessed living expenses",
+            "−$4,120"
+          ],
+          [
+            "Proposed repayment @ 9.29%",
+            "−$1,213"
+          ],
+          [
+            "Uncommitted monthly income",
+            "$2,147"
+          ],
+          [
+            "Asset value (retail)",
+            "$54,100"
+          ],
+          [
+            "Requested advance",
+            "$58,000"
+          ],
+          [
+            "Existing PPSR payout",
+            "−$18,240"
+          ],
+          [
+            "Net advance to seller",
+            "$39,760"
+          ]
+        ],
+        "ratios": [
+          [
+            "NSR",
+            "1.38",
+            "min 1.10",
+            1
+          ],
+          [
+            "LVR @ $58,000",
+            "107.2%",
+            "max 100%",
+            0
+          ],
+          [
+            "LVR @ $54,100",
+            "100.0%",
+            "max 100%",
+            1
+          ],
+          [
+            "Prior interests",
+            "1",
+            "max 0",
+            0
+          ]
+        ],
+        "rules": [
+          [
+            "SRV-001",
+            "Net Surplus Ratio ≥ 1.10",
+            "1.38",
+            "ok",
+            "NCCP s131(2)(a)"
+          ],
+          [
+            "LVR-001",
+            "LVR within product ceiling",
+            "107.2%",
+            "bad",
+            "Credit policy · secured"
+          ],
+          [
+            "SEC-002",
+            "PPSR search clear of prior interests",
+            "1 interest — Macquarie Leasing",
+            "bad",
+            "PPS Act 2009"
+          ],
+          [
+            "SEC-003",
+            "NEVDIS write-off and theft status clear",
+            "Clear",
+            "ok",
+            "Credit policy · secured"
+          ],
+          [
+            "SEC-004",
+            "Payout figure obtained and within validity",
+            "$18,240 to 08 Aug",
+            "near",
+            "Credit policy · secured"
+          ]
+        ],
+        "cflicts": [
+          [
+            "Registered security interest on the asset",
+            "Macquarie Leasing holds a current registration from August 2021. A payout figure of $18,240 has been obtained, valid to 8 August 2026. The interest must be discharged at settlement or the lender takes second-ranking security.",
+            "high",
+            "Resolvable — condition precedent"
+          ],
+          [
+            "Advance exceeds valuation",
+            "Requested $58,000 against a retail valuation of $54,100 gives an LVR of 107.2%, above the 100% product ceiling.",
+            "high",
+            "Open — restructure recommended"
+          ]
+        ],
+        "str": [
+          "Serviceability comfortable with an NSR of 1.38 and $2,147 uncommitted monthly income",
+          "Nine years self-employed with two years of consistent, verified financials",
+          "Seller identity confirmed and matches the PPSR registered owner",
+          "NEVDIS clear"
+        ],
+        "weak": [
+          "Requested advance exceeds the retail valuation — LVR 107.2%",
+          "Existing Macquarie Leasing security interest must be discharged",
+          "European marque valuation carries a wider ±6.8% confidence band"
+        ],
+        "mit": [
+          "Net advance after payout is $39,760 — an LVR of 73.5% on the money actually at risk",
+          "Payout figure already obtained and valid for a further two weeks"
+        ],
+        "cond": [
+          "Restructure the advance to $54,100 to bring LVR to the ceiling",
+          "Discharge the Macquarie Leasing interest at settlement from loan proceeds",
+          "Register the lender’s security interest on the PPSR before disbursement",
+          "Re-obtain the payout figure if settlement falls after 8 August 2026"
+        ]
+      }
+    },
+    {
+      "pr": "AUTO",
+      "ref": "AP-2026-05023",
+      "nm": "Wes Doherty",
+      "age": 29,
+      "occ": "Landscaper · 3 yrs",
+      "amt": 31000,
+      "term": 60,
+      "purp": "2019 Ford Ranger Wildtrak · private sale",
+      "chan": "Direct · Web",
+      "arr": 63,
+      "st": "READY",
+      "sla": [
+        5,
+        48
+      ],
+      "docn": "5 docs · 11 pg",
+      "bundle": "B6",
+      "ag": {
+        "intake": [
+          [
+            "f",
+            "Application valid · secured vehicle finance",
+            "$31,000 · 60 months",
+            "schema:application@2.1"
+          ],
+          [
+            "f",
+            "9 evidence items required",
+            "",
+            "product:AUTO-SEC-AU"
+          ]
+        ],
+        "ident": [
+          [
+            "f",
+            "DVS match 3 / 3 fields",
+            "",
+            "dvs:resp.match_matrix"
+          ],
+          [
+            "f",
+            "KYC risk rating: LOW",
+            "",
+            "kyc:rating"
+          ]
+        ],
+        "bureau": [
+          [
+            "f",
+            "Credit score 689 · file age 7 yrs",
+            "",
+            "bureau:score"
+          ],
+          [
+            "f",
+            "RHI clean across 24 months",
+            "",
+            "bureau:rhi[0..1]"
+          ]
+        ],
+        "docoll": [
+          [
+            "f",
+            "All 9 items satisfied",
+            "",
+            "portal:batch_0066"
+          ]
+        ],
+        "bank": [
+          [
+            "f",
+            "12 months retrieved · 1 account",
+            "",
+            "cdr:accounts[0]"
+          ],
+          [
+            "f",
+            "Living expenses $2,690 / mo",
+            "",
+            "cdr:txn.categorised"
+          ],
+          [
+            "f",
+            "Conduct clean",
+            "",
+            "cdr:conduct"
+          ]
+        ],
+        "collat": [
+          [
+            "a",
+            "Identifying asset — VIN MNAUMFF50KW441208"
+          ],
+          [
+            "f",
+            "2019 Ford Ranger Wildtrak · 108,400 km",
+            "Matched to private sale contract",
+            "nevdis:vehicle"
+          ],
+          [
+            "f",
+            "Valuation $38,600 retail · $33,100 trade",
+            "Confidence band ±5.1%",
+            "valuation:redbook"
+          ],
+          [
+            "f",
+            "PPSR clear — 0 registered interests",
+            "Search certificate 2026-07-25-8841466",
+            "ppsr:search"
+          ],
+          [
+            "a",
+            "Checking NEVDIS write-off and theft status"
+          ],
+          [
+            "c",
+            "NEVDIS: STATUTORY WRITE-OFF recorded",
+            "Written off 2023-11-08 in QLD following flood damage. Statutory write-offs cannot be re-registered in most jurisdictions.",
+            "nevdis:status"
+          ],
+          [
+            "x",
+            "Asset is not acceptable security",
+            "A statutory write-off has no realisable security value and may not be lawfully re-registered",
+            "collat:acceptability"
+          ]
+        ],
+        "docint": [
+          [
+            "f",
+            "5 documents · mean classification 0.96",
+            "",
+            "docint:classify"
+          ],
+          [
+            "f",
+            "24 entities · mean confidence 0.94",
+            "",
+            "docint:extract"
+          ],
+          [
+            "f",
+            "Document integrity: PASS",
+            "Documents are genuine — the asset is the problem",
+            "docint:integrity"
+          ]
+        ],
+        "income": [
+          [
+            "f",
+            "Variance 1.8% — within threshold",
+            "",
+            "income:reconciliation"
+          ],
+          [
+            "f",
+            "Assessable monthly income $4,910 net",
+            "",
+            "income:assessable"
+          ]
+        ],
+        "fraud": [
+          [
+            "a",
+            "Assessing whether the write-off was disclosed"
+          ],
+          [
+            "f",
+            "Non-disclosure appears innocent",
+            "Private-sale seller did not disclose; buyer had not searched NEVDIS",
+            "fraud:adjudication"
+          ],
+          [
+            "f",
+            "Fraud score 0.11 — LOW",
+            "No indication the applicant knew",
+            "fraud:score"
+          ]
+        ],
+        "serv": [
+          [
+            "a",
+            "Policy pack pinned au_auto_secured@1.4.0"
+          ],
+          [
+            "f",
+            "NSR 1.44 — minimum 1.10 ✓",
+            "Applicant can afford the loan",
+            "rule:SRV-001"
+          ],
+          [
+            "c",
+            "SEC-003 FAILED — statutory write-off",
+            "Asset is ineligible as security",
+            "rule:SEC-003"
+          ],
+          [
+            "f",
+            "35 pass · 1 fail · 0 near-miss",
+            "The single failure is determinative",
+            "policy:evaluation"
+          ]
+        ],
+        "risk": [
+          [
+            "f",
+            "Risk grade: N/A",
+            "Security ineligible — secured pricing cannot apply",
+            "risk:scorecard@4.1"
+          ]
+        ],
+        "memo": [
+          [
+            "a",
+            "Drafting recommendation and applicant guidance"
+          ],
+          [
+            "f",
+            "Recommendation: DECLINE as structured",
+            "Asset ineligible; applicant serviceable for an alternative",
+            "memo:recommendation"
+          ],
+          [
+            "f",
+            "Case confidence 0.96",
+            "High confidence — NEVDIS is authoritative",
+            "memo:confidence"
+          ],
+          [
+            "f",
+            "Adverse action reasons generated",
+            "Explains the write-off finding and the applicant’s options",
+            "compliance:adverse_action"
+          ]
+        ]
+      },
+      "out": {
+        "v": "DECLINE — SECURITY INELIGIBLE",
+        "k": "r-d",
+        "conf": 96,
+        "saved": 44,
+        "end": "APPROVAL",
+        "lede": "The applicant is fine; the vehicle is not. NEVDIS records a statutory write-off in Queensland from November 2023 following flood damage. A statutory write-off cannot lawfully be re-registered in most jurisdictions and has no realisable security value. Serviceability passes comfortably at an NSR of 1.44 — this applicant would be approved against an eligible asset, and the decline letter says so.",
+        "serv": [
+          [
+            "Assessable income (net monthly)",
+            "$4,910"
+          ],
+          [
+            "Assessed living expenses",
+            "−$2,690"
+          ],
+          [
+            "Proposed repayment @ 9.99%",
+            "−$658"
+          ],
+          [
+            "Uncommitted monthly income",
+            "$1,562"
+          ],
+          [
+            "Asset valuation (if eligible)",
+            "$38,600"
+          ],
+          [
+            "NEVDIS status",
+            "Statutory write-off"
+          ]
+        ],
+        "ratios": [
+          [
+            "NSR",
+            "1.44",
+            "min 1.10",
+            1
+          ],
+          [
+            "UMI",
+            "$1,562",
+            "min $400",
+            1
+          ],
+          [
+            "NEVDIS status",
+            "Written off",
+            "clear",
+            0
+          ],
+          [
+            "Security eligible",
+            "No",
+            "yes",
+            0
+          ]
+        ],
+        "rules": [
+          [
+            "SRV-001",
+            "Net Surplus Ratio ≥ 1.10",
+            "1.44",
+            "ok",
+            "NCCP s131(2)(a)"
+          ],
+          [
+            "SEC-002",
+            "PPSR search clear of prior interests",
+            "0 interests",
+            "ok",
+            "PPS Act 2009"
+          ],
+          [
+            "SEC-003",
+            "NEVDIS write-off and theft status clear",
+            "Statutory write-off 2023-11-08",
+            "bad",
+            "Credit policy · secured"
+          ],
+          [
+            "LVR-001",
+            "LVR within product ceiling",
+            "80.3% (moot)",
+            "ok",
+            "Credit policy · secured"
+          ],
+          [
+            "BUR-004",
+            "No unpaid default > $500 in 24 months",
+            "0 defaults",
+            "ok",
+            "Credit policy"
+          ]
+        ],
+        "cflicts": [
+          [
+            "Statutory write-off on NEVDIS",
+            "The vehicle was written off in Queensland on 8 November 2023 following flood damage. Statutory write-offs may not be re-registered in most Australian jurisdictions and carry no realisable security value.",
+            "critical",
+            "Determinative — asset ineligible"
+          ]
+        ],
+        "str": [
+          "Serviceability comfortable — NSR 1.44 with $1,562 uncommitted monthly income",
+          "Clean bureau file, score 689, no adverse entries",
+          "Documents genuine with no integrity concerns",
+          "Non-disclosure appears innocent — the applicant had not searched NEVDIS"
+        ],
+        "weak": [
+          "The asset is a statutory write-off and cannot serve as security"
+        ],
+        "mit": [
+          "The applicant is creditworthy and would be approved against an eligible vehicle"
+        ],
+        "cond": [
+          "Decline as structured, with a written invitation to reapply against an eligible vehicle",
+          "Adverse action letter to state the NEVDIS finding plainly so the applicant can act on it",
+          "Applicant to be advised of their right to obtain their own NEVDIS search before any private purchase"
+        ]
+      }
+    },
+    {
+      "pr": "AUTO",
+      "ref": "AP-2026-05027",
+      "nm": "Simone Lattier",
+      "age": 33,
+      "occ": "Veterinary nurse · 6 yrs",
+      "amt": 24000,
+      "term": 48,
+      "purp": "2022 Mazda CX-5 · dealer",
+      "chan": "Dealer · Northside Auto",
+      "arr": 520,
+      "st": "AWAITING",
+      "sla": [
+        8,
+        48
+      ],
+      "docn": "3 outstanding",
+      "bundle": null,
+      "outstanding": [
+        "Dealer tax invoice with VIN",
+        "Comprehensive insurance certificate of currency",
+        "Two most recent payslips"
+      ],
+      "chase": "First request 25 Jul 01:40 · dealer notified · reminder due in 12h"
+    },
+    {
+      "pr": "HOME",
+      "ref": "AP-2026-05105",
+      "nm": "Ben & Mia Castellano",
+      "age": 36,
+      "occ": "Joint · engineer + physiotherapist",
+      "amt": 780000,
+      "term": 360,
+      "purp": "Owner-occupier purchase · Coburg VIC",
+      "chan": "Broker · Connective",
+      "arr": 132,
+      "st": "READY",
+      "sla": [
+        11,
+        72
+      ],
+      "docn": "12 docs · 41 pg",
+      "bundle": "B1",
+      "ag": {
+        "intake": [
+          [
+            "f",
+            "Joint application valid",
+            "$780,000 · 30 years · owner-occupier P&I",
+            "schema:application@2.1"
+          ],
+          [
+            "f",
+            "14 evidence items required",
+            "Per applicant, plus contract of sale and deposit evidence",
+            "product:RESI-AU"
+          ],
+          [
+            "f",
+            "TMD consistent",
+            "Owner-occupier, within target market",
+            "tmd:RESI-AU@6"
+          ]
+        ],
+        "ident": [
+          [
+            "f",
+            "DVS match 3 / 3 — both applicants",
+            "",
+            "dvs:resp.match_matrix"
+          ],
+          [
+            "f",
+            "KYC risk rating: LOW (both)",
+            "",
+            "kyc:rating"
+          ]
+        ],
+        "bureau": [
+          [
+            "f",
+            "Scores 771 / 758 · files 13 and 10 yrs",
+            "Both clean",
+            "bureau:score"
+          ],
+          [
+            "f",
+            "RHI clean across 24 months — both",
+            "",
+            "bureau:rhi"
+          ],
+          [
+            "f",
+            "Declared liabilities reconcile",
+            "1 card each, both declared",
+            "bureau:reconciliation"
+          ]
+        ],
+        "docoll": [
+          [
+            "f",
+            "All 14 items satisfied",
+            "Contract of sale and deposit evidence included",
+            "portal:batch_0071"
+          ]
+        ],
+        "bank": [
+          [
+            "f",
+            "12 months retrieved · 4 accounts",
+            "Joint and individual",
+            "cdr:accounts[0..3]"
+          ],
+          [
+            "f",
+            "Living expenses $6,240 / mo",
+            "HEM $5,910 for 2 adults + 1 dependant",
+            "cdr:txn.categorised"
+          ],
+          [
+            "f",
+            "Genuine savings $94,000 over 9 months",
+            "Satisfies the 5% genuine savings requirement",
+            "cdr:savings"
+          ],
+          [
+            "f",
+            "Conduct clean",
+            "",
+            "cdr:conduct"
+          ]
+        ],
+        "collat": [
+          [
+            "a",
+            "Identifying security — 14 Elm St, Coburg VIC 3058"
+          ],
+          [
+            "a",
+            "Ordering valuation — desktop with AVM corroboration"
+          ],
+          [
+            "f",
+            "Valuation $885,000",
+            "Desktop valuation; AVM range $862k–$901k, confidence HIGH",
+            "valuation:corelogic"
+          ],
+          [
+            "a",
+            "Ordering title search — Land Use Victoria"
+          ],
+          [
+            "f",
+            "Title clear · Vol 11842 Fol 337",
+            "Registered proprietor matches vendor on the contract of sale",
+            "title:search"
+          ],
+          [
+            "f",
+            "No caveats, easements or covenants of concern",
+            "One standard sewerage easement, rear boundary",
+            "title:encumbrances"
+          ],
+          [
+            "c",
+            "LVR 88.1% — LMI threshold is 80%",
+            "$780,000 against $885,000 — lenders mortgage insurance required",
+            "rule:LVR-002"
+          ],
+          [
+            "a",
+            "Obtaining LMI premium quotation"
+          ],
+          [
+            "f",
+            "LMI premium $19,840 · capitalised",
+            "Helia quote, LVR 88.1%, owner-occupier P&I",
+            "lmi:quote"
+          ],
+          [
+            "f",
+            "Post-capitalisation LVR 90.3% — maximum 95% ✓",
+            "",
+            "rule:LVR-003"
+          ]
+        ],
+        "docint": [
+          [
+            "f",
+            "12 documents · mean classification 0.97",
+            "Incl. contract of sale, rates notice, deposit receipts",
+            "docint:classify"
+          ],
+          [
+            "f",
+            "78 entities · mean confidence 0.94",
+            "4 fields below threshold, flagged",
+            "docint:extract"
+          ],
+          [
+            "f",
+            "Document integrity: PASS",
+            "",
+            "docint:integrity"
+          ]
+        ],
+        "income": [
+          [
+            "f",
+            "Combined variance 0.9% — within threshold",
+            "Declared $268,000 · verified $265,600",
+            "income:reconciliation"
+          ],
+          [
+            "f",
+            "Assessable combined monthly income $14,820 net",
+            "Both PAYG, tenure 8 and 6 years",
+            "income:assessable"
+          ],
+          [
+            "f",
+            "Income stability: HIGH (both)",
+            "",
+            "income:stability"
+          ]
+        ],
+        "fraud": [
+          [
+            "f",
+            "No inconsistencies detected",
+            "Deposit source traced and consistent",
+            "fraud:matrix"
+          ],
+          [
+            "f",
+            "Fraud score 0.04 — LOW",
+            "",
+            "fraud:score"
+          ]
+        ],
+        "serv": [
+          [
+            "a",
+            "Policy pack pinned au_resi_mortgage@3.1.0"
+          ],
+          [
+            "a",
+            "Assessment rate 6.29% + 3.00% buffer = 9.29%"
+          ],
+          [
+            "f",
+            "NSR 1.24 — minimum 1.10 ✓",
+            "Assessed at the buffered rate over 30 years",
+            "rule:SRV-001"
+          ],
+          [
+            "f",
+            "DTI 5.8 — maximum 6.0 ✓",
+            "Passes within the near-miss margin",
+            "rule:SRV-003"
+          ],
+          [
+            "f",
+            "44 pass · 0 fail · 2 near-miss",
+            "Near-miss: SRV-003, LVR-002",
+            "policy:evaluation"
+          ]
+        ],
+        "risk": [
+          [
+            "f",
+            "PD 0.8% · Risk grade A",
+            "Strong dual income, clean files, LMI-insured above 80%",
+            "risk:scorecard@4.1"
+          ],
+          [
+            "f",
+            "Pricing tier 1 — 6.29% p.a.",
+            "Comparison rate 6.41%",
+            "ratecard:RESI@11"
+          ]
+        ],
+        "memo": [
+          [
+            "f",
+            "Recommendation: APPROVE WITH CONDITIONS",
+            "LMI required; standard purchase conditions apply",
+            "memo:recommendation"
+          ],
+          [
+            "f",
+            "Case confidence 0.89",
+            "DTI near the ceiling moderates confidence",
+            "memo:confidence"
+          ],
+          [
+            "f",
+            "Statutory artefacts generated",
+            "",
+            "compliance:artefacts"
+          ]
+        ]
+      },
+      "out": {
+        "v": "APPROVE WITH CONDITIONS",
+        "k": "r-c",
+        "conf": 89,
+        "saved": 96,
+        "end": "APPROVAL",
+        "lede": "Strong dual-income purchase with clear title. LVR of 88.1% exceeds the 80% threshold so lenders mortgage insurance is required — a $19,840 Helia premium, capitalised, taking the effective LVR to 90.3% against a 95% ceiling. DTI of 5.8 passes within the near-miss margin and is the main thing moderating confidence.",
+        "serv": [
+          [
+            "Combined assessable income (net monthly)",
+            "$14,820"
+          ],
+          [
+            "Assessed living expenses",
+            "−$6,240"
+          ],
+          [
+            "Existing commitments (2 cards)",
+            "−$532"
+          ],
+          [
+            "Proposed repayment @ 9.29% assessed",
+            "−$6,462"
+          ],
+          [
+            "Uncommitted monthly income",
+            "$1,586"
+          ],
+          [
+            "Property valuation",
+            "$885,000"
+          ],
+          [
+            "Loan amount",
+            "$780,000"
+          ],
+          [
+            "LMI premium (capitalised)",
+            "$19,840"
+          ]
+        ],
+        "ratios": [
+          [
+            "NSR",
+            "1.24",
+            "min 1.10",
+            1
+          ],
+          [
+            "LVR",
+            "88.1%",
+            "LMI above 80%",
+            1
+          ],
+          [
+            "LVR post-LMI",
+            "90.3%",
+            "max 95%",
+            1
+          ],
+          [
+            "DTI",
+            "5.8",
+            "max 6.0",
+            1
+          ]
+        ],
+        "rules": [
+          [
+            "SRV-001",
+            "Net Surplus Ratio ≥ 1.10",
+            "1.24",
+            "ok",
+            "NCCP s131(2)(a)"
+          ],
+          [
+            "SRV-003",
+            "Debt-to-income within ceiling",
+            "5.8",
+            "near",
+            "APRA guidance · credit policy"
+          ],
+          [
+            "SRV-004",
+            "Assessment rate includes 3.00% buffer",
+            "9.29%",
+            "ok",
+            "APG 223"
+          ],
+          [
+            "LVR-002",
+            "LMI required above 80% LVR",
+            "88.1% — LMI obtained",
+            "near",
+            "Credit policy · resi"
+          ],
+          [
+            "LVR-003",
+            "Post-capitalisation LVR ≤ 95%",
+            "90.3%",
+            "ok",
+            "Credit policy · resi"
+          ],
+          [
+            "SEC-010",
+            "Title clear of adverse encumbrances",
+            "Clear",
+            "ok",
+            "Land title search"
+          ],
+          [
+            "SAV-001",
+            "Genuine savings ≥ 5% held 3 months",
+            "$94,000 over 9 months",
+            "ok",
+            "Credit policy · resi"
+          ]
+        ],
+        "cflicts": [
+          [
+            "LVR above the LMI threshold",
+            "An 88.1% LVR exceeds the 80% threshold at which lenders mortgage insurance becomes mandatory. A Helia premium of $19,840 has been quoted and capitalised into the loan.",
+            "medium",
+            "Resolved — LMI obtained and capitalised"
+          ]
+        ],
+        "str": [
+          "Two verified PAYG incomes with 8 and 6 years tenure respectively",
+          "Both bureau files clean — scores 771 and 758, no adverse entries",
+          "Genuine savings of $94,000 accumulated over 9 months, comfortably above the 5% requirement",
+          "Title clear with only a standard rear-boundary sewerage easement",
+          "Valuation of $885,000 sits above the $862k–$901k AVM range midpoint"
+        ],
+        "weak": [
+          "LVR of 88.1% requires lenders mortgage insurance",
+          "DTI of 5.8 passes only within the near-miss margin against a 6.0 ceiling",
+          "Uncommitted monthly income of $1,586 is modest for a household with one dependant"
+        ],
+        "mit": [
+          "LMI premium capitalised, keeping the effective LVR at 90.3% against a 95% ceiling",
+          "Assessed at a 3.00% buffer over the contracted rate, so the DTI figure is already stressed",
+          "Both incomes are in sectors with low retrenchment exposure"
+        ],
+        "cond": [
+          "Lenders mortgage insurance to be effected with Helia prior to settlement",
+          "Registered first mortgage over 14 Elm St, Coburg VIC 3058",
+          "Evidence of the balance of funds to complete prior to settlement",
+          "Building insurance noting the lender as mortgagee, effective from exchange"
+        ]
+      }
+    },
+    {
+      "pr": "HOME",
+      "ref": "AP-2026-05112",
+      "nm": "Hannah Reid",
+      "age": 41,
+      "occ": "Solicitor · 12 yrs",
+      "amt": 520000,
+      "term": 360,
+      "purp": "Refinance + cash out · Newcastle NSW",
+      "chan": "Broker · AFG",
+      "arr": 174,
+      "st": "READY",
+      "sla": [
+        14,
+        72
+      ],
+      "docn": "9 docs · 27 pg",
+      "bundle": "B2",
+      "ag": {
+        "intake": [
+          [
+            "f",
+            "Application valid · refinance with cash out",
+            "$520,000 · 30 years",
+            "schema:application@2.1"
+          ],
+          [
+            "f",
+            "11 evidence items required",
+            "Adds existing loan statements and cash-out purpose evidence",
+            "product:RESI-AU"
+          ]
+        ],
+        "ident": [
+          [
+            "f",
+            "DVS match 3 / 3 fields",
+            "",
+            "dvs:resp.match_matrix"
+          ],
+          [
+            "f",
+            "KYC risk rating: LOW",
+            "",
+            "kyc:rating"
+          ]
+        ],
+        "bureau": [
+          [
+            "f",
+            "Credit score 764 · file age 18 yrs",
+            "",
+            "bureau:score"
+          ],
+          [
+            "f",
+            "RHI clean across 24 months",
+            "",
+            "bureau:rhi"
+          ]
+        ],
+        "docoll": [
+          [
+            "f",
+            "All 11 items satisfied",
+            "",
+            "portal:batch_0074"
+          ]
+        ],
+        "bank": [
+          [
+            "f",
+            "12 months retrieved · 2 accounts",
+            "",
+            "cdr:accounts[0..1]"
+          ],
+          [
+            "f",
+            "Living expenses $3,860 / mo",
+            "",
+            "cdr:txn.categorised"
+          ],
+          [
+            "f",
+            "Conduct clean",
+            "",
+            "cdr:conduct"
+          ]
+        ],
+        "collat": [
+          [
+            "a",
+            "Identifying security — 8 Tyrrell St, Newcastle NSW 2300"
+          ],
+          [
+            "a",
+            "Ordering valuation — full inspection, refinance with cash out"
+          ],
+          [
+            "c",
+            "Valuation $545,000 — applicant estimate was $620,000",
+            "Full inspection. Comparable sales do not support the estimate; recent local market softening of 6.2%",
+            "valuation:corelogic"
+          ],
+          [
+            "f",
+            "Title clear · Vol 8841 Fol 92",
+            "Registered proprietor matches applicant",
+            "title:search"
+          ],
+          [
+            "c",
+            "LVR 95.4% — maximum 90% for cash-out refinance",
+            "$520,000 against $545,000",
+            "rule:LVR-004"
+          ],
+          [
+            "f",
+            "Maximum compliant advance $490,500",
+            "LVR 90.0% at the assessed valuation",
+            "collat:max_advance"
+          ]
+        ],
+        "docint": [
+          [
+            "f",
+            "9 documents · mean classification 0.97",
+            "",
+            "docint:classify"
+          ],
+          [
+            "f",
+            "52 entities · mean confidence 0.95",
+            "",
+            "docint:extract"
+          ],
+          [
+            "f",
+            "Document integrity: PASS",
+            "",
+            "docint:integrity"
+          ]
+        ],
+        "income": [
+          [
+            "f",
+            "Variance 0.6% — within threshold",
+            "Declared $184,000 · verified $182,900",
+            "income:reconciliation"
+          ],
+          [
+            "f",
+            "Assessable monthly income $9,640 net",
+            "",
+            "income:assessable"
+          ]
+        ],
+        "fraud": [
+          [
+            "f",
+            "No inconsistencies detected",
+            "Valuation gap is a market movement, not misrepresentation",
+            "fraud:matrix"
+          ],
+          [
+            "f",
+            "Fraud score 0.05 — LOW",
+            "",
+            "fraud:score"
+          ]
+        ],
+        "serv": [
+          [
+            "a",
+            "Policy pack pinned au_resi_mortgage@3.1.0"
+          ],
+          [
+            "f",
+            "NSR 1.31 — minimum 1.10 ✓",
+            "Serviceability is not the constraint",
+            "rule:SRV-001"
+          ],
+          [
+            "c",
+            "LVR-004 FAILED — cash-out ceiling",
+            "95.4% against a 90% ceiling for cash-out refinance",
+            "rule:LVR-004"
+          ],
+          [
+            "f",
+            "42 pass · 1 fail · 1 near-miss",
+            "",
+            "policy:evaluation"
+          ]
+        ],
+        "risk": [
+          [
+            "f",
+            "PD 1.0% · Risk grade A−",
+            "Strong borrower, constrained security",
+            "risk:scorecard@4.1"
+          ],
+          [
+            "f",
+            "Pricing tier 2 — 6.49% p.a.",
+            "Comparison rate 6.63%",
+            "ratecard:RESI@11"
+          ]
+        ],
+        "memo": [
+          [
+            "f",
+            "Recommendation: REFER with reduced advance",
+            "Serviceable and creditworthy; the valuation is the constraint",
+            "memo:recommendation"
+          ],
+          [
+            "f",
+            "Case confidence 0.83",
+            "",
+            "memo:confidence"
+          ],
+          [
+            "f",
+            "Statutory artefacts generated",
+            "",
+            "compliance:artefacts"
+          ]
+        ]
+      },
+      "out": {
+        "v": "REFER — REDUCE TO $490,500",
+        "k": "r-r",
+        "conf": 83,
+        "saved": 88,
+        "end": "APPROVAL",
+        "lede": "A valuation shortfall, not a credit problem. The full inspection returned $545,000 against the applicant’s $620,000 estimate — a 12% gap driven by 6.2% local market softening and comparable sales. At $520,000 the LVR is 95.4% against a 90% ceiling for cash-out refinance. Serviceability passes at 1.31; the recommended path is a reduced advance of $490,500.",
+        "serv": [
+          [
+            "Assessable income (net monthly)",
+            "$9,640"
+          ],
+          [
+            "Assessed living expenses",
+            "−$3,860"
+          ],
+          [
+            "Proposed repayment @ 9.49% assessed",
+            "−$4,371"
+          ],
+          [
+            "Uncommitted monthly income",
+            "$789"
+          ],
+          [
+            "Applicant valuation estimate",
+            "$620,000"
+          ],
+          [
+            "Assessed valuation",
+            "$545,000"
+          ],
+          [
+            "Requested advance",
+            "$520,000"
+          ],
+          [
+            "Maximum compliant advance",
+            "$490,500"
+          ]
+        ],
+        "ratios": [
+          [
+            "NSR",
+            "1.31",
+            "min 1.10",
+            1
+          ],
+          [
+            "LVR @ $520,000",
+            "95.4%",
+            "max 90%",
+            0
+          ],
+          [
+            "LVR @ $490,500",
+            "90.0%",
+            "max 90%",
+            1
+          ],
+          [
+            "Valuation variance",
+            "−12.1%",
+            "—",
+            0
+          ]
+        ],
+        "rules": [
+          [
+            "SRV-001",
+            "Net Surplus Ratio ≥ 1.10",
+            "1.31",
+            "ok",
+            "NCCP s131(2)(a)"
+          ],
+          [
+            "LVR-004",
+            "Cash-out refinance LVR ≤ 90%",
+            "95.4%",
+            "bad",
+            "Credit policy · resi"
+          ],
+          [
+            "SEC-010",
+            "Title clear of adverse encumbrances",
+            "Clear",
+            "ok",
+            "Land title search"
+          ],
+          [
+            "VAL-002",
+            "Full inspection required for cash-out",
+            "Completed",
+            "ok",
+            "Credit policy · resi"
+          ],
+          [
+            "SRV-003",
+            "Debt-to-income within ceiling",
+            "5.4",
+            "near",
+            "APRA guidance"
+          ]
+        ],
+        "cflicts": [
+          [
+            "Valuation shortfall",
+            "Applicant estimated $620,000; full inspection assessed $545,000 — a 12.1% gap. Comparable sales in the postcode show 6.2% softening over six months. The gap is a market movement, not a misrepresentation.",
+            "high",
+            "Open — reduced advance recommended"
+          ]
+        ],
+        "str": [
+          "Twelve years in a stable profession with fully verified income",
+          "Credit score 764 across an 18-year file with no adverse entries",
+          "Title clear, registered proprietor matches the applicant",
+          "Serviceability comfortable at the buffered rate"
+        ],
+        "weak": [
+          "Assessed valuation 12.1% below the applicant’s estimate",
+          "LVR of 95.4% at the requested advance, against a 90% cash-out ceiling",
+          "Uncommitted monthly income of $789 leaves limited headroom"
+        ],
+        "mit": [
+          "Reducing the advance to $490,500 brings LVR exactly to the ceiling and preserves the refinance benefit",
+          "The valuation gap reflects market movement, with no adverse credit or conduct signal"
+        ],
+        "cond": [
+          "Reduce the advance to $490,500 — LVR 90.0% at the assessed valuation",
+          "Applicant to confirm the reduced cash-out amount still meets their stated purpose",
+          "Registered first mortgage over 8 Tyrrell St, Newcastle NSW 2300",
+          "Discharge of the existing mortgage to be effected simultaneously at settlement"
+        ]
+      }
+    },
+    {
+      "pr": "HOME",
+      "ref": "AP-2026-05118",
+      "nm": "Arjun Mehta",
+      "age": 38,
+      "occ": "Data platform lead · 4 yrs",
+      "amt": 640000,
+      "term": 360,
+      "purp": "Owner-occupier purchase · Parramatta NSW",
+      "chan": "Broker · Connective",
+      "arr": 2640,
+      "st": "AWAITING",
+      "sla": [
+        44,
+        72
+      ],
+      "docn": "4 outstanding",
+      "bundle": null,
+      "outstanding": [
+        "Signed contract of sale",
+        "Evidence of deposit paid",
+        "Most recent two payslips for the second applicant",
+        "First Home Owner Grant application (if claiming)"
+      ],
+      "chase": "First request 24 Jul 13:20 · broker chased 25 Jul 09:40 · awaiting contract exchange"
+    }
+  ]
+}

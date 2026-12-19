@@ -1,0 +1,1173 @@
+{
+  "bundles": {
+    "B1": {
+      "merged": true,
+      "link": {
+        "sent": "23 Jul 16:40",
+        "opened": "24 Jul 14:08",
+        "device": "iPhone 15 · Safari · iOS 18.4",
+        "expires": "30 Jul 16:40",
+        "ip": "203.45.— (Sydney NSW)"
+      },
+      "files": [
+        {
+          "n": "SCAN_20260724_0042.pdf",
+          "pg": 14,
+          "sz": "8.4 MB",
+          "at": "24 Jul 14:22",
+          "via": "Upload link"
+        }
+      ],
+      "split": [
+        {
+          "id": "D1",
+          "type": "Payslip",
+          "sub": "Period 25 of 26 · NSW Department of Education",
+          "pg": "1–2",
+          "conf": 0.98,
+          "fax": "payslip",
+          "ent": [
+            {
+              "k": "Employer",
+              "v": "NSW Department of Education",
+              "c": 0.99,
+              "f": "employer",
+              "loc": "p1 · bbox [88,142,402,160]"
+            },
+            {
+              "k": "Employer ABN",
+              "v": "40 300 174 923",
+              "c": 0.98,
+              "f": "abn",
+              "loc": "p1 · bbox [88,162,268,176]"
+            },
+            {
+              "k": "Employee name",
+              "v": "David Okonkwo",
+              "c": 0.99,
+              "f": "emp_name",
+              "loc": "p1 · bbox [88,196,286,212]",
+              "pii": 1
+            },
+            {
+              "k": "Employee ID",
+              "v": "4471882",
+              "c": 0.97,
+              "f": "emp_id",
+              "loc": "p1 · bbox [300,196,388,212]",
+              "pii": 1
+            },
+            {
+              "k": "Classification",
+              "v": "Teacher Band 3.2",
+              "c": 0.94,
+              "f": "class",
+              "loc": "p1 · bbox [88,216,278,230]"
+            },
+            {
+              "k": "Period ending",
+              "v": "14 Jun 2026",
+              "c": 0.98,
+              "f": "period",
+              "loc": "p1 · bbox [88,236,240,250]"
+            },
+            {
+              "k": "Gross this period",
+              "v": "$3,500.00",
+              "c": 0.99,
+              "f": "gross_p",
+              "loc": "p1 · bbox [300,286,392,300]"
+            },
+            {
+              "k": "PAYG this period",
+              "v": "$948.00",
+              "c": 0.98,
+              "f": "tax_p",
+              "loc": "p1 · bbox [300,306,392,320]"
+            },
+            {
+              "k": "Net this period",
+              "v": "$2,552.00",
+              "c": 0.99,
+              "f": "net_p",
+              "loc": "p1 · bbox [300,326,392,340]"
+            },
+            {
+              "k": "Gross YTD",
+              "v": "$68,412.00",
+              "c": 0.97,
+              "f": "gross_ytd",
+              "loc": "p1 · bbox [214,368,392,386]"
+            },
+            {
+              "k": "PAYG YTD",
+              "v": "$18,204.00",
+              "c": 0.96,
+              "f": "tax_ytd",
+              "loc": "p1 · bbox [214,388,392,404]"
+            },
+            {
+              "k": "Superannuation YTD",
+              "v": "$7,867.38",
+              "c": 0.93,
+              "f": "super_ytd",
+              "loc": "p1 · bbox [214,408,392,424]"
+            },
+            {
+              "k": "Leave balance (annual)",
+              "v": "118.4 hrs",
+              "c": 0.61,
+              "f": "leave",
+              "loc": "p2 · bbox [88,142,214,158]"
+            }
+          ],
+          "checks": [
+            {
+              "n": "Font and text-metric consistency",
+              "r": "pass",
+              "d": "Uniform glyph metrics across both pages"
+            },
+            {
+              "n": "YTD arithmetic self-consistency",
+              "r": "pass",
+              "d": "25 periods × $2,736.48 = $68,412.00 ✓ foots exactly"
+            },
+            {
+              "n": "Embedded metadata / producer",
+              "r": "pass",
+              "d": "Producer: Aurion HR 12.4 — consistent with a payroll system"
+            },
+            {
+              "n": "Digital alteration signals",
+              "r": "pass",
+              "d": "No resampling, splicing or compression inconsistency"
+            },
+            {
+              "n": "Duplicate re-use across case corpus",
+              "r": "pass",
+              "d": "No match against any prior submission"
+            }
+          ]
+        },
+        {
+          "id": "D2",
+          "type": "Payslip",
+          "sub": "Period 26 of 26 · NSW Department of Education",
+          "pg": "3–4",
+          "conf": 0.97,
+          "fax": "payslip",
+          "ent": [
+            {
+              "k": "Employer",
+              "v": "NSW Department of Education",
+              "c": 0.99,
+              "f": "employer",
+              "loc": "p3 · bbox [88,142,402,160]"
+            },
+            {
+              "k": "Employee name",
+              "v": "David Okonkwo",
+              "c": 0.99,
+              "f": "emp_name",
+              "loc": "p3 · bbox [88,196,286,212]",
+              "pii": 1
+            },
+            {
+              "k": "Period ending",
+              "v": "28 Jun 2026",
+              "c": 0.98,
+              "f": "period",
+              "loc": "p3 · bbox [88,236,240,250]"
+            },
+            {
+              "k": "Gross this period",
+              "v": "$3,500.00",
+              "c": 0.99,
+              "f": "gross_p",
+              "loc": "p3 · bbox [300,286,392,300]"
+            },
+            {
+              "k": "Net this period",
+              "v": "$2,552.00",
+              "c": 0.99,
+              "f": "net_p",
+              "loc": "p3 · bbox [300,326,392,340]"
+            },
+            {
+              "k": "Gross YTD",
+              "v": "$71,912.00",
+              "c": 0.97,
+              "f": "gross_ytd",
+              "loc": "p3 · bbox [214,368,392,386]"
+            },
+            {
+              "k": "Superannuation YTD",
+              "v": "$8,269.88",
+              "c": 0.92,
+              "f": "super_ytd",
+              "loc": "p3 · bbox [214,408,392,424]"
+            }
+          ],
+          "checks": [
+            {
+              "n": "Font and text-metric consistency",
+              "r": "pass",
+              "d": "Consistent with D1 — same payroll template"
+            },
+            {
+              "n": "YTD arithmetic self-consistency",
+              "r": "pass",
+              "d": "D1 YTD + this period = $71,912.00 ✓ sequential"
+            },
+            {
+              "n": "Sequence continuity with D1",
+              "r": "pass",
+              "d": "Period 26 immediately follows period 25, no gap"
+            },
+            {
+              "n": "Digital alteration signals",
+              "r": "pass",
+              "d": "None detected"
+            }
+          ]
+        },
+        {
+          "id": "D3",
+          "type": "Bank statement",
+          "sub": "NAB · Everyday account · 90 days",
+          "pg": "5–11",
+          "conf": 0.99,
+          "fax": "stmt",
+          "ent": [
+            {
+              "k": "Institution",
+              "v": "National Australia Bank",
+              "c": 0.99,
+              "f": "bank",
+              "loc": "p5 · bbox [72,118,268,136]"
+            },
+            {
+              "k": "Account name",
+              "v": "D OKONKWO",
+              "c": 0.98,
+              "f": "acct_name",
+              "loc": "p5 · bbox [72,158,224,172]",
+              "pii": 1
+            },
+            {
+              "k": "BSB",
+              "v": "082-401",
+              "c": 0.99,
+              "f": "bsb",
+              "loc": "p5 · bbox [72,178,158,192]",
+              "pii": 1
+            },
+            {
+              "k": "Account number",
+              "v": "••• ••4471",
+              "c": 0.99,
+              "f": "acct_no",
+              "loc": "p5 · bbox [166,178,268,192]",
+              "pii": 1
+            },
+            {
+              "k": "Statement period",
+              "v": "01 Apr – 30 Jun 2026",
+              "c": 0.98,
+              "f": "period",
+              "loc": "p5 · bbox [72,198,268,212]"
+            },
+            {
+              "k": "Opening balance",
+              "v": "$4,182.44",
+              "c": 0.97,
+              "f": "open_bal",
+              "loc": "p5 · bbox [300,158,392,172]"
+            },
+            {
+              "k": "Closing balance",
+              "v": "$5,908.12",
+              "c": 0.97,
+              "f": "close_bal",
+              "loc": "p11 · bbox [300,402,392,418]"
+            },
+            {
+              "k": "Total credits",
+              "v": "$16,842.00",
+              "c": 0.95,
+              "f": "credits",
+              "loc": "p11 · bbox [300,342,392,358]"
+            },
+            {
+              "k": "Total debits",
+              "v": "$15,116.32",
+              "c": 0.95,
+              "f": "debits",
+              "loc": "p11 · bbox [300,362,392,378]"
+            },
+            {
+              "k": "Salary credit — recurring",
+              "v": "$2,552.00 fortnightly",
+              "c": 0.96,
+              "f": "salary",
+              "loc": "p5–p11 · 7 matched transactions"
+            },
+            {
+              "k": "Unmatched recurring debit",
+              "v": "$420.00 monthly, 14th",
+              "c": 0.91,
+              "f": "unmatched",
+              "loc": "p5–p11 · 3 matched transactions"
+            }
+          ],
+          "checks": [
+            {
+              "n": "Institution template match",
+              "r": "pass",
+              "d": "Matches known NAB statement layout revision 2025-08"
+            },
+            {
+              "n": "Running balance continuity",
+              "r": "pass",
+              "d": "Every line reconciles to the running balance, no gaps"
+            },
+            {
+              "n": "Page sequence completeness",
+              "r": "pass",
+              "d": "Pages 1–7 of 7 all present within the bundle"
+            },
+            {
+              "n": "Digital alteration signals",
+              "r": "pass",
+              "d": "Text layer native, not rasterised — consistent with a bank download"
+            }
+          ]
+        },
+        {
+          "id": "D4",
+          "type": "Driver licence",
+          "sub": "NSW · card 3 of 3",
+          "pg": "12",
+          "conf": 0.96,
+          "fax": "licence",
+          "ent": [
+            {
+              "k": "Full name",
+              "v": "David Chukwuemeka Okonkwo",
+              "c": 0.97,
+              "f": "name",
+              "loc": "p12 · bbox [96,182,342,200]",
+              "pii": 1
+            },
+            {
+              "k": "Licence number",
+              "v": "••••8821",
+              "c": 0.95,
+              "f": "lic_no",
+              "loc": "p12 · bbox [96,212,222,228]",
+              "pii": 1
+            },
+            {
+              "k": "Date of birth",
+              "v": "••/••/1985",
+              "c": 0.98,
+              "f": "dob",
+              "loc": "p12 · bbox [96,236,206,250]",
+              "pii": 1
+            },
+            {
+              "k": "Address",
+              "v": "•• Marsden St, Parramatta NSW 2150",
+              "c": 0.89,
+              "f": "addr",
+              "loc": "p12 · bbox [96,258,368,286]",
+              "pii": 1
+            },
+            {
+              "k": "Card number",
+              "v": "••••••42",
+              "c": 0.93,
+              "f": "card_no",
+              "loc": "p12 · bbox [96,296,206,310]",
+              "pii": 1
+            },
+            {
+              "k": "Expiry",
+              "v": "19 Nov 2029",
+              "c": 0.96,
+              "f": "expiry",
+              "loc": "p12 · bbox [258,296,368,310]"
+            }
+          ],
+          "checks": [
+            {
+              "n": "DVS verification",
+              "r": "pass",
+              "d": "Name, DOB and address all matched against the issuing authority"
+            },
+            {
+              "n": "Security feature detection",
+              "r": "pass",
+              "d": "Expected NSW overlay elements present in the scan"
+            },
+            {
+              "n": "Image tamper analysis",
+              "r": "pass",
+              "d": "No splicing or field-level overprint detected"
+            },
+            {
+              "n": "Expiry validity",
+              "r": "pass",
+              "d": "Valid for a further 3 years 4 months"
+            }
+          ]
+        },
+        {
+          "id": "D5",
+          "type": "Notice of Assessment",
+          "sub": "ATO · income year 2025",
+          "pg": "13–14",
+          "conf": 0.94,
+          "fax": "noa",
+          "ent": [
+            {
+              "k": "Tax file number",
+              "v": "••• ••• •42",
+              "c": 0.92,
+              "f": "tfn",
+              "loc": "p13 · bbox [88,148,214,164]",
+              "pii": 1
+            },
+            {
+              "k": "Income year",
+              "v": "2024–25",
+              "c": 0.98,
+              "f": "year",
+              "loc": "p13 · bbox [300,148,392,164]"
+            },
+            {
+              "k": "Taxable income",
+              "v": "$88,640.00",
+              "c": 0.96,
+              "f": "taxable",
+              "loc": "p13 · bbox [258,244,392,262]"
+            },
+            {
+              "k": "Tax payable",
+              "v": "$19,382.00",
+              "c": 0.95,
+              "f": "tax",
+              "loc": "p13 · bbox [258,266,392,282]"
+            },
+            {
+              "k": "Medicare levy",
+              "v": "$1,772.80",
+              "c": 0.93,
+              "f": "medicare",
+              "loc": "p13 · bbox [258,286,392,302]"
+            },
+            {
+              "k": "Assessment date",
+              "v": "14 Aug 2025",
+              "c": 0.97,
+              "f": "assessed",
+              "loc": "p13 · bbox [88,326,240,342]"
+            },
+            {
+              "k": "Refund / amount owing",
+              "v": "$1,204.60 refund",
+              "c": 0.68,
+              "f": "refund",
+              "loc": "p14 · bbox [258,182,392,200]"
+            }
+          ],
+          "checks": [
+            {
+              "n": "ATO template match",
+              "r": "pass",
+              "d": "Matches Notice of Assessment layout for the 2025 income year"
+            },
+            {
+              "n": "Arithmetic self-consistency",
+              "r": "pass",
+              "d": "Taxable income less tax and levy reconciles to the stated result"
+            },
+            {
+              "n": "Prior-year income consistency",
+              "r": "warn",
+              "d": "2025 taxable $88,640 vs current annualised $91,000 — a 2.7% rise, consistent with an award increase"
+            },
+            {
+              "n": "Digital alteration signals",
+              "r": "pass",
+              "d": "None detected"
+            }
+          ]
+        }
+      ]
+    },
+    "B3": {
+      "merged": true,
+      "link": {
+        "sent": "24 Jul 21:04",
+        "opened": "24 Jul 21:09",
+        "device": "Android · Chrome · desktop user-agent",
+        "expires": "31 Jul 21:04",
+        "ip": "103.—.—.— (VPN endpoint, Singapore)"
+      },
+      "files": [
+        {
+          "n": "DOCS_SCAN.pdf",
+          "pg": 11,
+          "sz": "3.1 MB",
+          "at": "24 Jul 21:13",
+          "via": "Upload link"
+        }
+      ],
+      "split": [
+        {
+          "id": "D1",
+          "type": "Payslip",
+          "sub": "Turnbull Freight Pty Ltd · period 18",
+          "pg": "1–2",
+          "conf": 0.91,
+          "fax": "payslip",
+          "bad": 1,
+          "ent": [
+            {
+              "k": "Employer",
+              "v": "Turnbull Freight Pty Ltd",
+              "c": 0.93,
+              "f": "employer",
+              "loc": "p1 · bbox [88,142,368,160]"
+            },
+            {
+              "k": "Employer ABN",
+              "v": "not present",
+              "c": 0.41,
+              "f": "abn",
+              "loc": "p1 · not located"
+            },
+            {
+              "k": "Employee name",
+              "v": "James Turner",
+              "c": 0.96,
+              "f": "emp_name",
+              "loc": "p1 · bbox [88,196,268,212]",
+              "pii": 1
+            },
+            {
+              "k": "Period ending",
+              "v": "21 Jun 2026",
+              "c": 0.94,
+              "f": "period",
+              "loc": "p1 · bbox [88,236,240,250]"
+            },
+            {
+              "k": "Gross this period",
+              "v": "$2,854.00",
+              "c": 0.88,
+              "f": "gross_p",
+              "loc": "p1 · bbox [300,286,392,300]"
+            },
+            {
+              "k": "Net this period",
+              "v": "$2,102.00",
+              "c": 0.87,
+              "f": "net_p",
+              "loc": "p1 · bbox [300,326,392,340]"
+            },
+            {
+              "k": "Gross YTD",
+              "v": "$74,200.00",
+              "c": 0.64,
+              "f": "gross_ytd",
+              "loc": "p1 · bbox [214,368,392,386]"
+            },
+            {
+              "k": "Superannuation YTD",
+              "v": "not present",
+              "c": 0.38,
+              "f": "super_ytd",
+              "loc": "p1 · not located"
+            }
+          ],
+          "checks": [
+            {
+              "n": "Font and text-metric consistency",
+              "r": "fail",
+              "d": "Page 2 glyph widths differ from page 1 of the same document — two typefaces in one payslip"
+            },
+            {
+              "n": "YTD arithmetic self-consistency",
+              "r": "fail",
+              "d": "18 periods × $2,854.00 = $51,372 against a stated YTD of $74,200 — short by $22,828"
+            },
+            {
+              "n": "Embedded metadata / producer",
+              "r": "fail",
+              "d": "Producer: Adobe Photoshop 25.9 — a payslip authored in an image editor"
+            },
+            {
+              "n": "Digital alteration signals",
+              "r": "fail",
+              "d": "Resampling artefacts localised to the YTD region; surrounding text is unaffected"
+            },
+            {
+              "n": "Employer verification",
+              "r": "fail",
+              "d": "No ABN present; \"Turnbull Freight Pty Ltd\" not found on the ABR"
+            },
+            {
+              "n": "Duplicate re-use across case corpus",
+              "r": "warn",
+              "d": "Layout matches a document submitted 10 days ago under a different applicant name"
+            }
+          ]
+        },
+        {
+          "id": "D2",
+          "type": "Payslip",
+          "sub": "Turnbull Freight Pty Ltd · period 19",
+          "pg": "3–4",
+          "conf": 0.89,
+          "fax": "payslip",
+          "bad": 1,
+          "ent": [
+            {
+              "k": "Employer",
+              "v": "Turnbull Freight Pty Ltd",
+              "c": 0.92,
+              "f": "employer",
+              "loc": "p3 · bbox [88,142,368,160]"
+            },
+            {
+              "k": "Employee name",
+              "v": "James Turner",
+              "c": 0.95,
+              "f": "emp_name",
+              "loc": "p3 · bbox [88,196,268,212]",
+              "pii": 1
+            },
+            {
+              "k": "Gross this period",
+              "v": "$2,854.00",
+              "c": 0.86,
+              "f": "gross_p",
+              "loc": "p3 · bbox [300,286,392,300]"
+            },
+            {
+              "k": "Gross YTD",
+              "v": "$77,054.00",
+              "c": 0.59,
+              "f": "gross_ytd",
+              "loc": "p3 · bbox [214,368,392,386]"
+            }
+          ],
+          "checks": [
+            {
+              "n": "Font and text-metric consistency",
+              "r": "fail",
+              "d": "Same dual-typeface anomaly as D1"
+            },
+            {
+              "n": "YTD arithmetic self-consistency",
+              "r": "fail",
+              "d": "Inherits the $22,828 discrepancy from D1"
+            },
+            {
+              "n": "Digital alteration signals",
+              "r": "fail",
+              "d": "Identical resampling signature to D1 — same editing session"
+            }
+          ]
+        },
+        {
+          "id": "D3",
+          "type": "Bank statement",
+          "sub": "ING · Orange Everyday · 11 weeks",
+          "pg": "5–10",
+          "conf": 0.97,
+          "fax": "stmt",
+          "ent": [
+            {
+              "k": "Institution",
+              "v": "ING Bank (Australia)",
+              "c": 0.98,
+              "f": "bank",
+              "loc": "p5 · bbox [72,118,268,136]"
+            },
+            {
+              "k": "Account name",
+              "v": "J TURNER",
+              "c": 0.96,
+              "f": "acct_name",
+              "loc": "p5 · bbox [72,158,224,172]",
+              "pii": 1
+            },
+            {
+              "k": "BSB",
+              "v": "923-100",
+              "c": 0.98,
+              "f": "bsb",
+              "loc": "p5 · bbox [72,178,158,192]",
+              "pii": 1
+            },
+            {
+              "k": "Statement period",
+              "v": "09 Apr – 24 Jun 2026",
+              "c": 0.97,
+              "f": "period",
+              "loc": "p5 · bbox [72,198,268,212]"
+            },
+            {
+              "k": "Account opened",
+              "v": "09 Apr 2026 — 11 weeks",
+              "c": 0.94,
+              "f": "open_bal",
+              "loc": "p5 · bbox [300,158,392,172]"
+            },
+            {
+              "k": "Salary credit — payer",
+              "v": "MERIDIAN LOGISTICS P/L",
+              "c": 0.97,
+              "f": "salary",
+              "loc": "p5–p10 · 5 matched transactions"
+            },
+            {
+              "k": "Salary credit — amount",
+              "v": "$1,755.00 fortnightly",
+              "c": 0.95,
+              "f": "unmatched",
+              "loc": "p5–p10 · 5 matched transactions"
+            }
+          ],
+          "checks": [
+            {
+              "n": "Institution template match",
+              "r": "pass",
+              "d": "Matches the current ING statement layout"
+            },
+            {
+              "n": "Running balance continuity",
+              "r": "pass",
+              "d": "Reconciles line by line"
+            },
+            {
+              "n": "Employer corroboration",
+              "r": "fail",
+              "d": "Salary payer MERIDIAN LOGISTICS P/L does not match the payslip employer Turnbull Freight; no corporate relationship on the ABR"
+            },
+            {
+              "n": "Income corroboration",
+              "r": "fail",
+              "d": "Credits annualise to $45,630 against a payslip implying $74,200 — an 18% gap on the period figure and far wider annualised"
+            },
+            {
+              "n": "Account history sufficiency",
+              "r": "warn",
+              "d": "11 weeks of history — below the 90-day minimum for conduct assessment"
+            }
+          ]
+        },
+        {
+          "id": "D4",
+          "type": "Driver licence",
+          "sub": "VIC · card 1 of 1",
+          "pg": "11",
+          "conf": 0.95,
+          "fax": "licence",
+          "ent": [
+            {
+              "k": "Full name",
+              "v": "James Andrew Turner",
+              "c": 0.96,
+              "f": "name",
+              "loc": "p11 · bbox [96,182,342,200]",
+              "pii": 1
+            },
+            {
+              "k": "Licence number",
+              "v": "••••4417",
+              "c": 0.94,
+              "f": "lic_no",
+              "loc": "p11 · bbox [96,212,222,228]",
+              "pii": 1
+            },
+            {
+              "k": "Date of birth",
+              "v": "••/••/1993",
+              "c": 0.97,
+              "f": "dob",
+              "loc": "p11 · bbox [96,236,206,250]",
+              "pii": 1
+            },
+            {
+              "k": "Address",
+              "v": "•• Dover St, Richmond VIC 3121",
+              "c": 0.86,
+              "f": "addr",
+              "loc": "p11 · bbox [96,258,368,286]",
+              "pii": 1
+            },
+            {
+              "k": "Expiry",
+              "v": "02 Mar 2031",
+              "c": 0.95,
+              "f": "expiry",
+              "loc": "p11 · bbox [258,296,368,310]"
+            }
+          ],
+          "checks": [
+            {
+              "n": "DVS verification",
+              "r": "pass",
+              "d": "Name, DOB and address matched against the issuing authority"
+            },
+            {
+              "n": "Security feature detection",
+              "r": "pass",
+              "d": "Expected VIC overlay elements present"
+            },
+            {
+              "n": "Image tamper analysis",
+              "r": "pass",
+              "d": "No alteration detected — the licence itself appears genuine"
+            },
+            {
+              "n": "Address recency",
+              "r": "warn",
+              "d": "Address registered 3 weeks ago, post-dating every other document in the bundle"
+            }
+          ]
+        }
+      ]
+    },
+    "B5": {
+      "merged": true,
+      "link": {
+        "sent": "25 Jul 07:50",
+        "opened": "25 Jul 08:31",
+        "device": "Pixel 8 · Chrome · Android 15",
+        "expires": "01 Aug 07:50",
+        "ip": "110.—.—.— (Melbourne VIC)"
+      },
+      "files": [
+        {
+          "n": "receipts_and_docs.pdf",
+          "pg": 9,
+          "sz": "5.7 MB",
+          "at": "25 Jul 08:44",
+          "via": "Upload link"
+        }
+      ],
+      "split": [
+        {
+          "id": "D1",
+          "type": "Platform statement",
+          "sub": "Rideshare platform · 12-month earnings",
+          "pg": "1–3",
+          "conf": 0.93,
+          "fax": "platform",
+          "ent": [
+            {
+              "k": "Platform",
+              "v": "Rideshare Australia Pty Ltd",
+              "c": 0.96,
+              "f": "platform",
+              "loc": "p1 · bbox [80,130,320,148]"
+            },
+            {
+              "k": "Driver ID",
+              "v": "••••7731",
+              "c": 0.94,
+              "f": "driver_id",
+              "loc": "p1 · bbox [80,168,214,182]",
+              "pii": 1
+            },
+            {
+              "k": "Period covered",
+              "v": "Jul 2025 – Jun 2026",
+              "c": 0.95,
+              "f": "period",
+              "loc": "p1 · bbox [80,190,268,204]"
+            },
+            {
+              "k": "Gross earnings (12 mo)",
+              "v": "$38,204.00",
+              "c": 0.92,
+              "f": "gross",
+              "loc": "p1 · bbox [258,238,392,256]"
+            },
+            {
+              "k": "Platform fees",
+              "v": "−$9,551.00",
+              "c": 0.9,
+              "f": "fees",
+              "loc": "p1 · bbox [258,258,392,274]"
+            },
+            {
+              "k": "Net earnings (12 mo)",
+              "v": "$28,653.00",
+              "c": 0.91,
+              "f": "net",
+              "loc": "p1 · bbox [258,278,392,294]"
+            },
+            {
+              "k": "Lowest month",
+              "v": "$2,610 (Feb 2026)",
+              "c": 0.72,
+              "f": "low",
+              "loc": "p2 · bbox [258,166,392,182]"
+            },
+            {
+              "k": "Highest month",
+              "v": "$4,880 (Dec 2025)",
+              "c": 0.74,
+              "f": "high",
+              "loc": "p2 · bbox [258,186,392,202]"
+            }
+          ],
+          "checks": [
+            {
+              "n": "Platform template match",
+              "r": "pass",
+              "d": "Matches the current earnings-summary layout"
+            },
+            {
+              "n": "Monthly total reconciliation",
+              "r": "pass",
+              "d": "12 monthly figures sum to the stated annual gross"
+            },
+            {
+              "n": "Bank credit corroboration",
+              "r": "pass",
+              "d": "Platform payouts matched to 48 bank credits — no unexplained gap"
+            },
+            {
+              "n": "Digital alteration signals",
+              "r": "pass",
+              "d": "None detected"
+            }
+          ]
+        },
+        {
+          "id": "D2",
+          "type": "Platform statement",
+          "sub": "Delivery platform · 12-month earnings",
+          "pg": "4–5",
+          "conf": 0.91,
+          "fax": "platform",
+          "ent": [
+            {
+              "k": "Platform",
+              "v": "QuickEats Delivery Pty Ltd",
+              "c": 0.94,
+              "f": "platform",
+              "loc": "p4 · bbox [80,130,320,148]"
+            },
+            {
+              "k": "Period covered",
+              "v": "Jul 2025 – Jun 2026",
+              "c": 0.94,
+              "f": "period",
+              "loc": "p4 · bbox [80,190,268,204]"
+            },
+            {
+              "k": "Gross earnings (12 mo)",
+              "v": "$12,956.00",
+              "c": 0.9,
+              "f": "gross",
+              "loc": "p4 · bbox [258,238,392,256]"
+            },
+            {
+              "k": "Net earnings (12 mo)",
+              "v": "$11,404.00",
+              "c": 0.89,
+              "f": "net",
+              "loc": "p4 · bbox [258,278,392,294]"
+            },
+            {
+              "k": "Lowest month",
+              "v": "$590 (Feb 2026)",
+              "c": 0.58,
+              "f": "low",
+              "loc": "p5 · bbox [258,166,392,182]"
+            }
+          ],
+          "checks": [
+            {
+              "n": "Platform template match",
+              "r": "pass",
+              "d": "Recognised layout"
+            },
+            {
+              "n": "Bank credit corroboration",
+              "r": "pass",
+              "d": "Payouts matched to 41 bank credits"
+            },
+            {
+              "n": "Seasonality consistency",
+              "r": "warn",
+              "d": "February trough appears on both platforms simultaneously — consistent with a genuine seasonal dip rather than income loss"
+            }
+          ]
+        },
+        {
+          "id": "D3",
+          "type": "Bank statement",
+          "sub": "CommBank · Smart Access · 12 months",
+          "pg": "6–8",
+          "conf": 0.98,
+          "fax": "stmt",
+          "ent": [
+            {
+              "k": "Institution",
+              "v": "Commonwealth Bank of Australia",
+              "c": 0.99,
+              "f": "bank",
+              "loc": "p6 · bbox [72,118,268,136]"
+            },
+            {
+              "k": "Account name",
+              "v": "M CHEN",
+              "c": 0.97,
+              "f": "acct_name",
+              "loc": "p6 · bbox [72,158,224,172]",
+              "pii": 1
+            },
+            {
+              "k": "BSB",
+              "v": "062-948",
+              "c": 0.98,
+              "f": "bsb",
+              "loc": "p6 · bbox [72,178,158,192]",
+              "pii": 1
+            },
+            {
+              "k": "Statement period",
+              "v": "01 Jul 2025 – 30 Jun 2026",
+              "c": 0.97,
+              "f": "period",
+              "loc": "p6 · bbox [72,198,268,212]"
+            },
+            {
+              "k": "Overdrawn days",
+              "v": "3",
+              "c": 0.88,
+              "f": "credits",
+              "loc": "p6–p8 · derived across 12 months"
+            },
+            {
+              "k": "BNPL commitment",
+              "v": "$85.00 monthly",
+              "c": 0.86,
+              "f": "unmatched",
+              "loc": "p7 · 12 matched transactions"
+            }
+          ],
+          "checks": [
+            {
+              "n": "Institution template match",
+              "r": "pass",
+              "d": "Matches the current CommBank layout"
+            },
+            {
+              "n": "Running balance continuity",
+              "r": "pass",
+              "d": "Reconciles across all 12 months"
+            },
+            {
+              "n": "Conduct signal scan",
+              "r": "pass",
+              "d": "No gambling, no dishonours, 3 overdrawn days"
+            }
+          ]
+        },
+        {
+          "id": "D4",
+          "type": "Driver licence",
+          "sub": "VIC · card 2 of 2",
+          "pg": "9",
+          "conf": 0.96,
+          "fax": "licence",
+          "ent": [
+            {
+              "k": "Full name",
+              "v": "Marcus Wei Chen",
+              "c": 0.97,
+              "f": "name",
+              "loc": "p9 · bbox [96,182,342,200]",
+              "pii": 1
+            },
+            {
+              "k": "Licence number",
+              "v": "••••2205",
+              "c": 0.95,
+              "f": "lic_no",
+              "loc": "p9 · bbox [96,212,222,228]",
+              "pii": 1
+            },
+            {
+              "k": "Date of birth",
+              "v": "••/••/2000",
+              "c": 0.97,
+              "f": "dob",
+              "loc": "p9 · bbox [96,236,206,250]",
+              "pii": 1
+            },
+            {
+              "k": "Address",
+              "v": "•• Sydney Rd, Brunswick VIC 3056",
+              "c": 0.9,
+              "f": "addr",
+              "loc": "p9 · bbox [96,258,368,286]",
+              "pii": 1
+            },
+            {
+              "k": "Expiry",
+              "v": "11 Jan 2030",
+              "c": 0.96,
+              "f": "expiry",
+              "loc": "p9 · bbox [258,296,368,310]"
+            }
+          ],
+          "checks": [
+            {
+              "n": "DVS verification",
+              "r": "pass",
+              "d": "All three data points matched"
+            },
+            {
+              "n": "Image tamper analysis",
+              "r": "pass",
+              "d": "No alteration detected"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "merchants": [
+    "WOOLWORTHS",
+    "COLES",
+    "ALDI",
+    "BP CONNECT",
+    "AMPOL",
+    "UBER TRIP",
+    "MYER",
+    "KMART",
+    "CHEMIST WHSE",
+    "NETFLIX.COM",
+    "SPOTIFY",
+    "TELSTRA",
+    "AGL ENERGY",
+    "SYDNEY WATER",
+    "BUNNINGS",
+    "DAN MURPHYS",
+    "JB HI-FI",
+    "TRANSPORTFORNSW",
+    "MCDONALDS",
+    "CAFE VELOCE"
+  ]
+}
