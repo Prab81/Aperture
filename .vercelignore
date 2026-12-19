@@ -7,10 +7,3 @@ mocks
 packs
 package.json
 package-lock.json
-core
-apps
-migrations
-config
-alembic.ini
-pyproject.toml
-docker-compose.yml
