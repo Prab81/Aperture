@@ -23,7 +23,7 @@ build-backend = "setuptools.build_meta"
 include = ["core*", "apps*"]
 
 [tool.vercel]
-entrypoint = "apps.api.main:app"
+entrypoint = "apps.server:app"
 
 [tool.pytest.ini_options]
 testpaths = ["tests/python"]

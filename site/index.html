@@ -4753,5 +4753,152 @@ setInterval(tickClock,4000); tickClock();
 requestAnimationFrame(loop);
 </script>
 
+<script>
+/* ═══════════ API BRIDGE ═══════════
+   When the Aperture server serves this page it adds
+   <meta name="aperture-api" content="/api">. Case state then comes from the
+   database, and Process and the credit decision go through the API, which
+   enforces the rules: scopes, approval limits, fraud hold, the document gate.
+   Without that tag (the Artifact host, the static site, the test suite)
+   nothing below runs and the console works on its built-in data as before.
+
+   Cases that exist only in the page (applications arriving on the demo clock,
+   or captured on the New application screen) are not in the database yet and
+   keep running locally. */
+(function(){
+  var meta = document.querySelector('meta[name="aperture-api"]');
+  if (!meta) return;
+  var API = meta.getAttribute('content').replace(/\/$/, '');
+  var synced = null;
+
+  function call(method, path, body){
+    var headers = {'Accept': 'application/json'};
+    if (SESSION && SESSION.user) headers['X-Demo-User'] = SESSION.user.id;
+    if (body) headers['Content-Type'] = 'application/json';
+    return fetch(API + path, {method: method, headers: headers, body: body ? JSON.stringify(body) : undefined})
+      .then(function(r){
+        return r.json().catch(function(){ return {}; }).then(function(j){
+          if (!r.ok) throw new Error(j.detail || ('HTTP ' + r.status));
+          return j;
+        });
+      });
+  }
+
+  /* Bring a case the database has already processed to its finished state
+     without animating it or re-logging every event. */
+  function fastForward(c){
+    var r = rt(c);
+    if (r.fin) return;
+    var keepLog = slog, keepPort = portCall;
+    slog = function(){}; portCall = function(){};
+    try { while (r.idx < r.tl.length) { apply(c, r, r.tl[r.idx]); r.idx++; } }
+    finally { slog = keepLog; portCall = keepPort; }
+    r.live = false; r.fin = true;
+  }
+
+  function sync(){
+    return call('GET', '/console/state').then(function(list){
+      var byRef = {};
+      list.forEach(function(x){ byRef[x.case_id] = x; });
+      CASES.forEach(function(c){
+        var x = byRef[c.ref];
+        if (!x) return;
+        c.persisted = 1;
+        if (x.processed && c.ag && c.out) fastForward(c);
+        c.st = x.status;
+        c.decision = x.decision;
+      });
+      renderQueue();
+      synced = list.length;
+    }).catch(function(e){
+      synced = false;
+      toast('Could not reach the Aperture API (' + e.message + ') - showing built-in data');
+    });
+  }
+
+  /* Process: the API runs the plan and records every event; the console then
+     plays the same trace so the assessor can watch it. */
+  var localDispatch = dispatch;
+  dispatch = function(ref){
+    var c = findCase(ref);
+    if (!c || !c.persisted) { localDispatch(ref); return; }
+    call('POST', '/cases/' + encodeURIComponent(ref) + '/process').then(function(){
+      localDispatch(ref);
+    }).catch(function(e){ toast('Not processed - ' + e.message); });
+  };
+
+  function decidedNote(c){
+    var d = c.decision;
+    var label = d.outcome !== 'APPROVE' ? 'Declined'
+      : /^\[Approved with conditions\]/.test(d.reasoning || '') ? 'Approved with conditions' : 'Approved';
+    return '<b style="color:var(--jade)">' + esc(label) + '</b> - recorded in the database by <b style="color:var(--ink)">' +
+      esc(d.decided_by) + '</b> (' + esc(d.role) + ')' +
+      (d.agreed_with_recommendation == null ? '' : ', ' + (d.agreed_with_recommendation ? 'agreeing' : 'disagreeing') + ' with the AI recommendation') +
+      '. Reasoning: <i>' + esc(d.reasoning) + '</i>';
+  }
+
+  /* Decision: a person decides, through the API, with recorded reasoning. */
+  var localRender = renderDecision;
+  renderDecision = function(c){
+    localRender(c);
+    if (!c.persisted) return;
+    var box = document.querySelector('#cp-dec .dec');
+    if (!box) return;
+    var buttons = $$('[data-dec]');
+    if (c.decision) {
+      buttons.forEach(function(b){ b.disabled = true; });
+      $('#decnote').innerHTML = decidedNote(c);
+      return;
+    }
+    if (buttons.length && buttons[0].disabled) return;  // fraud hold or auto-declined
+    box.insertAdjacentHTML('beforebegin',
+      '<textarea id="dec-why" rows="3" style="width:100%;margin-top:12px;font:inherit;padding:8px;' +
+      'border:1px solid var(--rule);background:transparent;color:var(--ink)" ' +
+      'placeholder="Your reasoning - required, and recorded with the decision"></textarea>');
+    buttons.forEach(function(b){
+      b.onclick = function(){
+        var x = b.dataset.dec, note = $('#decnote');
+        if (x === 'Referred') {
+          note.innerHTML = 'Refer is not recorded by the backend yet. Approve or decline to record a decision.';
+          return;
+        }
+        var why = ($('#dec-why').value || '').trim();
+        if (why.length < 10) {
+          note.innerHTML = '<b style="color:var(--signal)">Add your reasoning</b> (at least 10 characters). It is recorded with the decision.';
+          return;
+        }
+        if (x === 'Approved with conditions') why = '[Approved with conditions] ' + why;
+        buttons.forEach(function(k){ k.disabled = true; });
+        note.textContent = 'Recording…';
+        call('POST', '/cases/' + encodeURIComponent(c.ref) + '/decision',
+             {outcome: x === 'Declined' ? 'decline' : 'approve', reasoning: why})
+          .then(function(d){
+            c.st = d.status;
+            c.decision = {outcome: d.outcome, decided_by: SESSION.user.id, role: SESSION.role,
+                          reasoning: why, agreed_with_recommendation: d.agreed_with_recommendation};
+            note.innerHTML = decidedNote(c);
+            $('#c-st').innerHTML = '<span class="st ' + ST[c.st].k + '">' + ST[c.st].l + '</span>';
+            renderQueue();
+          })
+          .catch(function(e){
+            buttons.forEach(function(k){ k.disabled = false; });
+            note.innerHTML = '<b style="color:var(--signal)">Not recorded</b> - ' + esc(e.message);
+          });
+      };
+    });
+  };
+
+  var localEnter = enterConsole;
+  enterConsole = function(){
+    localEnter();
+    setTimeout(function(){
+      if (synced) toast('Connected to the Aperture API - ' + synced + ' cases from the database');
+    }, 2600);
+  };
+
+  sync();
+})();
+</script>
+
 </body>
 </html>

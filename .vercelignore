@@ -3,7 +3,6 @@ build
 tests
 tools
 docs
-mocks
 packs
 package.json
 package-lock.json

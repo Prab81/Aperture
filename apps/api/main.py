@@ -18,7 +18,7 @@ import os
 import threading
 from typing import Annotated, Iterator
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Query
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import JSONResponse, RedirectResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
@@ -99,8 +99,9 @@ def _case_summary(s: Session, c: Case) -> dict:
 
 
 @app.get("/", include_in_schema=False)
-def root():
-    return RedirectResponse("/docs")
+def root(request: Request):
+    # root_path is "/api" when this app is mounted under the console server
+    return RedirectResponse(request.scope.get("root_path", "") + "/docs")
 
 
 @app.get("/health")
@@ -115,6 +116,21 @@ def list_cases(s: DB, status: str | None = Query(None)):
     if status:
         q = q.where(Case.status == status.upper())
     return [_case_summary(s, c) for c in s.scalars(q)]
+
+
+@app.get("/console/state")
+def console_state(s: DB):
+    """What the console needs at load: each case's status, whether the agents
+    have run, and the recorded decision if there is one."""
+    out = []
+    for c in s.scalars(select(Case).order_by(Case.created_at)):
+        d = s.get(Decision, c.case_id)
+        out.append({"case_id": c.case_id, "status": c.status,
+                    "processed": s.get(Recommendation, c.case_id) is not None,
+                    "decision": None if not d else {
+                        "outcome": d.outcome, "decided_by": d.decided_by, "role": d.decided_role,
+                        "reasoning": d.reasoning, "agreed_with_recommendation": d.agreed_with_recommendation}})
+    return out
 
 
 @app.get("/cases/{case_id}")

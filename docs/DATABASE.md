@@ -16,7 +16,7 @@ python -m core.cli seed --process       # …and replay every scripted agent tra
 python -m core.cli verify               # check every hash chain
 python -m core.cli rebuild              # drop and replay all projections
 
-uvicorn apps.api.main:app --reload      # API on http://127.0.0.1:8000/docs
+uvicorn apps.server:app --reload        # console on http://127.0.0.1:8000, API docs at /api/docs
 ```
 
 On Postgres:
@@ -100,6 +100,22 @@ The API takes a demo user from the `X-Demo-User` header
 lender's OIDC token; replace `current_user` in `apps/api/main.py` and nothing
 else changes. Roles, scopes and limits come from `config/access/roles.json`.
 
+## The console on the API
+
+`apps/server.py` serves the console at `/` and this API at `/api`, from one
+address, so the console's CSP keeps `connect-src 'self'`. The server adds
+`<meta name="aperture-api" content="/api">`, which switches on the console's
+API bridge (the last script in `mocks/aperture-console.html`):
+
+- at load, each case's status, processing state and decision come from `/api/console/state`;
+- **Process** calls `/api/cases/{ref}/process` first, then plays the same trace on screen;
+- **Approve / Decline** call `/api/cases/{ref}/decision` with the reasoning typed into the
+  decision pane, as the signed-in demo user. The API's refusals (scope, approval limit,
+  fraud hold) are shown on screen. Refer is not recorded by the backend yet.
+
+Without the meta tag (Artifact host, static site, test suite) the bridge does
+nothing and the console runs on its built-in data.
+
 ## Changing the schema
 
 ```bash
@@ -117,6 +133,7 @@ triggers. Any migration that alters `event_log` or `policy_packs` must call
 - Agents calling live models — processing currently replays the scripted
   traces from `config/scenarios` (the `scripted` provider in ARCHITECTURE.md §8)
 - Object storage for document files
-- The console reading from the API (it still runs on its own in-browser data;
-  the site's CSP `connect-src` must be widened when it does)
+- The rest of the console on the API: the work queue, Process and the credit
+  decision run through it (see below); policy, licensing, new applications and
+  presenter mode still use the console's built-in data
 - Real OIDC sign-in
