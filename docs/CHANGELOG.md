@@ -4,6 +4,26 @@ All notable changes to this project. Newest first.
 
 ---
 
+## [Unreleased] - Persistence: event store, customer registry, SQLite and PostgreSQL
+
+The first production component. Python, as ARCHITECTURE.md specifies: `core/` (kernel, privacy guard, projections, services, seeding), `apps/api` (FastAPI), `migrations/` (Alembic). See `docs/DATABASE.md`.
+
+### Added
+- **Append-only event log** - global order, per-stream sequence with optimistic concurrency, per-stream SHA-256 hash chain. Database triggers refuse `UPDATE`/`DELETE` (and `TRUNCATE` on Postgres) on the log and on published policy packs.
+- **Projections** rebuilt from the log on demand - cases, applications, artefacts, extracted fields, integrity checks, agent runs, findings, recommendations, decisions.
+- **Customer registry** - Aperture id linked to the lender's reference, matching on lender reference or normalised name plus date of birth (never name alone), merges that repoint applications and keep declined history.
+- **Sensitive-data guard** on the single write path. Tax file numbers, full bank account numbers, card numbers, licence/passport/Medicare numbers and credentials are never stored; a "seen, not stored" marker is kept. Free text is masked when a number passes the TFN or Luhn check, without touching identifiers such as case references.
+- **Seeding from `config/`** - the 18 demo cases, documents, and the scripted agent traces replayed as events. 10 prohibited values are removed on the way in.
+- **API** - queue, case detail, findings, events, chain verification, customer view and merge, process (scripted provider), and the human decision with scope, approval-limit and fraud-hold checks. Identity is simulated via `X-Demo-User`.
+- `python -m core.cli migrate | seed [--process] | rebuild | verify`; `docker-compose.yml` for a local Postgres.
+- 83 Python tests, run on both SQLite and PostgreSQL 16 - including a scan of every stored value for prohibited identifiers, tamper detection with the trigger removed, and rebuild equivalence.
+
+### Decided
+- Processing refuses a case until its documents have arrived; a person records every decision.
+- A published policy pack version cannot be edited in place; change means a new version.
+
+---
+
 ## [Unreleased] - config/ as the source of truth
 
 First step of separating the demonstrator into the services described in ARCHITECTURE.md section 10. No behaviour change.

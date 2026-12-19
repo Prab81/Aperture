@@ -5,3 +5,12 @@ packs/*.mp4
 packs/*.m4a
 packs/voice-samples.mp3
 *.log
+
+# Python / local databases
+__pycache__/
+*.egg-info/
+.pytest_cache/
+*.db
+*.db-wal
+*.db-shm
+.venv/

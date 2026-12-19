@@ -777,7 +777,7 @@ Denials record the missing scope, the resource sought and who was refused. An ac
 | Port auth *mechanisms* correctly modelled | **Yes** - these are the real ones |
 | Actual OIDC against a real IdP | **No** - the flow is simulated, in-browser, and labelled as such on screen |
 | Actual credentials on actual API calls | **No** - every call is `simulated: true` in the log |
-| Tamper-evident log | **No** - hash chaining is specified in section 2 and not built |
+| Tamper-evident log | **In the persistence layer, yes** - per-stream SHA-256 hash chain plus append-only triggers on SQLite and Postgres (`docs/DATABASE.md`). The browser demonstrator's own log still has none |
 | PII classification in the log | **No** - required before real applicant data flows |
 
 The sign-in screen is deliberately **not** styled as a real vendor's login page. A demonstration that looks like a live Ping or Okta sign-in is a phishing pattern and misleads a technical buyer about what has been built.
