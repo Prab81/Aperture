@@ -6,20 +6,27 @@ Identity is SIMULATED: the caller names a demo user in the X-Demo-User header
 (see config/scenarios/demo-users.json). That stands in for the OIDC token a
 real deployment receives from the lender's identity provider — swap
 ``current_user`` for token validation; nothing else changes.
+
+APERTURE_DEMO_BOOTSTRAP=1 makes the first request migrate the database and,
+if it holds no cases, seed the demo scenarios. The Vercel demo deployment
+uses it with SQLite in /tmp, which is per instance and resets on a cold
+start — demo data only.
 """
 from __future__ import annotations
 
+import os
+import threading
 from typing import Annotated, Iterator
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from pydantic import BaseModel, Field
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from core import seed as scenarios
 from core import services
-from core.db import make_engine, make_sessionmaker
+from core.db import database_url, make_engine, make_sessionmaker, transaction
 from core.db.models import (AgentRun, Application, Artefact, Case, Customer, Decision, EventRecord, ExtractedField,
                             Finding, IntegrityCheck, Recommendation)
 from core.kernel import ChainBroken, ConcurrencyError, EventStore
@@ -27,17 +34,28 @@ from core.kernel import ChainBroken, ConcurrencyError, EventStore
 app = FastAPI(title="Aperture API", version="0.10.0",
               description="Origination cases, the customer registry, the event log and the human decision.")
 _factory = None
+_boot_lock = threading.Lock()
 
 
 def configure(url: str | None = None) -> None:
     """Point the app at a database (tests call this with a throwaway one)."""
     global _factory
+    url = url or database_url()
+    if os.environ.get("APERTURE_DEMO_BOOTSTRAP") == "1":
+        from core.cli import migrate
+        migrate(url)
     _factory = make_sessionmaker(make_engine(url))
+    if os.environ.get("APERTURE_DEMO_BOOTSTRAP") == "1":
+        with transaction(_factory) as s:
+            if not s.scalar(select(func.count()).select_from(Case)):
+                scenarios.seed(s)
 
 
 def db() -> Iterator[Session]:
     if _factory is None:
-        configure()
+        with _boot_lock:  # one bootstrap per process, however many requests arrive at once
+            if _factory is None:
+                configure()
     s = _factory()
     try:
         yield s
@@ -78,6 +96,11 @@ def _case_summary(s: Session, c: Case) -> dict:
             "amount": float(a.amount) if a else None, "term_months": a.term_months if a else None,
             "purpose": a.purpose if a else None, "policy_pack": c.policy_pack_id,
             "created_at": c.created_at.isoformat(), "updated_at": c.updated_at.isoformat()}
+
+
+@app.get("/", include_in_schema=False)
+def root():
+    return RedirectResponse("/docs")
 
 
 @app.get("/health")

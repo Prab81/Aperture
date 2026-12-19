@@ -95,3 +95,16 @@ def test_customer_view_lists_applications(client):
     cid = client.get("/cases/AP-2026-04871").json()["customer"]["customer_id"]
     cust = client.get(f"/customers/{cid}").json()
     assert [a["case_id"] for a in cust["applications"]] == ["AP-2026-04871"]
+
+
+def test_demo_bootstrap_migrates_and_seeds_an_empty_database(tmp_path, monkeypatch):
+    """The Vercel demo starts from an empty /tmp database on every cold start."""
+    monkeypatch.setenv("APERTURE_DEMO_BOOTSTRAP", "1")
+    monkeypatch.setattr(main, "_factory", None)
+    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{tmp_path / 'boot.db'}")
+    with TestClient(main.app) as c:
+        assert c.get("/", follow_redirects=False).headers["location"] == "/docs"
+        assert len(c.get("/cases").json()) == 18
+    main.configure(f"sqlite:///{tmp_path / 'boot.db'}")  # a second boot does not seed twice
+    with TestClient(main.app) as c:
+        assert len(c.get("/cases").json()) == 18
